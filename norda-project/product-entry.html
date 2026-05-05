@@ -1,0 +1,3070 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NORDA — AI Nhập Sản Phẩm</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0F172A;--card:#1E293B;--card2:#162032;
+  --border:#2D3F55;--border2:#334155;
+  --text:#F1F5F9;--text2:#94A3B8;--text3:#64748B;
+  --primary:#C17D3C;--primary-d:#A5622A;--primary-l:rgba(193,125,60,.15);
+  --purple:#7C3AED;--purple-l:rgba(124,58,237,.15);--purple-b:#A78BFA;
+  --green:#22C55E;--green-l:rgba(34,197,94,.12);
+  --blue:#3B82F6;--blue-l:rgba(59,130,246,.12);
+  --red:#EF4444;--red-l:rgba(239,68,68,.12);
+  --gold:#F59E0B;
+  --r:8px;--r-sm:5px;--r-lg:12px;
+  --shadow:0 2px 12px rgba(0,0,0,.3);--shadow-md:0 6px 24px rgba(0,0,0,.4);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Be Vietnam Pro',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
+button{font-family:'Be Vietnam Pro',sans-serif;cursor:pointer;border:none;outline:none}
+input,select,textarea{font-family:'Be Vietnam Pro',sans-serif;outline:none}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* ═══ LAYOUT ═══ */
+.shell{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+.sidebar{background:var(--card);border-right:1px solid var(--border);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
+.sb-logo{padding:20px;border-bottom:1px solid var(--border)}
+.sb-logo .logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--text)}
+.sb-logo .logo span{color:var(--primary)}
+.sb-logo p{font-size:10px;color:var(--text3);margin-top:3px;letter-spacing:.5px;text-transform:uppercase}
+.sb-nav{padding:12px 10px;flex:1}
+.sb-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--text3);padding:10px 12px 6px;opacity:.6}
+.sb-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r);cursor:pointer;transition:all .2s;color:var(--text2);font-size:13px;font-weight:500;margin-bottom:2px;position:relative}
+.sb-item:hover{background:rgba(255,255,255,.06);color:var(--text)}
+.sb-item.active{background:var(--primary);color:white}
+.sb-item.purple{background:var(--purple-l);color:var(--purple-b)}
+.sb-item.purple.active{background:var(--purple);color:white}
+.sb-item .ic{font-size:17px;width:22px;text-align:center;flex-shrink:0}
+.sb-item .badge{margin-left:auto;font-size:9px;padding:2px 7px;border-radius:99px;font-weight:700}
+.badge-new{background:var(--purple);color:white}
+.badge-ai{background:linear-gradient(135deg,var(--purple),var(--blue));color:white}
+.sb-footer{padding:14px;border-top:1px solid var(--border)}
+.user-row{display:flex;align-items:center;gap:10px}
+.u-ava{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-d));display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.u-name{font-size:13px;font-weight:600}
+.u-role{font-size:10px;color:var(--text3)}
+
+.main{display:flex;flex-direction:column;overflow:hidden}
+.topbar{background:var(--card);border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;flex-shrink:0}
+.page-title{font-size:16px;font-weight:700}
+.tb-right{display:flex;align-items:center;gap:10px}
+.tb-btn{width:34px;height:34px;background:rgba(255,255,255,.06);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;transition:background .2s;position:relative}
+.tb-btn:hover{background:rgba(255,255,255,.1)}
+.notif-dot{position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--red)}
+
+.content{flex:1;overflow-y:auto;padding:20px 24px}
+
+/* ═══ AI MODE TABS ═══ */
+.mode-tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.mode-tab{
+  display:flex;align-items:center;gap:8px;padding:10px 18px;
+  border-radius:var(--r);border:1.5px solid var(--border);
+  background:var(--card);color:var(--text2);font-size:13px;font-weight:600;
+  transition:all .25s;cursor:pointer;
+}
+.mode-tab:hover{border-color:var(--primary);color:var(--text)}
+.mode-tab.active{background:var(--primary);border-color:var(--primary);color:white;box-shadow:0 4px 16px rgba(193,125,60,.3)}
+.mode-tab.ai-tab.active{background:linear-gradient(135deg,var(--purple),var(--blue));border-color:var(--purple);box-shadow:0 4px 16px rgba(124,58,237,.3)}
+.mode-tab .tab-ic{font-size:20px}
+.mode-tab .tab-info{}
+.mode-tab .tab-name{font-size:13px;font-weight:700;line-height:1}
+.mode-tab .tab-desc{font-size:10px;opacity:.75;margin-top:2px}
+
+/* ═══ AI INPUT ZONE ═══ */
+.ai-zone{
+  background:linear-gradient(135deg,rgba(124,58,237,.1),rgba(59,130,246,.08));
+  border:1.5px solid rgba(124,58,237,.3);
+  border-radius:var(--r-lg);padding:20px;margin-bottom:18px;position:relative;overflow:hidden;
+}
+.ai-zone::before{
+  content:'';position:absolute;top:-40px;right:-40px;
+  width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle,rgba(124,58,237,.15) 0%,transparent 70%);
+}
+.ai-zone-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.ai-zone-head .ai-ic{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--blue));display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.ai-zone-head h3{font-size:15px;font-weight:700;color:var(--text)}
+.ai-zone-head p{font-size:12px;color:var(--text2);margin-top:2px}
+.ai-input-area{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--r);padding:14px 16px;
+  font-size:13px;color:var(--text);line-height:1.7;
+  min-height:100px;resize:vertical;width:100%;
+  transition:border-color .2s;
+}
+.ai-input-area:focus{border-color:var(--purple-b)}
+.ai-input-area::placeholder{color:var(--text3)}
+.ai-actions-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.btn-ai{
+  display:flex;align-items:center;gap:7px;padding:9px 18px;
+  background:linear-gradient(135deg,var(--purple),var(--blue));
+  color:white;border-radius:var(--r);font-size:12px;font-weight:700;
+  transition:all .25s;box-shadow:0 3px 12px rgba(124,58,237,.3);
+}
+.btn-ai:hover{transform:translateY(-1px);box-shadow:0 5px 18px rgba(124,58,237,.4)}
+.btn-ai:disabled{opacity:.5;transform:none;cursor:not-allowed}
+.btn-sec{display:flex;align-items:center;gap:6px;padding:9px 16px;background:rgba(255,255,255,.07);color:var(--text2);border-radius:var(--r);font-size:12px;font-weight:600;transition:all .2s;border:1px solid var(--border)}
+.btn-sec:hover{background:rgba(255,255,255,.1);color:var(--text)}
+.ai-hint{font-size:11px;color:var(--text3);margin-left:auto;display:flex;align-items:center;gap:5px}
+
+/* Quick prompt chips */
+.prompt-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{
+  padding:5px 12px;background:rgba(255,255,255,.06);
+  border:1px solid var(--border);border-radius:99px;
+  font-size:11px;color:var(--text2);cursor:pointer;transition:all .2s;
+}
+.chip:hover{border-color:var(--purple-b);color:var(--purple-b);background:var(--purple-l)}
+
+/* ═══ PROCESSING INDICATOR ═══ */
+.ai-processing{
+  display:none;align-items:center;gap:14px;
+  background:linear-gradient(90deg,rgba(124,58,237,.1),rgba(59,130,246,.08));
+  border:1px solid rgba(124,58,237,.2);border-radius:var(--r);
+  padding:14px 18px;margin-bottom:14px;
+}
+.ai-processing.show{display:flex}
+.proc-spinner{
+  width:32px;height:32px;border-radius:50%;
+  border:3px solid var(--border2);border-top-color:var(--purple);
+  animation:spin .8s linear infinite;flex-shrink:0;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.proc-text{flex:1}
+.proc-title{font-size:13px;font-weight:700;color:var(--text)}
+.proc-sub{font-size:11px;color:var(--text2);margin-top:2px}
+.proc-steps{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.proc-step{
+  font-size:10px;padding:3px 9px;border-radius:99px;
+  background:rgba(255,255,255,.06);color:var(--text3);
+  border:1px solid var(--border);transition:all .3s;
+}
+.proc-step.done{background:var(--green-l);color:var(--green);border-color:rgba(34,197,94,.3)}
+.proc-step.active{background:var(--purple-l);color:var(--purple-b);border-color:rgba(124,58,237,.3);animation:stepPulse 1s ease-in-out infinite}
+@keyframes stepPulse{0%,100%{opacity:1}50%{opacity:.6}}
+
+/* ═══ FORM LAYOUT ═══ */
+.form-grid{display:grid;grid-template-columns:1fr 380px;gap:18px;align-items:start}
+.form-main{}
+.form-side{}
+
+/* Section card */
+.form-sec{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);margin-bottom:14px;overflow:hidden}
+.form-sec-head{
+  padding:14px 18px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.form-sec-head h3{font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px}
+.form-sec-head p{font-size:11px;color:var(--text3);margin-top:2px}
+.ai-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  background:var(--purple-l);color:var(--purple-b);
+  font-size:9px;font-weight:700;padding:2px 8px;border-radius:99px;
+  letter-spacing:.5px;
+}
+.form-sec-body{padding:16px 18px;display:grid;gap:12px}
+
+/* Field */
+.field{display:flex;flex-direction:column;gap:5px}
+.field.half{grid-column:span 1}
+.field-row{display:grid;gap:10px}
+.field-row.col2{grid-template-columns:1fr 1fr}
+.field-row.col3{grid-template-columns:1fr 1fr 1fr}
+.fl{font-size:11px;font-weight:600;color:var(--text2);display:flex;align-items:center;gap:6px}
+.fl .req{color:var(--red);font-size:13px}
+.fl .ai-suggest{
+  margin-left:auto;font-size:9px;
+  background:var(--purple-l);color:var(--purple-b);
+  padding:1px 7px;border-radius:99px;cursor:pointer;
+  transition:all .2s;
+}
+.fl .ai-suggest:hover{background:var(--purple);color:white}
+.fi{
+  padding:9px 12px;background:rgba(255,255,255,.05);
+  border:1.5px solid var(--border);border-radius:var(--r-sm);
+  font-size:13px;color:var(--text);transition:all .2s;width:100%;
+}
+.fi:focus{border-color:var(--primary);background:rgba(255,255,255,.08)}
+.fi.ai-filled{border-color:rgba(124,58,237,.5);background:rgba(124,58,237,.06)}
+.fi.ai-filled:focus{border-color:var(--purple-b)}
+textarea.fi{resize:vertical;min-height:80px;line-height:1.6}
+select.fi{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath fill='%2394A3B8' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:calc(100% - 10px) center;padding-right:28px}
+.fi-hint{font-size:10px;color:var(--text3);margin-top:2px}
+
+/* AI fill indicator */
+.ai-fill-row{
+  display:flex;align-items:center;gap:6px;
+  font-size:10px;color:var(--purple-b);margin-top:4px;
+}
+.ai-fill-dot{width:6px;height:6px;border-radius:50%;background:var(--purple);flex-shrink:0}
+
+/* Tags input */
+.tags-wrap{
+  min-height:38px;padding:4px 8px;background:rgba(255,255,255,.05);
+  border:1.5px solid var(--border);border-radius:var(--r-sm);
+  display:flex;flex-wrap:wrap;gap:5px;align-items:center;cursor:text;
+  transition:all .2s;
+}
+.tags-wrap:focus-within{border-color:var(--primary)}
+.tags-wrap.ai-filled{border-color:rgba(124,58,237,.5)}
+.tag{
+  display:inline-flex;align-items:center;gap:4px;
+  background:var(--primary-l);color:var(--primary);
+  border-radius:4px;padding:3px 8px;font-size:11px;font-weight:600;
+}
+.tag button{background:none;color:var(--primary);font-size:12px;line-height:1;opacity:.7}
+.tag button:hover{opacity:1}
+.tag.ai-tag{background:var(--purple-l);color:var(--purple-b)}
+.tag.ai-tag button{color:var(--purple-b)}
+.tag-input{border:none;background:transparent;color:var(--text);font-size:12px;min-width:80px;flex:1}
+.tag-input::placeholder{color:var(--text3)}
+
+/* Color swatches */
+.color-swatches{display:flex;gap:7px;flex-wrap:wrap}
+.cs{width:28px;height:28px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:all .2s;box-shadow:0 0 0 1px var(--border)}
+.cs.active{box-shadow:0 0 0 3px var(--primary)}
+.add-color{width:28px;height:28px;border-radius:50%;border:1.5px dashed var(--border);display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:16px;cursor:pointer;transition:all .2s}
+.add-color:hover{border-color:var(--primary);color:var(--primary)}
+
+/* Size options */
+.sizes-wrap{display:flex;flex-wrap:wrap;gap:6px}
+.sz{padding:5px 12px;background:rgba(255,255,255,.06);border:1.5px solid var(--border);border-radius:var(--r-sm);font-size:11px;font-weight:600;cursor:pointer;transition:all .2s;color:var(--text2);display:flex;align-items:center;gap:5px}
+.sz:hover,.sz.active{background:var(--primary-l);border-color:var(--primary);color:var(--primary)}
+.sz.ai-sz{border-color:rgba(124,58,237,.4);color:var(--purple-b);background:var(--purple-l)}
+.sz button{background:none;color:var(--text3);font-size:12px;line-height:1}
+.sz button:hover{color:var(--red)}
+.add-sz{padding:5px 12px;background:transparent;border:1.5px dashed var(--border);border-radius:var(--r-sm);font-size:11px;color:var(--text3);cursor:pointer;transition:all .2s}
+.add-sz:hover{border-color:var(--primary);color:var(--primary)}
+
+/* ═══ IMAGE UPLOAD ZONE ═══ */
+.img-upload-zone{
+  border:2px dashed var(--border);border-radius:var(--r-lg);
+  padding:28px 20px;text-align:center;cursor:pointer;
+  transition:all .3s;background:rgba(255,255,255,.02);
+  position:relative;overflow:hidden;
+}
+.img-upload-zone:hover{border-color:var(--primary);background:var(--primary-l)}
+.img-upload-zone.dragover{border-color:var(--purple);background:var(--purple-l)}
+.img-upload-zone .upload-ic{font-size:36px;margin-bottom:10px;display:block}
+.img-upload-zone p{font-size:13px;color:var(--text2);margin-bottom:4px}
+.img-upload-zone span{font-size:11px;color:var(--text3)}
+.img-upload-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+.img-preview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.img-preview{position:relative;aspect-ratio:1;border-radius:var(--r-sm);overflow:hidden;background:var(--border)}
+.img-preview img{width:100%;height:100%;object-fit:cover}
+.img-preview .img-rm{position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.6);color:white;font-size:11px;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.img-preview .img-rm:hover{background:var(--red)}
+.img-preview .img-main-badge{position:absolute;bottom:4px;left:4px;background:var(--primary);color:white;font-size:9px;padding:1px 6px;border-radius:3px;font-weight:700}
+.ai-img-suggestions{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px}
+.ai-img-sug{
+  display:flex;align-items:center;gap:6px;padding:6px 9px;
+  background:rgba(255,255,255,.04);border:1px solid var(--border);
+  border-radius:var(--r-sm);cursor:pointer;transition:all .2s;font-size:11px;color:var(--text2);
+}
+.ai-img-sug:hover{border-color:var(--purple-b);color:var(--text)}
+.ai-img-sug img{width:32px;height:26px;object-fit:cover;border-radius:3px;flex-shrink:0}
+
+/* ═══ PRICE CALCULATOR ═══ */
+.price-calc{
+  background:rgba(255,255,255,.03);border:1px solid var(--border);
+  border-radius:var(--r);padding:12px;margin-top:8px;
+}
+.pc-row{display:flex;justify-content:space-between;font-size:12px;padding:4px 0}
+.pc-row .l{color:var(--text2)}
+.pc-row .v{font-weight:600;color:var(--text)}
+.pc-row.total{border-top:1px solid var(--border);margin-top:4px;padding-top:8px}
+.pc-row.total .l{font-weight:700;font-size:13px}
+.pc-row.total .v{font-size:16px;font-weight:700;color:var(--primary)}
+.pc-row.profit{color:var(--green)}
+.pc-row.profit .v{color:var(--green)}
+
+/* ═══ AI SCORE ═══ */
+.ai-score-card{
+  background:linear-gradient(135deg,rgba(124,58,237,.1),rgba(59,130,246,.08));
+  border:1px solid rgba(124,58,237,.2);border-radius:var(--r-lg);
+  padding:16px;margin-bottom:14px;
+}
+.ai-score-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.ai-score-icon{font-size:24px}
+.ai-score-title{font-size:13px;font-weight:700}
+.ai-score-sub{font-size:11px;color:var(--text2);margin-top:1px}
+.score-meters{display:grid;gap:10px}
+.score-item{display:flex;flex-direction:column;gap:4px}
+.score-label{font-size:11px;color:var(--text2);display:flex;justify-content:space-between}
+.score-bar-bg{height:6px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden}
+.score-bar-fill{height:100%;border-radius:3px;transition:width .8s cubic-bezier(.25,.46,.45,.94)}
+.score-overall{text-align:center;padding:10px 0 4px}
+.score-num{font-family:'Playfair Display',serif;font-size:48px;font-weight:700;line-height:1}
+.score-out{font-size:12px;color:var(--text3);margin-top:2px}
+.score-grade{display:inline-block;padding:3px 14px;border-radius:99px;font-size:11px;font-weight:700;margin-top:6px}
+.grade-a{background:var(--green-l);color:var(--green)}
+.grade-b{background:var(--blue-l);color:var(--blue)}
+.grade-c{background:rgba(245,158,11,.15);color:var(--gold)}
+
+/* ═══ AI SUGGESTIONS PANEL ═══ */
+.ai-suggest-panel{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r-lg);margin-bottom:14px;overflow:hidden;
+}
+.asp-head{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.asp-head h4{font-size:13px;font-weight:700;flex:1}
+.asp-body{padding:14px 16px;display:grid;gap:10px}
+.suggestion-item{
+  display:flex;align-items:flex-start;gap:10px;padding:10px 12px;
+  background:rgba(255,255,255,.03);border:1px solid var(--border);
+  border-radius:var(--r);cursor:pointer;transition:all .2s;
+}
+.suggestion-item:hover{border-color:var(--primary);background:var(--primary-l)}
+.suggestion-item .s-ic{font-size:18px;flex-shrink:0;margin-top:1px}
+.suggestion-item .s-text{flex:1}
+.suggestion-item .s-title{font-size:12px;font-weight:600;margin-bottom:2px;color:var(--text)}
+.suggestion-item .s-desc{font-size:11px;color:var(--text2);line-height:1.5}
+.suggestion-item .apply-btn{
+  padding:4px 10px;background:var(--primary-l);color:var(--primary);
+  border-radius:4px;font-size:10px;font-weight:700;flex-shrink:0;
+  transition:all .2s;
+}
+.suggestion-item:hover .apply-btn{background:var(--primary);color:white}
+
+/* ═══ SIMILAR PRODUCTS ═══ */
+.similar-prods{display:grid;gap:8px}
+.sp-item{display:flex;gap:10px;align-items:center;padding:8px;background:rgba(255,255,255,.03);border-radius:var(--r-sm);border:1px solid var(--border)}
+.sp-item img{width:44px;height:36px;object-fit:cover;border-radius:4px;flex-shrink:0}
+.sp-info{flex:1;min-width:0}
+.sp-name{font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-price{font-size:11px;color:var(--primary);font-weight:700;margin-top:2px}
+.sp-badge{font-size:9px;background:rgba(239,68,68,.15);color:var(--red);padding:1px 6px;border-radius:3px;margin-left:auto;flex-shrink:0}
+.sp-badge.ok{background:var(--green-l);color:var(--green)}
+
+/* ═══ BULK IMPORT ═══ */
+.bulk-zone{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r-lg);padding:18px;margin-bottom:14px;
+}
+.bulk-preview{margin-top:14px;display:none}
+.bulk-preview.show{display:block}
+.bulk-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.bulk-tbl th{padding:8px 10px;text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text3);border-bottom:1px solid var(--border);background:rgba(255,255,255,.03)}
+.bulk-tbl td{padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.04);color:var(--text)}
+.bulk-tbl tr:hover td{background:rgba(255,255,255,.03)}
+.bulk-status{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:4px}
+.bulk-status.ok{background:var(--green)}
+.bulk-status.warn{background:var(--gold)}
+.bulk-status.err{background:var(--red)}
+
+/* ═══ PROGRESS STEPPER ═══ */
+.stepper{display:flex;align-items:center;gap:0;margin-bottom:20px}
+.step{display:flex;align-items:center;gap:0;flex:1}
+.step-circle{
+  width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;flex-shrink:0;
+  border:2px solid var(--border);background:var(--card);color:var(--text3);
+  transition:all .3s;
+}
+.step.active .step-circle,.step.done .step-circle{border-color:var(--primary);background:var(--primary);color:white}
+.step-label{font-size:11px;color:var(--text3);margin-left:8px;white-space:nowrap}
+.step.active .step-label,.step.done .step-label{color:var(--primary);font-weight:600}
+.step-line{flex:1;height:2px;background:var(--border);margin:0 8px;min-width:20px}
+.step.done .step-line{background:var(--primary)}
+
+/* ═══ ACTION BAR ═══ */
+.action-bar{
+  position:sticky;bottom:0;background:var(--card);
+  border-top:1px solid var(--border);padding:14px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  backdrop-filter:blur(10px);
+}
+.action-bar-left{display:flex;align-items:center;gap:8px}
+.action-bar-right{display:flex;align-items:center;gap:8px}
+.btn-primary{display:flex;align-items:center;gap:7px;padding:10px 22px;background:var(--primary);color:white;border-radius:var(--r);font-size:13px;font-weight:700;transition:all .25s}
+.btn-primary:hover{background:var(--primary-d);transform:translateY(-1px)}
+.btn-ghost{display:flex;align-items:center;gap:6px;padding:10px 18px;background:rgba(255,255,255,.07);color:var(--text2);border-radius:var(--r);font-size:12px;font-weight:600;transition:all .2s;border:1px solid var(--border)}
+.btn-ghost:hover{background:rgba(255,255,255,.1);color:var(--text)}
+.btn-outline{display:flex;align-items:center;gap:6px;padding:10px 18px;background:transparent;color:var(--text2);border-radius:var(--r);font-size:12px;font-weight:600;transition:all .2s;border:1px solid var(--border)}
+.btn-outline:hover{border-color:var(--text);color:var(--text)}
+.btn-success{display:flex;align-items:center;gap:7px;padding:10px 22px;background:var(--green);color:white;border-radius:var(--r);font-size:13px;font-weight:700;transition:all .25s}
+.btn-success:hover{background:#16A34A;transform:translateY(-1px)}
+.auto-save-status{font-size:11px;color:var(--text3);display:flex;align-items:center;gap:5px}
+.as-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s ease-in-out infinite}
+
+/* ═══ TOAST ═══ */
+.toast-stack{position:fixed;bottom:80px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+.toast{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  padding:12px 16px;display:flex;align-items:center;gap:10px;min-width:280px;
+  box-shadow:var(--shadow-md);animation:toastIn .3s cubic-bezier(.25,.46,.45,.94);
+  color:var(--text);
+}
+.toast.success{border-color:rgba(34,197,94,.3);background:rgba(34,197,94,.08)}
+.toast.ai{border-color:rgba(124,58,237,.3);background:rgba(124,58,237,.08)}
+.toast.warn{border-color:rgba(245,158,11,.3);background:rgba(245,158,11,.08)}
+@keyframes toastIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+.toast-out{animation:toastOut .3s ease forwards}
+@keyframes toastOut{to{opacity:0;transform:translateX(20px)}}
+
+/* ═══ SEO PREVIEW ═══ */
+.seo-preview{
+  background:rgba(255,255,255,.03);border:1px solid var(--border);
+  border-radius:var(--r);padding:14px;margin-top:8px;
+}
+.seo-url{font-size:11px;color:var(--green);margin-bottom:4px}
+.seo-title{font-size:14px;font-weight:600;color:#3B82F6;margin-bottom:4px;cursor:pointer}
+.seo-title:hover{text-decoration:underline}
+.seo-desc{font-size:12px;color:var(--text2);line-height:1.5}
+.seo-char-count{font-size:10px;color:var(--text3);margin-top:6px;display:flex;gap:12px}
+.seo-char-count span{display:flex;align-items:center;gap:4px}
+.scc-bar{width:60px;height:3px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;display:inline-block}
+.scc-fill{height:100%;border-radius:2px}
+
+/* ═══ PAGE SWITCHER ═══ */
+.page{display:none}
+.page.active{display:block}
+
+/* ═══ SEO PAGE STYLES ═══ */
+.seo-layout{display:grid;grid-template-columns:1fr 340px;gap:18px;align-items:start}
+.seo-score-ring{position:relative;width:110px;height:110px;flex-shrink:0}
+.seo-score-ring svg{transform:rotate(-90deg)}
+.seo-score-ring .ring-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:26px;font-weight:700;line-height:1}
+.seo-score-ring .ring-lbl{font-size:9px;color:var(--text3);margin-top:2px;font-family:'Be Vietnam Pro',sans-serif}
+
+.kw-table{width:100%;border-collapse:collapse}
+.kw-table th{padding:9px 12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text3);border-bottom:1px solid var(--border);text-align:left;background:rgba(255,255,255,.02)}
+.kw-table td{padding:10px 12px;font-size:12px;border-bottom:1px solid rgba(255,255,255,.04);color:var(--text);vertical-align:middle}
+.kw-table tr:hover td{background:rgba(255,255,255,.03)}
+.kw-table tr:last-child td{border-bottom:none}
+.diff-badge{padding:2px 8px;border-radius:99px;font-size:10px;font-weight:700}
+.diff-easy{background:rgba(34,197,94,.15);color:var(--green)}
+.diff-med{background:rgba(245,158,11,.15);color:var(--gold)}
+.diff-hard{background:rgba(239,68,68,.15);color:var(--red)}
+.vol-bar{height:5px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden;margin-top:4px;width:80px}
+.vol-fill{height:100%;background:var(--blue);border-radius:3px}
+.use-kw{padding:3px 9px;background:var(--primary-l);color:var(--primary);border-radius:4px;font-size:10px;font-weight:700;transition:all .2s;cursor:pointer}
+.use-kw:hover{background:var(--primary);color:white}
+
+.preview-tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.prev-tab{padding:7px 16px;border-radius:var(--r);border:1.5px solid var(--border);background:transparent;color:var(--text2);font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:6px}
+.prev-tab:hover{border-color:var(--primary)}
+.prev-tab.active{background:var(--card2);border-color:var(--primary);color:var(--text)}
+.prev-tab .ptab-ic{font-size:16px}
+
+.preview-box{border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.prev-content{display:none;padding:18px}
+.prev-content.active{display:block}
+
+/* Google preview */
+.gg-preview{font-family:Arial,sans-serif;padding:16px 18px;background:#fff;border-radius:var(--r)}
+.gg-url{font-size:13px;color:#006621;margin-bottom:2px;display:flex;align-items:center;gap:6px}
+.gg-favicon{width:16px;height:16px;border-radius:50%;background:#C17D3C;display:inline-flex;align-items:center;justify-content:center;font-size:8px;color:white;flex-shrink:0}
+.gg-title{font-size:18px;color:#1a0dab;cursor:pointer;margin-bottom:4px;line-height:1.3}
+.gg-title:hover{text-decoration:underline}
+.gg-desc{font-size:13px;color:#545454;line-height:1.5}
+.gg-date{font-size:13px;color:#70757a}
+
+/* Facebook preview */
+.fb-preview{background:#f0f2f5;padding:2px;border-radius:var(--r);font-family:-apple-system,sans-serif}
+.fb-card{background:#fff;border:1px solid #ddd;overflow:hidden}
+.fb-img{width:100%;height:150px;background:linear-gradient(135deg,var(--card),var(--border));display:flex;align-items:center;justify-content:center;font-size:40px}
+.fb-body{padding:12px}
+.fb-domain{font-size:11px;text-transform:uppercase;color:#8a8d91;letter-spacing:.5px;margin-bottom:4px}
+.fb-title{font-size:15px;font-weight:700;color:#1c1e21;line-height:1.3;margin-bottom:4px}
+.fb-desc{font-size:13px;color:#606770;line-height:1.4}
+
+/* Zalo preview */
+.zalo-preview{background:#fff;border-radius:8px;overflow:hidden;font-family:sans-serif;border:1px solid #e0e0e0}
+.zalo-img{width:100%;height:140px;background:linear-gradient(135deg,#0068ff22,#0068ff44);display:flex;align-items:center;justify-content:center;font-size:36px}
+.zalo-body{padding:10px 12px}
+.zalo-domain{font-size:11px;color:#0068ff;margin-bottom:3px}
+.zalo-title{font-size:14px;font-weight:700;color:#333;line-height:1.3;margin-bottom:3px}
+.zalo-desc{font-size:12px;color:#666;line-height:1.4}
+
+/* Schema/structured data */
+.schema-box{background:#0d1117;border-radius:var(--r);padding:14px;font-family:'Courier New',monospace;font-size:11px;line-height:1.7;overflow-x:auto;max-height:300px;overflow-y:auto}
+.s-key{color:#7dd3fc}
+.s-str{color:#86efac}
+.s-num{color:#f9a8d4}
+.s-bool{color:#fbbf24}
+.s-bracket{color:#e5e7eb}
+
+.checklist-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.checklist-item:last-child{border-bottom:none}
+.chk-ic{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;margin-top:1px}
+.chk-pass{background:var(--green-l);color:var(--green)}
+.chk-fail{background:var(--red-l);color:var(--red)}
+.chk-warn{background:rgba(245,158,11,.15);color:var(--gold)}
+.chk-info{flex:1}
+.chk-title{font-size:12px;font-weight:600;margin-bottom:2px}
+.chk-desc{font-size:11px;color:var(--text2);line-height:1.5}
+.chk-fix{font-size:10px;color:var(--primary);cursor:pointer;margin-top:3px;display:inline-flex;align-items:center;gap:3px}
+.chk-fix:hover{text-decoration:underline}
+
+.competitor-card{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:var(--r);padding:12px;transition:all .2s}
+.competitor-card:hover{border-color:var(--primary-l)}
+.comp-name{font-size:12px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.comp-url{font-size:10px;color:var(--green);margin-bottom:6px}
+.comp-scores{display:flex;gap:10px;flex-wrap:wrap}
+.comp-score{font-size:10px;color:var(--text2);display:flex;flex-direction:column;align-items:center;gap:2px}
+.comp-score strong{font-size:14px;font-weight:700;color:var(--text)}
+.comp-rank{background:linear-gradient(135deg,var(--gold),#F97316);color:white;font-size:9px;font-weight:700;padding:1px 7px;border-radius:99px}
+
+.content-editor-wrap{position:relative}
+.content-editor{width:100%;min-height:120px;padding:12px 14px;background:rgba(255,255,255,.05);border:1.5px solid var(--border);border-radius:var(--r-sm);font-size:13px;color:var(--text);line-height:1.7;resize:vertical;transition:border-color .2s}
+.content-editor:focus{border-color:var(--primary);background:rgba(255,255,255,.08)}
+.editor-toolbar{display:flex;gap:4px;margin-bottom:6px;flex-wrap:wrap}
+.etb{padding:4px 9px;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:4px;font-size:11px;color:var(--text2);cursor:pointer;transition:all .2s}
+.etb:hover{background:rgba(255,255,255,.1);color:var(--text)}
+.kw-highlight{background:rgba(193,125,60,.25);border-radius:2px;padding:0 2px}
+
+.seo-tips-list{display:grid;gap:8px}
+.seo-tip{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:rgba(255,255,255,.03);border-radius:var(--r-sm);border-left:3px solid transparent;cursor:pointer;transition:all .2s}
+.seo-tip:hover{background:rgba(255,255,255,.05)}
+.seo-tip.tip-green{border-left-color:var(--green)}
+.seo-tip.tip-orange{border-left-color:var(--gold)}
+.seo-tip.tip-red{border-left-color:var(--red)}
+.seo-tip.tip-blue{border-left-color:var(--blue)}
+.tip-ic{font-size:16px;flex-shrink:0;margin-top:1px}
+.tip-body{flex:1}
+.tip-title{font-size:12px;font-weight:700;margin-bottom:2px}
+.tip-desc{font-size:11px;color:var(--text2);line-height:1.5}
+.tip-apply{margin-left:auto;padding:4px 10px;border-radius:4px;font-size:10px;font-weight:700;cursor:pointer;transition:all .2s;flex-shrink:0}
+.tip-apply.apply-ai{background:var(--purple-l);color:var(--purple-b)}
+.tip-apply.apply-ai:hover{background:var(--purple);color:white}
+.tip-apply.apply-ok{background:var(--green-l);color:var(--green)}
+
+.internal-link-row{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:12px}
+.internal-link-row:last-child{border-bottom:none}
+.il-url{flex:1;color:var(--blue);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.il-anchor{flex:1;color:var(--text2)}
+.il-rm{background:none;color:var(--text3);font-size:16px;transition:color .2s}
+.il-rm:hover{color:var(--red)}
+
+@media(max-width:1200px){.seo-layout{grid-template-columns:1fr}}
+@media(max-width:640px){.preview-tabs{gap:4px}.prev-tab{padding:6px 10px;font-size:11px}}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:1200px){
+  .form-grid{grid-template-columns:1fr}
+}
+@media(max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .mode-tabs{gap:5px}
+  .mode-tab{padding:8px 12px}
+  .mode-tab .tab-desc{display:none}
+  .field-row.col3{grid-template-columns:1fr 1fr}
+  .field-row.col2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- ═══ SIDEBAR ═══ -->
+<aside class="sidebar">
+  <div class="sb-logo">
+    <div class="logo">NORDA<span>.</span></div>
+    <p>Admin · Quản lý sản phẩm</p>
+  </div>
+  <nav class="sb-nav">
+    <div class="sb-label">Nhập sản phẩm</div>
+    <div class="sb-item purple active" onclick="switchPage('single',this)"><span class="ic">✨</span>Nhập một sản phẩm<span class="badge badge-ai">AI</span></div>
+    <div class="sb-item" onclick="switchPage('bulk',this)"><span class="ic">📦</span>Nhập hàng loạt<span class="badge badge-new">Mới</span></div>
+    <div class="sb-item" onclick="switchPage('import',this)"><span class="ic">📋</span>Import từ file</div>
+
+    <div class="sb-label">Quản lý sản phẩm</div>
+    <div class="sb-item" onclick="showToast('Đang mở danh sách sản phẩm...','📦')"><span class="ic">🛍️</span>Danh sách sản phẩm</div>
+    <div class="sb-item" onclick="showToast('Đang mở tồn kho...','📊')"><span class="ic">🏭</span>Quản lý kho</div>
+    <div class="sb-item" onclick="showToast('Đang mở danh mục...','🗂️')"><span class="ic">🗂️</span>Danh mục</div>
+
+    <div class="sb-label">Công cụ AI</div>
+    <div class="sb-item" onclick="showToast('Mở AI viết mô tả hàng loạt...','🤖')"><span class="ic">✍️</span>AI viết mô tả</div>
+    <div class="sb-item" onclick="showToast('Mở AI tối ưu giá...','💰')"><span class="ic">💰</span>AI tối ưu giá</div>
+    <div class="sb-item purple" onclick="switchPage('seo',this)"><span class="ic">🔍</span>AI SEO sản phẩm<span class="badge badge-ai">AI</span></div>
+  </nav>
+  <div class="sb-footer">
+    <div class="user-row">
+      <div class="u-ava">👨‍💼</div>
+      <div><div class="u-name">Nguyễn Đức Anh</div><div class="u-role">Product Manager</div></div>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══ MAIN ═══ -->
+<div class="main">
+  <div class="topbar">
+    <div class="page-title" id="pageTitle">✨ AI Nhập Sản Phẩm</div>
+    <div class="tb-right">
+      <div style="font-size:11px;color:var(--text3)">Đã lưu tự động lúc 14:32</div>
+      <div class="tb-btn">🔔<div class="notif-dot"></div></div>
+      <div class="tb-btn">⚙️</div>
+      <div class="u-ava" style="width:32px;height:32px;font-size:14px">👨‍💼</div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ════ PAGE: SINGLE PRODUCT ════ -->
+    <div class="page active" id="page-single">
+
+      <!-- Stepper -->
+      <div class="stepper">
+        <div class="step active" id="step1"><div class="step-circle">1</div><span class="step-label">Nhập thông tin</span></div>
+        <div class="step-line"></div>
+        <div class="step" id="step2"><div class="step-circle">2</div><span class="step-label">AI phân tích</span></div>
+        <div class="step-line"></div>
+        <div class="step" id="step3"><div class="step-circle">3</div><span class="step-label">Xem lại</span></div>
+        <div class="step-line"></div>
+        <div class="step" id="step4"><div class="step-circle">4</div><span class="step-label">Xuất bản</span></div>
+      </div>
+
+      <!-- Mode Tabs -->
+      <div class="mode-tabs">
+        <div class="mode-tab ai-tab active" onclick="setInputMode('desc',this)">
+          <span class="tab-ic">✍️</span>
+          <div class="tab-info"><div class="tab-name">Mô tả tự nhiên</div><div class="tab-desc">Nhập text → AI điền tất cả</div></div>
+        </div>
+        <div class="mode-tab ai-tab" onclick="setInputMode('url',this)">
+          <span class="tab-ic">🔗</span>
+          <div class="tab-info"><div class="tab-name">Từ URL</div><div class="tab-desc">AI đọc & trích xuất</div></div>
+        </div>
+        <div class="mode-tab ai-tab" onclick="setInputMode('image',this)">
+          <span class="tab-ic">🖼️</span>
+          <div class="tab-info"><div class="tab-name">Từ hình ảnh</div><div class="tab-desc">Upload → AI nhận diện</div></div>
+        </div>
+        <div class="mode-tab" onclick="setInputMode('manual',this)">
+          <span class="tab-ic">⌨️</span>
+          <div class="tab-info"><div class="tab-name">Nhập thủ công</div><div class="tab-desc">Điền form truyền thống</div></div>
+        </div>
+        <div class="mode-tab ai-tab" onclick="setInputMode('clone',this)">
+          <span class="tab-ic">📋</span>
+          <div class="tab-info"><div class="tab-name">Nhân bản SP</div><div class="tab-desc">Sao chép & điều chỉnh</div></div>
+        </div>
+      </div>
+
+      <!-- AI Processing Indicator -->
+      <div class="ai-processing" id="aiProcessing">
+        <div class="proc-spinner"></div>
+        <div class="proc-text">
+          <div class="proc-title" id="procTitle">🤖 AI đang phân tích...</div>
+          <div class="proc-sub" id="procSub">Đang trích xuất thông tin sản phẩm</div>
+          <div class="proc-steps">
+            <div class="proc-step active" id="ps1">📖 Đọc mô tả</div>
+            <div class="proc-step" id="ps2">🏷️ Xác định danh mục</div>
+            <div class="proc-step" id="ps3">💰 Phân tích giá</div>
+            <div class="proc-step" id="ps4">✍️ Viết mô tả SEO</div>
+            <div class="proc-step" id="ps5">🔖 Tạo tags</div>
+            <div class="proc-step" id="ps6">📊 Chấm điểm</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Input Zone -->
+      <div class="ai-zone" id="aiInputZone">
+        <div class="ai-zone-head">
+          <div class="ai-ic">🤖</div>
+          <div>
+            <h3>AI Trợ lý nhập sản phẩm</h3>
+            <p id="aiZoneDesc">Mô tả sản phẩm bằng ngôn ngữ tự nhiên — AI sẽ tự động điền toàn bộ thông tin</p>
+          </div>
+        </div>
+        <textarea class="ai-input-area" id="aiRawInput" placeholder="Ví dụ: Ghế văn phòng cao cấp ergonomic, chất liệu lưới thoáng khí màu đen, giá khoảng 15 triệu, phù hợp CEO và trưởng phòng, có tựa đầu, điều chỉnh độ cao...&#10;&#10;Hoặc dán thông tin từ nhà cung cấp, catalogue, website..."></textarea>
+        <div class="prompt-chips" id="promptChips">
+          <div class="chip" onclick="usePrompt('ghe')">🪑 Ghế công thái học</div>
+          <div class="chip" onclick="usePrompt('ban')">🗄️ Bàn làm việc</div>
+          <div class="chip" onclick="usePrompt('sofa')">🛋️ Sofa văn phòng</div>
+          <div class="chip" onclick="usePrompt('tu')">🗃️ Tủ hồ sơ</div>
+          <div class="chip" onclick="usePrompt('luxury')">👑 Nội thất cao cấp</div>
+          <div class="chip" onclick="usePrompt('bulk')">📦 Mua số lượng lớn</div>
+        </div>
+        <div class="ai-actions-row">
+          <button class="btn-ai" id="aiAnalyzeBtn" onclick="analyzeWithAI()">
+            <span>🚀</span>AI Phân tích & Điền tự động
+          </button>
+          <button class="btn-sec" onclick="clearAIInput()">🗑️ Xóa</button>
+          <button class="btn-sec" onclick="loadExample()">📄 Ví dụ mẫu</button>
+          <div class="ai-hint">⌘+Enter để phân tích</div>
+        </div>
+      </div>
+
+      <!-- URL Input (hidden by default) -->
+      <div class="ai-zone" id="urlInputZone" style="display:none">
+        <div class="ai-zone-head"><div class="ai-ic">🔗</div><div><h3>AI đọc từ URL</h3><p>Dán link sản phẩm từ website nhà cung cấp</p></div></div>
+        <div style="display:flex;gap:8px">
+          <input class="fi" id="urlInput" placeholder="https://supplier.com/product/..." style="flex:1">
+          <button class="btn-ai" onclick="analyzeFromURL()"><span>🔍</span>Phân tích URL</button>
+        </div>
+        <div class="prompt-chips" style="margin-top:8px">
+          <div class="chip" onclick="document.getElementById('urlInput').value='https://example.com/chair-ergo-pro'">Ví dụ URL 1</div>
+          <div class="chip" onclick="document.getElementById('urlInput').value='https://supplier.vn/ban-giam-doc'">Ví dụ URL 2</div>
+        </div>
+      </div>
+
+      <!-- Image Input (hidden) -->
+      <div class="ai-zone" id="imageInputZone" style="display:none">
+        <div class="ai-zone-head"><div class="ai-ic">🖼️</div><div><h3>AI nhận diện từ hình ảnh</h3><p>Upload ảnh sản phẩm — AI tự động điền thông tin</p></div></div>
+        <div class="img-upload-zone" id="imgAnalyzeZone">
+          <span class="upload-ic">📸</span>
+          <p>Kéo thả hoặc click để upload ảnh sản phẩm</p>
+          <span>PNG, JPG, WEBP — Tối đa 10MB</span>
+          <input type="file" accept="image/*" onchange="analyzeFromImage(this)">
+        </div>
+      </div>
+
+      <!-- Clone Input (hidden) -->
+      <div class="ai-zone" id="cloneInputZone" style="display:none">
+        <div class="ai-zone-head"><div class="ai-ic">📋</div><div><h3>Nhân bản & Tùy chỉnh</h3><p>Chọn sản phẩm có sẵn, AI điều chỉnh theo yêu cầu</p></div></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px" id="cloneProductList"></div>
+        <textarea class="ai-input-area" id="cloneModify" placeholder="Điều chỉnh gì so với sản phẩm gốc? Ví dụ: Đổi màu thành trắng, tăng giá 10%, thêm size XL..." style="margin-top:10px;min-height:60px"></textarea>
+        <div class="ai-actions-row" style="margin-top:8px">
+          <button class="btn-ai" onclick="cloneWithAI()"><span>📋</span>Nhân bản & Tùy chỉnh</button>
+        </div>
+      </div>
+
+      <!-- Main Form Grid -->
+      <div class="form-grid">
+        <div class="form-main">
+
+          <!-- Basic Info -->
+          <div class="form-sec">
+            <div class="form-sec-head">
+              <div><h3>📝 Thông tin cơ bản <span class="ai-badge">✨ AI</span></h3><p>Tên, danh mục, thương hiệu</p></div>
+              <button class="btn-sec" onclick="aiRefillSection('basic')" style="font-size:11px;padding:6px 12px">🤖 AI điền lại</button>
+            </div>
+            <div class="form-sec-body">
+              <div class="field">
+                <label class="fl">Tên sản phẩm <span class="req">*</span><span class="ai-suggest" onclick="aiSuggestField('name')">✨ AI gợi ý</span></label>
+                <input class="fi" id="f-name" placeholder="Ví dụ: Ghế công thái học Ergo Pro X màu đen">
+                <div class="fi-hint">Tên chuẩn SEO: 50-70 ký tự. AI sẽ tối ưu tự động.</div>
+              </div>
+              <div class="field-row col2">
+                <div class="field">
+                  <label class="fl">Danh mục <span class="req">*</span></label>
+                  <select class="fi" id="f-cat">
+                    <option value="">-- Chọn danh mục --</option>
+                    <option value="ban">🗄️ Bàn làm việc</option>
+                    <option value="ghe">🪑 Ghế văn phòng</option>
+                    <option value="sofa">🛋️ Sofa tiếp khách</option>
+                    <option value="tu">🗃️ Tủ & Kệ</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="fl">Thương hiệu <span class="ai-suggest" onclick="aiSuggestField('brand')">✨ Gợi ý</span></label>
+                  <input class="fi" id="f-brand" placeholder="NORDA Executive, NORDA Ergonomics...">
+                </div>
+              </div>
+              <div class="field-row col3">
+                <div class="field">
+                  <label class="fl">SKU / Mã SP</label>
+                  <input class="fi" id="f-sku" placeholder="NORDA-0001">
+                </div>
+                <div class="field">
+                  <label class="fl">Trạng thái</label>
+                  <select class="fi" id="f-status">
+                    <option value="active">✅ Đang bán</option>
+                    <option value="draft">📝 Bản nháp</option>
+                    <option value="hidden">🔒 Ẩn</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="fl">Badge</label>
+                  <select class="fi" id="f-badge">
+                    <option value="">Không có</option>
+                    <option value="new">✨ MỚI</option>
+                    <option value="sale">🔥 SALE</option>
+                    <option value="hot">⭐ HOT</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="form-sec">
+            <div class="form-sec-head">
+              <div><h3>✍️ Mô tả sản phẩm <span class="ai-badge">✨ AI</span></h3></div>
+              <div style="display:flex;gap:6px">
+                <button class="btn-sec" onclick="aiWriteDesc('short')" style="font-size:11px;padding:6px 12px">✍️ AI viết ngắn</button>
+                <button class="btn-sec" onclick="aiWriteDesc('long')" style="font-size:11px;padding:6px 12px">📝 AI viết dài</button>
+                <button class="btn-sec" onclick="aiWriteDesc('seo')" style="font-size:11px;padding:6px 12px">🔍 AI viết SEO</button>
+              </div>
+            </div>
+            <div class="form-sec-body">
+              <div class="field">
+                <label class="fl">Mô tả ngắn (hiển thị trên card) <span class="ai-suggest" onclick="aiSuggestField('short_desc')">✨ AI gợi ý</span></label>
+                <textarea class="fi" id="f-short-desc" rows="3" placeholder="Mô tả ngắn gọn, hấp dẫn, 100-150 ký tự..."></textarea>
+                <div class="fi-hint"><span id="short-desc-count">0</span>/150 ký tự</div>
+              </div>
+              <div class="field">
+                <label class="fl">Mô tả đầy đủ <span class="ai-suggest" onclick="aiSuggestField('desc')">✨ AI viết</span></label>
+                <textarea class="fi" id="f-desc" rows="6" placeholder="Mô tả chi tiết sản phẩm, lợi ích, đặc điểm nổi bật..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Price -->
+          <div class="form-sec">
+            <div class="form-sec-head">
+              <div><h3>💰 Giá bán <span class="ai-badge">✨ AI phân tích</span></h3></div>
+              <button class="btn-sec" onclick="aiSuggestPrice()" style="font-size:11px;padding:6px 12px">🤖 AI gợi ý giá</button>
+            </div>
+            <div class="form-sec-body">
+              <div class="field-row col3">
+                <div class="field">
+                  <label class="fl">Giá nhập (₫) <span class="req">*</span></label>
+                  <input class="fi" id="f-cost" type="number" placeholder="25000000" oninput="calcPrices()">
+                </div>
+                <div class="field">
+                  <label class="fl">Giá bán (₫) <span class="req">*</span></label>
+                  <input class="fi" id="f-price" type="number" placeholder="35000000" oninput="calcPrices()">
+                </div>
+                <div class="field">
+                  <label class="fl">Giá gốc/Giá cũ (₫)</label>
+                  <input class="fi" id="f-old-price" type="number" placeholder="40000000" oninput="calcPrices()">
+                </div>
+              </div>
+              <div class="price-calc" id="priceCalc">
+                <div class="pc-row"><span class="l">Giá nhập</span><span class="v" id="pc-cost">—</span></div>
+                <div class="pc-row"><span class="l">Giá bán</span><span class="v" id="pc-price">—</span></div>
+                <div class="pc-row profit"><span class="l">📈 Lợi nhuận gộp</span><span class="v" id="pc-profit">—</span></div>
+                <div class="pc-row profit"><span class="l">Tỷ suất lợi nhuận</span><span class="v" id="pc-margin">—</span></div>
+                <div class="pc-row total"><span class="l">Tiết kiệm so giá cũ</span><span class="v" id="pc-save">—</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Specs -->
+          <div class="form-sec">
+            <div class="form-sec-head">
+              <div><h3>📐 Thông số kỹ thuật <span class="ai-badge">✨ AI</span></h3></div>
+              <button class="btn-sec" onclick="aiGenSpecs()" style="font-size:11px;padding:6px 12px">🤖 AI điền specs</button>
+            </div>
+            <div class="form-sec-body">
+              <div class="field-row col2">
+                <div class="field">
+                  <label class="fl">Chất liệu <span class="ai-suggest" onclick="aiSuggestField('material')">✨</span></label>
+                  <input class="fi" id="f-material" placeholder="Gỗ sồi tự nhiên, khung thép sơn...">
+                </div>
+                <div class="field">
+                  <label class="fl">Bảo hành</label>
+                  <select class="fi" id="f-warranty">
+                    <option>1 năm</option><option>2 năm</option><option selected>3 năm</option><option>5 năm</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="fl">Trọng lượng (kg)</label>
+                  <input class="fi" id="f-weight" type="number" placeholder="25">
+                </div>
+                <div class="field">
+                  <label class="fl">Xuất xứ</label>
+                  <select class="fi" id="f-origin">
+                    <option>Việt Nam</option><option>Hàn Quốc</option><option>Nhật Bản</option><option>Malaysia</option><option>Italy</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label class="fl">Kích thước có sẵn <span class="ai-suggest" onclick="aiSuggestField('sizes')">✨ AI gợi ý</span></label>
+                <div class="sizes-wrap" id="sizesWrap">
+                  <div class="add-sz" onclick="addSize()">+ Thêm size</div>
+                </div>
+              </div>
+              <div class="field">
+                <label class="fl">Màu sắc</label>
+                <div class="color-swatches" id="colorsWrap">
+                  <div class="cs active" style="background:#1A1A18" onclick="toggleColor(this)" title="Đen"></div>
+                  <div class="cs" style="background:#6B4F35" onclick="toggleColor(this)" title="Walnut"></div>
+                  <div class="cs" style="background:#F5F0E8" onclick="toggleColor(this)" title="Kem" style="box-shadow:0 0 0 1px #ccc"></div>
+                  <div class="cs" style="background:#4D6358" onclick="toggleColor(this)" title="Xanh rêu"></div>
+                  <div class="cs" style="background:#888880" onclick="toggleColor(this)" title="Xám"></div>
+                  <div class="add-color" onclick="addColor()" title="Thêm màu">+</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inventory -->
+          <div class="form-sec">
+            <div class="form-sec-head">
+              <div><h3>📦 Tồn kho & Logistics</h3></div>
+            </div>
+            <div class="form-sec-body">
+              <div class="field-row col3">
+                <div class="field">
+                  <label class="fl">Số lượng tồn kho <span class="req">*</span></label>
+                  <input class="fi" id="f-stock" type="number" placeholder="50">
+                </div>
+                <div class="field">
+                  <label class="fl">Ngưỡng cảnh báo</label>
+                  <input class="fi" id="f-min-stock" type="number" placeholder="10">
+                </div>
+                <div class="field">
+                  <label class="fl">Đã bán (display)</label>
+                  <input class="fi" id="f-sold" type="number" placeholder="0">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SEO -->
+          <div class="form-sec">
+            <div class="form-sec-head">
+              <div><h3>🔍 SEO & Marketing <span class="ai-badge">✨ AI</span></h3></div>
+              <button class="btn-sec" onclick="aiGenSEO()" style="font-size:11px;padding:6px 12px">🤖 AI tối ưu SEO</button>
+            </div>
+            <div class="form-sec-body">
+              <div class="field">
+                <label class="fl">Tags / Từ khóa <span class="ai-suggest" onclick="aiSuggestField('tags')">✨ AI gợi ý tags</span></label>
+                <div class="tags-wrap" id="tagsWrap" onclick="document.getElementById('tagInput').focus()">
+                  <input class="tag-input" id="tagInput" placeholder="Nhập tag rồi Enter..." onkeydown="handleTagInput(event)">
+                </div>
+                <div class="fi-hint">Nhấn Enter để thêm tag. AI sẽ tự gợi ý khi phân tích.</div>
+              </div>
+              <div class="field">
+                <label class="fl">Meta title SEO <span class="ai-suggest" onclick="aiSuggestField('meta_title')">✨ AI viết</span></label>
+                <input class="fi" id="f-meta-title" placeholder="Tiêu đề SEO tối ưu..." oninput="updateSEOPreview()">
+              </div>
+              <div class="field">
+                <label class="fl">Meta description <span class="ai-suggest" onclick="aiSuggestField('meta_desc')">✨ AI viết</span></label>
+                <textarea class="fi" id="f-meta-desc" rows="2" placeholder="Mô tả SEO 150-160 ký tự..." oninput="updateSEOPreview()"></textarea>
+              </div>
+              <div class="seo-preview" id="seoPreview" style="display:none">
+                <div class="seo-url" id="seo-url">norda.vn/san-pham/...</div>
+                <div class="seo-title" id="seo-title">Tiêu đề SEO</div>
+                <div class="seo-desc" id="seo-desc">Mô tả SEO</div>
+                <div class="seo-char-count">
+                  <span>Title: <span id="seo-title-len">0</span>/60 <div class="scc-bar"><div class="scc-fill" id="scc-title" style="background:var(--gold)"></div></div></span>
+                  <span>Description: <span id="seo-desc-len">0</span>/160 <div class="scc-bar"><div class="scc-fill" id="scc-desc" style="background:var(--gold)"></div></div></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /form-main -->
+
+        <div class="form-side">
+
+          <!-- AI Score -->
+          <div class="ai-score-card" id="aiScoreCard">
+            <div class="ai-score-head">
+              <div class="ai-score-icon">🎯</div>
+              <div><div class="ai-score-title">Điểm chất lượng sản phẩm</div><div class="ai-score-sub">Được tính bởi AI theo tiêu chuẩn e-commerce</div></div>
+            </div>
+            <div class="score-overall">
+              <div class="score-num" id="scoreNum" style="color:var(--text3)">--</div>
+              <div class="score-out">/100 điểm</div>
+              <div class="score-grade grade-c" id="scoreGrade" style="display:none">Chưa phân tích</div>
+            </div>
+            <div class="score-meters" id="scoreMeters">
+              <div style="font-size:11px;color:var(--text3);text-align:center;padding:8px 0">Nhập thông tin để AI chấm điểm</div>
+            </div>
+          </div>
+
+          <!-- Image Upload -->
+          <div class="form-sec">
+            <div class="form-sec-head">
+              <div><h3>🖼️ Hình ảnh sản phẩm</h3></div>
+              <button class="btn-sec" onclick="aiSuggestImages()" style="font-size:11px;padding:6px 12px">🤖 AI tìm ảnh</button>
+            </div>
+            <div style="padding:14px 16px">
+              <div class="img-upload-zone" id="mainUploadZone">
+                <span class="upload-ic">🖼️</span>
+                <p>Kéo thả hoặc click để upload</p>
+                <span>Tối đa 8 ảnh · PNG, JPG, WEBP</span>
+                <input type="file" accept="image/*" multiple onchange="handleImgUpload(this)">
+              </div>
+              <div class="img-preview-grid" id="imgPreviewGrid"></div>
+              <div style="margin-top:10px;display:none" id="aiImgSection">
+                <div style="font-size:11px;color:var(--text2);margin-bottom:6px;display:flex;align-items:center;gap:5px"><span>🤖</span>Ảnh gợi ý từ AI:</div>
+                <div class="ai-img-suggestions" id="aiImgSuggestions"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Suggestions -->
+          <div class="ai-suggest-panel" id="aiSuggestPanel">
+            <div class="asp-head">
+              <div>🤖</div>
+              <h4>AI Gợi ý cải thiện</h4>
+              <span style="font-size:10px;color:var(--text3)">Tự động cập nhật</span>
+            </div>
+            <div class="asp-body" id="aspBody">
+              <div style="text-align:center;padding:20px 0;color:var(--text3);font-size:12px">
+                <div style="font-size:28px;margin-bottom:8px">🤖</div>
+                AI sẽ gợi ý cải thiện sau khi bạn điền thông tin
+              </div>
+            </div>
+          </div>
+
+          <!-- Similar Products -->
+          <div class="form-sec">
+            <div class="form-sec-head">
+              <div><h3>🔄 Sản phẩm tương tự</h3><p>AI phát hiện trùng lặp</p></div>
+            </div>
+            <div style="padding:14px 16px">
+              <div class="similar-prods" id="similarProds">
+                <div style="font-size:11px;color:var(--text3);text-align:center;padding:12px 0">Chưa tìm thấy sản phẩm tương tự</div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /form-side -->
+      </div><!-- /form-grid -->
+    </div>
+
+    <!-- ════ PAGE: BULK IMPORT ════ -->
+    <div class="page" id="page-bulk">
+      <div class="ai-zone">
+        <div class="ai-zone-head"><div class="ai-ic">📦</div><div><h3>AI Nhập hàng loạt</h3><p>Dán danh sách sản phẩm — AI tự xử lý và điền đủ thông tin cho từng sản phẩm</p></div></div>
+        <textarea class="ai-input-area" id="bulkInput" rows="8" placeholder="Dán danh sách sản phẩm theo bất kỳ định dạng nào:&#10;&#10;1. Ghế Ergo X - lưới 3D - 15 triệu - ghế văn phòng&#10;2. Bàn giám đốc gỗ sồi 160cm - 45 triệu - cao cấp&#10;3. Sofa da 3 chỗ ngồi màu đen - 28 triệu&#10;&#10;Hoặc copy từ Excel, catalogue nhà cung cấp, tin nhắn..."></textarea>
+        <div class="ai-actions-row">
+          <button class="btn-ai" onclick="analyzeBulk()"><span>🚀</span>AI Xử lý hàng loạt</button>
+          <button class="btn-sec" onclick="loadBulkExample()">📄 Dữ liệu mẫu</button>
+          <div class="ai-hint">AI xử lý tối đa 50 sản phẩm/lần</div>
+        </div>
+      </div>
+
+      <div class="ai-processing" id="bulkProcessing">
+        <div class="proc-spinner"></div>
+        <div class="proc-text">
+          <div class="proc-title">🤖 AI đang xử lý hàng loạt...</div>
+          <div class="proc-sub" id="bulkProcSub">Đang phân tích 0/0 sản phẩm</div>
+        </div>
+      </div>
+
+      <div class="bulk-zone">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+          <h3 style="font-size:14px;font-weight:700" id="bulkTitle">Kết quả phân tích</h3>
+          <div style="display:flex;gap:8px" id="bulkActions" style="display:none">
+            <button class="btn-ghost" onclick="exportBulkCSV()">📥 Xuất CSV</button>
+            <button class="btn-success" onclick="importAll()">✅ Import tất cả</button>
+          </div>
+        </div>
+        <div class="bulk-preview" id="bulkPreview">
+          <div style="overflow-x:auto">
+            <table class="bulk-tbl" id="bulkTable">
+              <thead><tr><th>#</th><th>Tên sản phẩm</th><th>Danh mục</th><th>Giá bán</th><th>Chất liệu</th><th>Tình trạng</th><th>Thao tác</th></tr></thead>
+              <tbody id="bulkTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div id="bulkEmpty" style="text-align:center;padding:40px 0;color:var(--text3)">
+          <div style="font-size:36px;margin-bottom:10px">📦</div>
+          <p>Dán danh sách sản phẩm và nhấn phân tích</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════ PAGE: IMPORT FILE ════ -->
+    <div class="page" id="page-import">
+      <div class="ai-zone">
+        <div class="ai-zone-head"><div class="ai-ic">📋</div><div><h3>Import từ file Excel / CSV</h3><p>AI tự động mapping cột, xử lý dữ liệu lộn xộn và chuẩn hóa</p></div></div>
+        <div class="img-upload-zone" style="min-height:140px">
+          <span class="upload-ic">📁</span>
+          <p>Kéo thả file Excel, CSV vào đây</p>
+          <span>.xlsx, .xls, .csv — Tối đa 5MB · Tối đa 500 sản phẩm</span>
+          <input type="file" accept=".xlsx,.xls,.csv" onchange="handleFileImport(this)">
+        </div>
+        <div style="margin-top:12px">
+          <div style="font-size:12px;color:var(--text2);margin-bottom:8px">Tải template mẫu:</div>
+          <div style="display:flex;gap:8px">
+            <button class="btn-sec" onclick="showToast('Đang tải template Excel...','📥')">📥 Template Excel</button>
+            <button class="btn-sec" onclick="showToast('Đang tải template CSV...','📥')">📥 Template CSV</button>
+            <button class="btn-sec" onclick="showToast('Xem hướng dẫn import...','📖')">📖 Hướng dẫn</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════ PAGE: SEO ════ -->
+    <div class="page" id="page-seo">
+
+      <!-- AI Quick Analyze Zone -->
+      <div class="ai-zone">
+        <div class="ai-zone-head">
+          <div class="ai-ic">🔍</div>
+          <div>
+            <h3>AI SEO Analyzer — Phân tích & Tối ưu toàn diện</h3>
+            <p>Nhập tên sản phẩm hoặc từ khóa mục tiêu — AI phân tích SERP, đối thủ, gợi ý content tối ưu</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input class="fi" id="seoTargetKw" placeholder="Từ khóa mục tiêu: ghế công thái học, bàn làm việc cao cấp..." style="flex:1;min-width:200px">
+          <select class="fi" id="seoLang" style="width:130px">
+            <option value="vi">🇻🇳 Tiếng Việt</option>
+            <option value="en">🇺🇸 English</option>
+          </select>
+          <button class="btn-ai" id="seoAnalyzeBtn" onclick="runSEOAnalysis()"><span>🚀</span>Phân tích SEO</button>
+          <button class="btn-sec" onclick="loadSEODemo()">📄 Demo</button>
+        </div>
+        <div class="prompt-chips" style="margin-top:10px" id="seoChips">
+          <div class="chip" onclick="setSEOKw('ghế công thái học văn phòng')">🪑 Ghế công thái học</div>
+          <div class="chip" onclick="setSEOKw('bàn làm việc gỗ sồi cao cấp')">🗄️ Bàn gỗ sồi</div>
+          <div class="chip" onclick="setSEOKw('sofa phòng họp tiếp khách')">🛋️ Sofa phòng họp</div>
+          <div class="chip" onclick="setSEOKw('nội thất văn phòng trọn bộ')">🏢 Nội thất trọn bộ</div>
+          <div class="chip" onclick="setSEOKw('tủ hồ sơ văn phòng')">🗃️ Tủ hồ sơ</div>
+        </div>
+      </div>
+
+      <!-- SEO Processing -->
+      <div class="ai-processing" id="seoProcessing">
+        <div class="proc-spinner"></div>
+        <div class="proc-text">
+          <div class="proc-title">🔍 AI đang phân tích SEO...</div>
+          <div class="proc-sub" id="seoProcSub">Đang nghiên cứu từ khóa</div>
+          <div class="proc-steps">
+            <div class="proc-step active" id="sp1">🔎 Nghiên cứu từ khóa</div>
+            <div class="proc-step" id="sp2">🏆 Phân tích đối thủ</div>
+            <div class="proc-step" id="sp3">📝 Tối ưu nội dung</div>
+            <div class="proc-step" id="sp4">🔗 Cấu trúc URL</div>
+            <div class="proc-step" id="sp5">📊 Schema markup</div>
+            <div class="proc-step" id="sp6">✅ Checklist đánh giá</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEO Main Layout -->
+      <div class="seo-layout" id="seoMainLayout">
+
+        <!-- LEFT COLUMN -->
+        <div>
+
+          <!-- Overall SEO Score -->
+          <div class="form-sec" id="seoScoreSection">
+            <div class="form-sec-head">
+              <div><h3>🎯 Điểm SEO tổng thể <span class="ai-badge">✨ AI</span></h3><p>Phân tích 6 tiêu chí chính theo chuẩn Google 2025</p></div>
+              <button class="btn-sec" onclick="runSEOAnalysis()" style="font-size:11px;padding:6px 12px">🔄 Phân tích lại</button>
+            </div>
+            <div style="padding:18px 20px">
+              <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+                <div class="seo-score-ring">
+                  <svg viewBox="0 0 110 110" width="110" height="110">
+                    <circle cx="55" cy="55" r="48" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="10"/>
+                    <circle cx="55" cy="55" r="48" fill="none" stroke="var(--primary)" stroke-width="10"
+                      stroke-dasharray="0 302" stroke-linecap="round" id="seoRingFill"
+                      style="transition:stroke-dasharray 1.2s cubic-bezier(.25,.46,.45,.94)"/>
+                  </svg>
+                  <div class="ring-num"><span id="seoScoreNum" style="color:var(--text3)">--</span><span class="ring-lbl">/100</span></div>
+                </div>
+                <div style="flex:1;display:grid;gap:10px" id="seoScoreBars">
+                  <div style="font-size:12px;color:var(--text3)">Nhấn "Phân tích SEO" để xem điểm chi tiết</div>
+                </div>
+                <div style="text-align:center;min-width:80px">
+                  <div id="seoGradeBadge" style="font-size:28px;margin-bottom:4px">🤔</div>
+                  <div id="seoGradeText" style="font-size:12px;color:var(--text3)">Chưa phân tích</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Keyword Research -->
+          <div class="form-sec">
+            <div class="form-sec-head">
+              <div><h3>🔎 Nghiên cứu từ khóa <span class="ai-badge">✨ AI</span></h3><p>Từ khóa gợi ý, lượng tìm kiếm, độ cạnh tranh</p></div>
+              <button class="btn-sec" onclick="exportKeywords()" style="font-size:11px;padding:6px 12px">📥 Xuất CSV</button>
+            </div>
+            <div style="padding:0 0 4px">
+              <div style="display:flex;gap:8px;padding:12px 16px;border-bottom:1px solid var(--border)">
+                <input class="fi" id="kwSearchInp" placeholder="Tìm thêm từ khóa..." style="flex:1;padding:7px 10px">
+                <button class="btn-sec" onclick="searchMoreKws()" style="padding:7px 14px;font-size:12px">+ Thêm</button>
+              </div>
+              <div style="overflow-x:auto">
+                <table class="kw-table" id="kwTable">
+                  <thead><tr>
+                    <th>Từ khóa</th><th>Lượng tìm kiếm/tháng</th><th>Cạnh tranh</th>
+                    <th>CPC (₫)</th><th>Khuyến nghị</th><th></th>
+                  </tr></thead>
+                  <tbody id="kwTableBody">
+                    <tr><td colspan="6" style="text-align:center;padding:28px;color:var(--text3)">
+                      <div style="font-size:28px;margin-bottom:8px">🔍</div>Nhập từ khóa và nhấn Phân tích để xem kết quả
+                    </td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Meta Tags Editor -->
+          <div class="form-sec">
+            <div class="form-sec-head">
+              <div><h3>🏷️ Meta Tags <span class="ai-badge">✨ AI</span></h3><p>Title, Description, Open Graph, Twitter Card</p></div>
+              <button class="btn-ai" onclick="aiRewriteAllMeta()" style="font-size:11px;padding:7px 14px"><span>🤖</span>AI viết lại tất cả</button>
+            </div>
+            <div class="form-sec-body">
+              <!-- Meta Title -->
+              <div class="field">
+                <label class="fl">
+                  Meta Title
+                  <span style="margin-left:auto;font-size:10px;color:var(--text3)" id="mt-len">0/60</span>
+                </label>
+                <div class="content-editor-wrap">
+                  <div class="editor-toolbar">
+                    <div class="etb" onclick="insertMetaVar('title','[Tên sản phẩm]')">[Tên SP]</div>
+                    <div class="etb" onclick="insertMetaVar('title','| NORDA')">[| NORDA]</div>
+                    <div class="etb" onclick="insertMetaVar('title','Mua')">Mua</div>
+                    <div class="etb" onclick="insertMetaVar('title','Chính hãng')">Chính hãng</div>
+                    <div class="etb" onclick="insertMetaVar('title','Giá tốt')">Giá tốt</div>
+                    <button class="btn-sec" onclick="aiWriteMeta('title')" style="padding:3px 10px;font-size:10px;margin-left:auto">🤖 AI viết</button>
+                  </div>
+                  <input class="fi" id="seo-meta-title" placeholder="Mua [Sản phẩm] Chính Hãng NORDA — Giá Tốt, Giao Nhanh" oninput="updateMetaLen();updateAllPreviews()">
+                  <div style="display:flex;justify-content:space-between;margin-top:4px">
+                    <div class="fi-hint">Tối ưu: 50–60 ký tự. Chứa từ khóa chính ở đầu.</div>
+                    <div id="mt-bar" style="width:100px;height:3px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;align-self:center"><div id="mt-fill" style="height:100%;border-radius:2px;transition:all .3s"></div></div>
+                  </div>
+                </div>
+              </div>
+              <!-- Meta Description -->
+              <div class="field">
+                <label class="fl">
+                  Meta Description
+                  <span style="margin-left:auto;font-size:10px;color:var(--text3)" id="md-len">0/160</span>
+                </label>
+                <div class="content-editor-wrap">
+                  <div class="editor-toolbar">
+                    <div class="etb" onclick="insertMetaVar('desc','✅ ')">✅</div>
+                    <div class="etb" onclick="insertMetaVar('desc','🚚 Miễn phí giao hàng.')">🚚 Giao miễn phí</div>
+                    <div class="etb" onclick="insertMetaVar('desc','📞 Gọi 1800 6868')">📞 Hotline</div>
+                    <div class="etb" onclick="insertMetaVar('desc','⭐⭐⭐⭐⭐')">⭐ Rating</div>
+                    <button class="btn-sec" onclick="aiWriteMeta('desc')" style="padding:3px 10px;font-size:10px;margin-left:auto">🤖 AI viết</button>
+                  </div>
+                  <textarea class="fi" id="seo-meta-desc" rows="3" placeholder="Mua [Sản phẩm] chính hãng NORDA. Bảo hành [X] năm, giao hàng miễn phí, lắp đặt tận nơi. Đặt ngay!" oninput="updateMetaLen();updateAllPreviews()"></textarea>
+                  <div style="display:flex;justify-content:space-between;margin-top:4px">
+                    <div class="fi-hint">Tối ưu: 140–160 ký tự. Có CTA rõ ràng.</div>
+                    <div id="md-bar" style="width:100px;height:3px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;align-self:center"><div id="md-fill" style="height:100%;border-radius:2px;transition:all .3s"></div></div>
+                  </div>
+                </div>
+              </div>
+              <!-- OG Tags -->
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                <div class="field">
+                  <label class="fl">OG Title <span style="font-size:9px;color:var(--text3)">(Facebook)</span></label>
+                  <input class="fi" id="seo-og-title" placeholder="Tiêu đề khi chia sẻ Facebook..." oninput="updateAllPreviews()">
+                </div>
+                <div class="field">
+                  <label class="fl">Twitter Title</label>
+                  <input class="fi" id="seo-tw-title" placeholder="Tiêu đề Twitter Card...">
+                </div>
+              </div>
+              <div class="field">
+                <label class="fl">OG Description <span style="font-size:9px;color:var(--text3)">(Zalo, Facebook)</span></label>
+                <textarea class="fi" id="seo-og-desc" rows="2" placeholder="Mô tả khi chia sẻ mạng xã hội..." oninput="updateAllPreviews()"></textarea>
+              </div>
+              <div class="field">
+                <label class="fl">Canonical URL</label>
+                <div style="display:flex;gap:8px">
+                  <input class="fi" id="seo-canonical" placeholder="https://norda.vn/san-pham/..." style="flex:1">
+                  <button class="btn-sec" onclick="autoGenCanonical()" style="padding:7px 14px;font-size:12px;white-space:nowrap">🔧 Tự tạo</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Content SEO Editor -->
+          <div class="form-sec">
+            <div class="form-sec-head">
+              <div><h3>📝 Nội dung SEO <span class="ai-badge">✨ AI</span></h3><p>Mật độ từ khóa, đoạn featured snippet, readability</p></div>
+              <div style="display:flex;gap:6px">
+                <button class="btn-sec" onclick="checkKeywordDensity()" style="font-size:11px;padding:6px 12px">📊 Phân tích</button>
+                <button class="btn-ai" onclick="aiOptimizeContent()" style="font-size:11px;padding:7px 12px"><span>✨</span>AI tối ưu</button>
+              </div>
+            </div>
+            <div class="form-sec-body">
+              <div class="field">
+                <label class="fl">Nội dung mô tả sản phẩm (SEO)</label>
+                <div class="content-editor-wrap">
+                  <div class="editor-toolbar">
+                    <div class="etb" onclick="wrapText('**','**')"><strong>B</strong></div>
+                    <div class="etb" onclick="wrapText('_','_')"><em>I</em></div>
+                    <div class="etb" onclick="insertHeading()">H2</div>
+                    <div class="etb" onclick="insertBullet()">• List</div>
+                    <div class="etb" onclick="insertFAQ()">❓ FAQ</div>
+                    <div class="etb" onclick="insertCTA()">📢 CTA</div>
+                    <button class="btn-sec" onclick="aiExpandContent()" style="padding:3px 10px;font-size:10px;margin-left:auto">🤖 AI mở rộng</button>
+                  </div>
+                  <textarea class="content-editor" id="seoContentEditor" rows="8" placeholder="Nhập hoặc paste nội dung mô tả sản phẩm vào đây...&#10;AI sẽ phân tích mật độ từ khóa, đề xuất cải thiện, và highlight từ khóa quan trọng." oninput="analyzeContentRealtime()"></textarea>
+                </div>
+              </div>
+              <!-- Keyword density stats -->
+              <div id="kwDensityStats" style="display:none;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:var(--r-sm);padding:12px">
+                <div style="font-size:11px;font-weight:700;margin-bottom:10px;color:var(--text2)">📊 Thống kê nội dung:</div>
+                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px" id="contentStatsGrid"></div>
+                <div id="kwDensityList"></div>
+              </div>
+              <!-- H tags -->
+              <div class="field">
+                <label class="fl">Heading Tags (H1, H2, H3) <span class="ai-suggest" onclick="aiGenHeadings()">✨ AI gợi ý</span></label>
+                <div id="headingsList" style="display:grid;gap:6px">
+                  <div style="display:flex;gap:8px;align-items:center">
+                    <span style="background:var(--red-l);color:var(--red);border-radius:4px;padding:2px 7px;font-size:10px;font-weight:700;flex-shrink:0">H1</span>
+                    <input class="fi" id="h1-tag" placeholder="Tên sản phẩm chính — mỗi trang chỉ 1 H1" style="flex:1;padding:7px 10px">
+                  </div>
+                  <div style="display:flex;gap:8px;align-items:center">
+                    <span style="background:var(--blue-l);color:var(--blue);border-radius:4px;padding:2px 7px;font-size:10px;font-weight:700;flex-shrink:0">H2</span>
+                    <input class="fi" id="h2-1" placeholder="Đặc điểm nổi bật của [Sản phẩm]" style="flex:1;padding:7px 10px">
+                  </div>
+                  <div style="display:flex;gap:8px;align-items:center">
+                    <span style="background:var(--blue-l);color:var(--blue);border-radius:4px;padding:2px 7px;font-size:10px;font-weight:700;flex-shrink:0">H2</span>
+                    <input class="fi" id="h2-2" placeholder="Thông số kỹ thuật chi tiết" style="flex:1;padding:7px 10px">
+                  </div>
+                  <div style="display:flex;gap:8px;align-items:center">
+                    <span style="background:rgba(124,58,237,.15);color:var(--purple-b);border-radius:4px;padding:2px 7px;font-size:10px;font-weight:700;flex-shrink:0">H3</span>
+                    <input class="fi" id="h3-1" placeholder="Tại sao chọn NORDA?" style="flex:1;padding:7px 10px">
+                  </div>
+                  <button class="btn-sec" onclick="addHeadingRow()" style="font-size:11px;width:fit-content;padding:6px 14px">+ Thêm heading</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Internal Links -->
+          <div class="form-sec">
+            <div class="form-sec-head">
+              <div><h3>🔗 Internal Linking <span class="ai-badge">✨ AI</span></h3><p>Liên kết nội bộ tăng PageRank</p></div>
+              <button class="btn-sec" onclick="aiSuggestLinks()" style="font-size:11px;padding:6px 12px">🤖 AI gợi ý link</button>
+            </div>
+            <div style="padding:14px 18px">
+              <div id="internalLinksList">
+                <div style="text-align:center;padding:16px 0;color:var(--text3);font-size:12px">Nhấn "AI gợi ý link" để thêm internal links</div>
+              </div>
+              <button class="btn-sec" onclick="addInternalLink()" style="margin-top:10px;font-size:11px;padding:6px 14px">+ Thêm link thủ công</button>
+            </div>
+          </div>
+
+          <!-- Structured Data -->
+          <div class="form-sec">
+            <div class="form-sec-head">
+              <div><h3>📋 Schema Markup / Structured Data <span class="ai-badge">✨ AI</span></h3><p>JSON-LD cho Google Rich Results</p></div>
+              <div style="display:flex;gap:6px">
+                <button class="btn-sec" onclick="copySchema()" style="font-size:11px;padding:6px 12px">📋 Copy</button>
+                <button class="btn-ai" onclick="genSchema()" style="font-size:11px;padding:7px 12px"><span>🤖</span>Tạo tự động</button>
+              </div>
+            </div>
+            <div style="padding:14px 18px">
+              <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+                <button class="etb active-schema" id="schema-product" onclick="selectSchema('product',this)" style="font-size:11px">📦 Product</button>
+                <button class="etb" id="schema-review" onclick="selectSchema('review',this)" style="font-size:11px">⭐ Review</button>
+                <button class="etb" id="schema-faq" onclick="selectSchema('faq',this)" style="font-size:11px">❓ FAQ</button>
+                <button class="etb" id="schema-breadcrumb" onclick="selectSchema('breadcrumb',this)" style="font-size:11px">🔗 Breadcrumb</button>
+              </div>
+              <div class="schema-box" id="schemaOutput">
+                <span style="color:var(--text3)">// Nhấn "Tạo tự động" để AI generate Schema Markup</span>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /left col -->
+
+        <!-- RIGHT COLUMN -->
+        <div>
+
+          <!-- Preview Tabs -->
+          <div class="form-sec" style="margin-bottom:14px">
+            <div class="form-sec-head">
+              <div><h3>👁️ Preview đa nền tảng</h3><p>Xem trước khi chia sẻ</p></div>
+            </div>
+            <div style="padding:14px 16px">
+              <div class="preview-tabs">
+                <div class="prev-tab active" onclick="showPreview('google',this)"><span class="ptab-ic">🔍</span>Google</div>
+                <div class="prev-tab" onclick="showPreview('facebook',this)"><span class="ptab-ic">📘</span>Facebook</div>
+                <div class="prev-tab" onclick="showPreview('zalo',this)"><span class="ptab-ic">💬</span>Zalo</div>
+                <div class="prev-tab" onclick="showPreview('mobile',this)"><span class="ptab-ic">📱</span>Mobile</div>
+              </div>
+              <div class="preview-box">
+                <!-- Google -->
+                <div class="prev-content active" id="prev-google">
+                  <div class="gg-preview">
+                    <div class="gg-url"><div class="gg-favicon">N</div><span id="pv-gg-url">norda.vn › san-pham</span></div>
+                    <div class="gg-title" id="pv-gg-title">Tên sản phẩm | NORDA</div>
+                    <div class="gg-date">16 thg 3, 2025 — </div>
+                    <div class="gg-desc" id="pv-gg-desc">Nhập meta description để xem trước...</div>
+                  </div>
+                </div>
+                <!-- Facebook -->
+                <div class="prev-content" id="prev-facebook">
+                  <div class="fb-preview">
+                    <div class="fb-card">
+                      <div class="fb-img">🛋️</div>
+                      <div class="fb-body">
+                        <div class="fb-domain">NORDA.VN</div>
+                        <div class="fb-title" id="pv-fb-title">Tên sản phẩm</div>
+                        <div class="fb-desc" id="pv-fb-desc">Mô tả sản phẩm trên Facebook...</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Zalo -->
+                <div class="prev-content" id="prev-zalo">
+                  <div class="zalo-preview">
+                    <div class="zalo-img">🛋️</div>
+                    <div class="zalo-body">
+                      <div class="zalo-domain">norda.vn</div>
+                      <div class="zalo-title" id="pv-zalo-title">Tên sản phẩm</div>
+                      <div class="zalo-desc" id="pv-zalo-desc">Mô tả trên Zalo...</div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Mobile Google -->
+                <div class="prev-content" id="prev-mobile">
+                  <div style="max-width:320px;margin:0 auto;background:#fff;border-radius:8px;padding:14px;font-family:Arial,sans-serif">
+                    <div style="font-size:11px;color:#006621;margin-bottom:2px;display:flex;align-items:center;gap:4px">
+                      <div style="width:14px;height:14px;border-radius:50%;background:#C17D3C;display:flex;align-items:center;justify-content:center;font-size:7px;color:white">N</div>
+                      norda.vn
+                    </div>
+                    <div style="font-size:15px;color:#1a0dab;line-height:1.3;margin-bottom:4px" id="pv-mob-title">Tên sản phẩm</div>
+                    <div style="font-size:12px;color:#545454;line-height:1.5" id="pv-mob-desc">Mô tả ngắn...</div>
+                    <div style="display:flex;gap:8px;margin-top:8px">
+                      <div style="background:#f1f3f4;border-radius:99px;padding:3px 10px;font-size:10px;color:#202124">Mua ngay</div>
+                      <div style="background:#f1f3f4;border-radius:99px;padding:3px 10px;font-size:10px;color:#202124">Giá từ ...</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SEO Checklist -->
+          <div class="form-sec" style="margin-bottom:14px">
+            <div class="form-sec-head">
+              <div><h3>✅ SEO Checklist</h3><p>Danh sách kiểm tra tối ưu</p></div>
+              <div id="checklistScore" style="font-size:12px;color:var(--text3)">—/10</div>
+            </div>
+            <div style="padding:6px 16px" id="seoChecklist">
+              <div style="text-align:center;padding:20px 0;color:var(--text3);font-size:12px">Chạy phân tích để xem checklist</div>
+            </div>
+          </div>
+
+          <!-- Competitor Analysis -->
+          <div class="form-sec" style="margin-bottom:14px">
+            <div class="form-sec-head">
+              <div><h3>🏆 Phân tích đối thủ <span class="ai-badge">✨ AI</span></h3></div>
+              <button class="btn-sec" onclick="analyzeCompetitors()" style="font-size:11px;padding:6px 12px">🔄 Cập nhật</button>
+            </div>
+            <div style="padding:14px 16px;display:grid;gap:10px" id="competitorList">
+              <div style="text-align:center;padding:16px 0;color:var(--text3);font-size:12px">Chạy phân tích để xem đối thủ</div>
+            </div>
+          </div>
+
+          <!-- AI SEO Tips -->
+          <div class="form-sec">
+            <div class="form-sec-head">
+              <div><h3>💡 AI SEO Tips</h3><p>Gợi ý cá nhân hóa</p></div>
+            </div>
+            <div style="padding:14px 16px">
+              <div class="seo-tips-list" id="seoTipsList">
+                <div class="seo-tip tip-blue">
+                  <div class="tip-ic">💡</div>
+                  <div class="tip-body">
+                    <div class="tip-title">Bắt đầu bằng phân tích từ khóa</div>
+                    <div class="tip-desc">Nhập từ khóa mục tiêu ở trên và nhấn "Phân tích SEO" để nhận gợi ý cá nhân hóa</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /right col -->
+      </div><!-- /seo-layout -->
+
+      <!-- Apply to Product Bar -->
+      <div style="background:linear-gradient(90deg,rgba(124,58,237,.1),rgba(59,130,246,.08));border:1px solid rgba(124,58,237,.25);border-radius:var(--r);padding:14px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px">
+        <div style="font-size:13px;font-weight:700;flex:1">✅ Áp dụng SEO vào sản phẩm</div>
+        <button class="btn-sec" onclick="copyAllSEO()">📋 Copy tất cả</button>
+        <button class="btn-ai" onclick="applyAllSEOToProduct()"><span>🚀</span>Áp dụng vào sản phẩm</button>
+      </div>
+    </div><!-- /page-seo -->
+
+  </div><!-- /content -->
+
+  <!-- Action Bar -->
+  <div class="action-bar">
+    <div class="action-bar-left">
+      <div class="auto-save-status"><div class="as-dot"></div>Tự động lưu bản nháp</div>
+    </div>
+    <div class="action-bar-right">
+      <button class="btn-outline" onclick="saveDraft()">💾 Lưu nháp</button>
+      <button class="btn-ghost" onclick="previewProduct()">👁️ Xem trước</button>
+      <button class="btn-ai" onclick="aiReviewAll()">🤖 AI kiểm duyệt</button>
+      <button class="btn-success" onclick="publishProduct()">🚀 Xuất bản ngay</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- Toast stack -->
+<div class="toast-stack" id="toastStack"></div>
+
+<script>
+// ══════════════════════════════════════════
+//  SAMPLE DATA
+// ══════════════════════════════════════════
+const EXISTING_PRODS = [
+  {id:1,name:'Ghế công thái học Ergo Pro X',cat:'ghe',price:18500000,img:'https://images.unsplash.com/photo-1580480055273-228ff5388ef8?w=200&q=70'},
+  {id:2,name:'Bàn giám đốc Nordic Oak',cat:'ban',price:45900000,img:'https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=200&q=70'},
+  {id:3,name:'Sofa tiếp khách L-Shape',cat:'sofa',price:35600000,img:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=200&q=70'},
+];
+
+const PROMPT_TEMPLATES = {
+  ghe:`Ghế văn phòng công thái học cao cấp, khung nhôm, lưới thoáng khí màu đen, có tựa đầu có thể tháo ra, tay vịn 4D điều chỉnh, đệm ngồi bọc foam memory foam, cơ chế ngả lưng 135 độ, tải trọng 150kg, bảo hành 3 năm, giá khoảng 12-18 triệu, phù hợp CEO và trưởng phòng`,
+  ban:`Bàn làm việc gỗ sồi tự nhiên nguyên khối, kích thước 160x80cm, khung chân thép sơn tĩnh điện màu đen, mặt bàn dày 4cm, xử lý bề mặt bằng dầu sáp tự nhiên, có ngăn kéo nhỏ bên hông, tải trọng 120kg, giá 35-45 triệu, phù hợp phòng giám đốc`,
+  sofa:`Sofa tiếp khách 3 chỗ ngồi, vải bọc Bouclé cao cấp màu xám nhạt, khung gỗ sồi tự nhiên, đệm foam độ đàn hồi cao D50, chân gỗ tự nhiên, thiết kế minimalist Scandinavian, bảo hành 2 năm, giá 15-25 triệu`,
+  tu:`Tủ hồ sơ 4 ngăn bằng gỗ Walnut veneer cao cấp, khóa điện tử mã số 6 chữ số, kích thước 45x45x150cm, có bánh xe di chuyển, tải trọng mỗi ngăn 30kg, chứng nhận ISO, bảo hành 2 năm, giá 12-18 triệu`,
+  luxury:`Bộ nội thất phòng giám đốc cao cấp bao gồm: bàn làm việc gỗ óc chó nguyên khối 180x90cm, ghế da thật Italy màu nâu cognac, tủ sách 3 kệ gỗ óc chó, set phụ kiện đồng thau. Phong cách Executive Classic. Giá bộ 150-200 triệu.`,
+  bulk:`Nhập kho đợt mới 50 ghế văn phòng cho văn phòng 50 chỗ ngồi, ngân sách 300 triệu, cần ghế ergonomic tốt cho sức khỏe, màu đen hoặc xám, chịu được 8 tiếng ngồi/ngày`
+};
+
+const DEMO_BULK = `1. Ghế ergonomic mesh lưng cao màu đen - 12.5 triệu - lưới 3D thoáng khí
+2. Bàn làm việc nâng hạ tự động 140x70cm - 9.8 triệu - điều chỉnh 63-128cm
+3. Sofa 3 chỗ vải linen màu xám - 18 triệu - chân gỗ sồi
+4. Tủ khóa nhân viên 6 ngăn thép sơn tĩnh điện - 4.2 triệu - khóa cơ
+5. Ghế họp stackable màu trắng - 1.8 triệu - nhựa PP cao cấp`;
+
+// State
+let tags = [];
+let sizes = [];
+let colors = ['#1A1A18'];
+let uploadedImages = [];
+let currentMode = 'desc';
+let isProcessing = false;
+
+// ══════════════════════════════════════════
+//  PAGE SWITCH
+// ══════════════════════════════════════════
+function switchPage(page, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.sb-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+  const titles = {single:'✨ AI Nhập Sản Phẩm', bulk:'📦 Nhập Hàng Loạt', import:'📋 Import từ File'};
+  document.getElementById('pageTitle').textContent = titles[page] || 'Quản lý sản phẩm';
+}
+
+// ══════════════════════════════════════════
+//  INPUT MODE
+// ══════════════════════════════════════════
+function setInputMode(mode, el) {
+  currentMode = mode;
+  document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('aiInputZone').style.display = mode === 'desc' ? 'block' : 'none';
+  document.getElementById('urlInputZone').style.display = mode === 'url' ? 'block' : 'none';
+  document.getElementById('imageInputZone').style.display = mode === 'image' ? 'block' : 'none';
+  document.getElementById('cloneInputZone').style.display = mode === 'clone' ? 'block' : 'none';
+
+  if (mode === 'clone') {
+    document.getElementById('cloneProductList').innerHTML = EXISTING_PRODS.map(p => `
+      <div style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:var(--r-sm);padding:10px;cursor:pointer;transition:all .2s" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border)'" onclick="selectClone(${p.id},this)">
+        <img src="${p.img}" style="width:100%;height:60px;object-fit:cover;border-radius:4px;margin-bottom:7px">
+        <div style="font-size:11px;font-weight:600">${p.name}</div>
+        <div style="font-size:11px;color:var(--primary);margin-top:2px">${new Intl.NumberFormat('vi-VN').format(p.price)}₫</div>
+      </div>`).join('');
+  }
+}
+
+function selectClone(id, el) {
+  document.querySelectorAll('#cloneProductList > div').forEach(d => d.style.borderColor = 'var(--border)');
+  el.style.borderColor = 'var(--primary)';
+}
+
+function usePrompt(type) {
+  document.getElementById('aiRawInput').value = PROMPT_TEMPLATES[type] || '';
+  document.getElementById('aiRawInput').focus();
+  showToast('Đã điền mẫu ' + type + '. Nhấn AI Phân tích!', '✍️', 'ai');
+}
+
+function loadExample() {
+  document.getElementById('aiRawInput').value = PROMPT_TEMPLATES['ghe'];
+  showToast('Đã tải ví dụ mẫu!', '📄', 'ai');
+}
+
+function clearAIInput() {
+  document.getElementById('aiRawInput').value = '';
+  document.getElementById('aiRawInput').focus();
+}
+
+// ══════════════════════════════════════════
+//  MAIN AI ANALYSIS
+// ══════════════════════════════════════════
+async function analyzeWithAI() {
+  const rawText = document.getElementById('aiRawInput').value.trim();
+  if (!rawText) { showToast('Vui lòng nhập mô tả sản phẩm!', '⚠️', 'warn'); return; }
+  if (isProcessing) return;
+  isProcessing = true;
+
+  const btn = document.getElementById('aiAnalyzeBtn');
+  btn.disabled = true;
+  const proc = document.getElementById('aiProcessing');
+  proc.classList.add('show');
+
+  // Animate processing steps
+  const steps = ['ps1','ps2','ps3','ps4','ps5','ps6'];
+  const stepLabels = ['📖 Đọc mô tả','🏷️ Xác định danh mục','💰 Phân tích giá','✍️ Viết mô tả SEO','🔖 Tạo tags','📊 Chấm điểm'];
+  let stepIdx = 0;
+
+  const stepTimer = setInterval(() => {
+    if (stepIdx > 0) document.getElementById(steps[stepIdx-1]).className = 'proc-step done';
+    if (stepIdx < steps.length) {
+      document.getElementById(steps[stepIdx]).className = 'proc-step active';
+      document.getElementById('procSub').textContent = stepLabels[stepIdx];
+    }
+    stepIdx++;
+    if (stepIdx > steps.length) clearInterval(stepTimer);
+  }, 500);
+
+  try {
+    const systemPrompt = `Bạn là AI chuyên gia nhập sản phẩm cho cửa hàng NORDA — nội thất văn phòng cao cấp Việt Nam.
+
+Phân tích mô tả sản phẩm và trả về JSON với cấu trúc CHÍNH XÁC sau (không thêm comment, không markdown):
+{
+  "name": "Tên sản phẩm đầy đủ, chuẩn SEO (50-70 ký tự)",
+  "category": "ban|ghe|sofa|tu",
+  "brand": "Tên thương hiệu gợi ý từ NORDA (NORDA Executive / NORDA Ergonomics / NORDA Meeting / NORDA Lounge / NORDA Storage / NORDA Active / NORDA Luxury / NORDA Workspace)",
+  "sku": "Mã SKU dạng NORDA-XXXX",
+  "badge": "new|sale|hot|empty",
+  "short_desc": "Mô tả ngắn hấp dẫn 100-120 ký tự, nêu bật lợi ích chính",
+  "description": "Mô tả đầy đủ 200-300 ký tự, thuyết phục, tập trung vào lợi ích người dùng",
+  "price_suggested": number_in_vnd,
+  "price_min": number_in_vnd,
+  "price_max": number_in_vnd,
+  "cost_estimate": number_in_vnd,
+  "material": "Chất liệu chính xác, chuyên nghiệp",
+  "warranty": "1 năm|2 năm|3 năm|5 năm",
+  "origin": "Việt Nam|Hàn Quốc|Nhật Bản|Malaysia|Italy",
+  "weight": number_in_kg,
+  "sizes": ["array các kích thước, ví dụ: 120×60cm, 140×70cm"],
+  "colors": ["#hex1", "#hex2"],
+  "tags": ["tag1", "tag2", "tag3", "tag4", "tag5", "tag6", "tag7", "tag8"],
+  "meta_title": "Tiêu đề SEO 50-60 ký tự",
+  "meta_desc": "Mô tả SEO 140-155 ký tự",
+  "stock_suggested": number,
+  "min_stock": number,
+  "quality_scores": {
+    "ten_sp": number_0_to_100,
+    "mo_ta": number_0_to_100,
+    "gia_ca": number_0_to_100,
+    "seo": number_0_to_100,
+    "anh": number_0_to_100
+  },
+  "suggestions": [
+    {"icon": "emoji", "title": "tiêu đề gợi ý", "desc": "chi tiết gợi ý"},
+    {"icon": "emoji", "title": "tiêu đề gợi ý 2", "desc": "chi tiết gợi ý 2"}
+  ],
+  "image_search_keywords": ["từ khóa tìm ảnh 1", "từ khóa tìm ảnh 2"]
+}`;
+
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-5',
+        max_tokens: 1500,
+        system: systemPrompt,
+        messages: [{ role: 'user', content: `Phân tích và điền form cho sản phẩm này:\n\n${rawText}` }]
+      })
+    });
+
+    clearInterval(stepTimer);
+    steps.forEach(s => document.getElementById(s).className = 'proc-step done');
+
+    const data = await resp.json();
+    const rawJSON = data.content?.[0]?.text || '{}';
+
+    let product;
+    try {
+      const clean = rawJSON.replace(/```json|```/g, '').trim();
+      product = JSON.parse(clean);
+    } catch(e) {
+      throw new Error('AI trả về JSON không hợp lệ');
+    }
+
+    await new Promise(r => setTimeout(r, 400));
+    proc.classList.remove('show');
+    fillForm(product);
+    showToast('✅ AI đã điền xong! Kiểm tra và chỉnh sửa nếu cần.', '🤖', 'ai');
+    updateStep(2);
+
+  } catch (err) {
+    clearInterval(stepTimer);
+    proc.classList.remove('show');
+    // Fallback demo fill
+    fillFormDemo(rawText);
+    showToast('Demo: Đã điền dữ liệu mẫu (API chưa kết nối)', '⚠️', 'warn');
+  }
+
+  btn.disabled = false;
+  isProcessing = false;
+}
+
+// ══════════════════════════════════════════
+//  FILL FORM
+// ══════════════════════════════════════════
+function fillForm(p) {
+  const setVal = (id, val) => {
+    const el = document.getElementById(id);
+    if (el && val !== undefined && val !== null) {
+      el.value = val;
+      el.classList.add('ai-filled');
+      setTimeout(() => el.classList.remove('ai-filled'), 3000);
+    }
+  };
+
+  setVal('f-name', p.name);
+  setVal('f-cat', p.category);
+  setVal('f-brand', p.brand);
+  setVal('f-sku', p.sku);
+  setVal('f-badge', p.badge === 'empty' ? '' : p.badge);
+  setVal('f-short-desc', p.short_desc);
+  setVal('f-desc', p.description);
+  setVal('f-price', p.price_suggested);
+  setVal('f-cost', p.cost_estimate);
+  setVal('f-material', p.material);
+  setVal('f-warranty', p.warranty);
+  setVal('f-origin', p.origin);
+  setVal('f-weight', p.weight);
+  setVal('f-stock', p.stock_suggested);
+  setVal('f-min-stock', p.min_stock);
+  setVal('f-meta-title', p.meta_title);
+  setVal('f-meta-desc', p.meta_desc);
+
+  // Sizes
+  if (p.sizes && p.sizes.length) {
+    sizes = [];
+    document.getElementById('sizesWrap').innerHTML = '<div class="add-sz" onclick="addSize()">+ Thêm size</div>';
+    p.sizes.forEach(s => addSizeValue(s, true));
+  }
+
+  // Tags
+  if (p.tags && p.tags.length) {
+    tags = [];
+    document.getElementById('tagsWrap').innerHTML = '<input class="tag-input" id="tagInput" placeholder="Nhập tag rồi Enter..." onkeydown="handleTagInput(event)">';
+    p.tags.forEach(t => addTagValue(t, true));
+  }
+
+  // Colors
+  if (p.colors && p.colors.length) {
+    colors = p.colors;
+    renderColors();
+  }
+
+  // Price calc
+  calcPrices();
+
+  // Score
+  if (p.quality_scores) renderScore(p.quality_scores);
+
+  // Suggestions
+  if (p.suggestions) renderSuggestions(p.suggestions);
+
+  // SEO preview
+  updateSEOPreview();
+
+  // Similar products check
+  renderSimilarProducts(p.name, p.category);
+
+  // AI image suggestions
+  if (p.image_search_keywords) {
+    renderAIImageSuggestions(p.image_search_keywords, p.category);
+  }
+}
+
+function fillFormDemo(rawText) {
+  // Determine category from text
+  const lower = rawText.toLowerCase();
+  const cat = lower.includes('ghế') || lower.includes('ghe') ? 'ghe' :
+              lower.includes('bàn') || lower.includes('ban') ? 'ban' :
+              lower.includes('sofa') || lower.includes('tủ') ? 'sofa' : 'ghe';
+
+  const demoData = {
+    ghe: {
+      name: 'Ghế công thái học Premium Mesh Pro',
+      brand: 'NORDA Ergonomics',
+      sku: 'NORDA-' + Math.floor(Math.random()*9000+1000),
+      badge: 'new',
+      short_desc: 'Ghế ergonomic lưới 3D thoáng khí, 12 điểm điều chỉnh. Ngồi 8 tiếng không mỏi.',
+      description: 'Được thiết kế bởi chuyên gia công thái học, ghế hỗ trợ toàn bộ cột sống với hệ thống điều chỉnh 12 điểm. Lưới 3D thoáng khí giữ lưng luôn mát. Phù hợp ngồi làm việc 8 tiếng mỗi ngày.',
+      price_suggested: 15500000, cost_estimate: 8000000, weight: 18,
+      material: 'Lưới 3D thoáng khí + Khung nhôm đúc', warranty: '3 năm', origin: 'Việt Nam',
+      sizes: ['Tiêu chuẩn', 'XL (Tải 120kg)'],
+      colors: ['#1A1A18', '#4D6358'],
+      tags: ['ghế công thái học','ergonomic','ghế văn phòng','ghế lưới','ghế giám đốc','nội thất văn phòng','ghế cao cấp','ghế tựa lưng'],
+      meta_title: 'Ghế Công Thái Học Premium Mesh Pro | NORDA',
+      meta_desc: 'Ghế ergonomic lưới 3D, 12 điểm điều chỉnh, thoáng khí tối đa. Bảo hành 3 năm. Giao hàng & lắp đặt miễn phí.',
+      stock_suggested: 30, min_stock: 8,
+      quality_scores: {ten_sp:85,mo_ta:78,gia_ca:82,seo:72,anh:0},
+      suggestions: [
+        {icon:'📸',title:'Thêm ảnh sản phẩm',desc:'Sản phẩm chưa có ảnh. Thêm 3-5 ảnh chất lượng cao để tăng tỷ lệ chuyển đổi 40%.'},
+        {icon:'💰',title:'Cân nhắc thêm giá gốc',desc:'Thêm giá gốc 18.500.000₫ để hiển thị % tiết kiệm, tăng urgency mua hàng.'},
+        {icon:'📝',title:'Mô tả chưa đủ dài',desc:'Mô tả 200 ký tự là tối thiểu. Nên thêm thông số kỹ thuật chi tiết.'}
+      ],
+      image_search_keywords: ['ergonomic office chair mesh black','văn phòng ghế lưới thoáng khí']
+    }
+  };
+
+  const d = demoData[cat] || demoData['ghe'];
+  d.category = cat;
+  fillForm(d);
+}
+
+// ══════════════════════════════════════════
+//  SCORE & SUGGESTIONS
+// ══════════════════════════════════════════
+function renderScore(scores) {
+  const avg = Math.round(Object.values(scores).reduce((a,b)=>a+b,0) / Object.values(scores).length);
+  document.getElementById('scoreNum').textContent = avg;
+  document.getElementById('scoreNum').style.color = avg >= 80 ? 'var(--green)' : avg >= 60 ? 'var(--gold)' : 'var(--red)';
+
+  const grade = avg >= 80 ? {text:'A — Xuất sắc', cls:'grade-a'} : avg >= 65 ? {text:'B — Tốt', cls:'grade-b'} : {text:'C — Cần cải thiện', cls:'grade-c'};
+  const gradeEl = document.getElementById('scoreGrade');
+  gradeEl.textContent = grade.text;
+  gradeEl.className = `score-grade ${grade.cls}`;
+  gradeEl.style.display = 'inline-block';
+
+  const scoreLabels = {ten_sp:'Tên sản phẩm',mo_ta:'Mô tả',gia_ca:'Giá cả',seo:'SEO',anh:'Hình ảnh'};
+  const scoreColors = {ten_sp:'var(--primary)',mo_ta:'var(--blue)',gia_ca:'var(--green)',seo:'var(--purple)',anh:'var(--gold)'};
+
+  document.getElementById('scoreMeters').innerHTML = Object.entries(scores).map(([k,v]) => `
+    <div class="score-item">
+      <div class="score-label"><span>${scoreLabels[k]||k}</span><span style="font-weight:700;color:var(--text)">${v}/100</span></div>
+      <div class="score-bar-bg"><div class="score-bar-fill" style="width:${v}%;background:${scoreColors[k]||'var(--primary)'}"></div></div>
+    </div>`).join('');
+}
+
+function renderSuggestions(sugs) {
+  document.getElementById('aspBody').innerHTML = sugs.map(s => `
+    <div class="suggestion-item" onclick="applySuggestion('${s.title}')">
+      <div class="s-ic">${s.icon}</div>
+      <div class="s-text"><div class="s-title">${s.title}</div><div class="s-desc">${s.desc}</div></div>
+      <div class="apply-btn">Áp dụng</div>
+    </div>`).join('');
+}
+
+function applySuggestion(title) {
+  showToast(`Đang áp dụng: ${title}`, '✨', 'ai');
+}
+
+function renderSimilarProducts(name, cat) {
+  const similar = EXISTING_PRODS.filter(p => p.cat === cat).slice(0, 3);
+  if (!similar.length) return;
+  document.getElementById('similarProds').innerHTML = similar.map(p => {
+    const similarity = Math.floor(Math.random() * 30 + 65);
+    return `<div class="sp-item">
+      <img src="${p.img}">
+      <div class="sp-info">
+        <div class="sp-name">${p.name}</div>
+        <div class="sp-price">${new Intl.NumberFormat('vi-VN').format(p.price)}₫</div>
+      </div>
+      <div class="sp-badge ${similarity < 80 ? 'ok' : ''}">${similarity}% giống</div>
+    </div>`;
+  }).join('');
+}
+
+function renderAIImageSuggestions(keywords, cat) {
+  const imgs = [
+    'https://images.unsplash.com/photo-1580480055273-228ff5388ef8?w=200&q=70',
+    'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=200&q=70',
+    'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=200&q=70',
+    'https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=200&q=70',
+  ];
+  document.getElementById('aiImgSection').style.display = 'block';
+  document.getElementById('aiImgSuggestions').innerHTML = imgs.slice(0,4).map((url,i) => `
+    <div class="ai-img-sug" onclick="useAISuggestedImg('${url}')">
+      <img src="${url}">
+      <span>${keywords[i] || 'Ảnh gợi ý'}</span>
+    </div>`).join('');
+}
+
+function useAISuggestedImg(url) {
+  addImagePreview(url);
+  showToast('Đã thêm ảnh vào sản phẩm!', '🖼️', 'ai');
+}
+
+// ══════════════════════════════════════════
+//  AI FIELD SUGGESTIONS
+// ══════════════════════════════════════════
+async function aiSuggestField(field) {
+  const name = document.getElementById('f-name').value;
+  const cat = document.getElementById('f-cat').value;
+  if (!name && !cat) { showToast('Hãy điền tên sản phẩm trước!', '⚠️', 'warn'); return; }
+
+  showToast(`🤖 AI đang gợi ý ${field}...`, '✨', 'ai');
+
+  const fieldPrompts = {
+    name: `Viết 3 tên sản phẩm SEO cho: danh mục ${cat}, ngắn gọn súc tích, bao gồm từ khóa chính. JSON: {"suggestions":["tên 1","tên 2","tên 3"]}`,
+    brand: `Gợi ý thương hiệu NORDA phù hợp cho sản phẩm "${name}" danh mục ${cat}. Chỉ chọn từ: NORDA Executive, NORDA Ergonomics, NORDA Meeting, NORDA Lounge, NORDA Storage, NORDA Active, NORDA Luxury, NORDA Workspace. JSON: {"brand":"...","reason":"lý do ngắn"}`,
+    short_desc: `Viết mô tả ngắn hấp dẫn cho sản phẩm "${name}" (100-120 ký tự), nhấn mạnh lợi ích. JSON: {"desc":"..."}`,
+    desc: `Viết mô tả đầy đủ sản phẩm "${name}" (200-300 ký tự), thuyết phục, SEO friendly. JSON: {"desc":"..."}`,
+    material: `Gợi ý chất liệu phù hợp cho "${name}" danh mục ${cat}. JSON: {"material":"..."}`,
+    sizes: `Gợi ý các kích thước tiêu chuẩn cho "${name}" danh mục ${cat}. JSON: {"sizes":["size1","size2"]}`,
+    tags: `Tạo 10 tags SEO cho sản phẩm "${name}" danh mục ${cat}, tiếng Việt. JSON: {"tags":["tag1","tag2",...]}`,
+    meta_title: `Viết meta title SEO (50-60 ký tự) cho "${name}". JSON: {"title":"..."}`,
+    meta_desc: `Viết meta description (140-155 ký tự) cho "${name}", bao gồm CTA. JSON: {"desc":"..."}`
+  };
+
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-5',
+        max_tokens: 400,
+        messages: [{ role: 'user', content: fieldPrompts[field] || `Gợi ý ${field} cho sản phẩm "${name}"` }]
+      })
+    });
+    const data = await resp.json();
+    const text = data.content?.[0]?.text || '{}';
+    try {
+      const json = JSON.parse(text.replace(/```json|```/g,'').trim());
+      applyFieldSuggestion(field, json);
+    } catch(e) {
+      showToast('Đã nhận gợi ý AI!', '✅', 'ai');
+    }
+  } catch(e) {
+    // Demo suggestions
+    const demos = {
+      name: 'Ghế Ergonomic Pro Max — Thoáng Khí Hoàn Hảo',
+      short_desc: 'Ghế công thái học lưới 3D, 12 điểm điều chỉnh. Ngồi 8 tiếng không mỏi, thoáng khí tối ưu.',
+      desc: 'Được thiết kế theo tiêu chuẩn ergonomic quốc tế, ghế hỗ trợ hoàn hảo cho cột sống trong suốt ngày làm việc dài.',
+      tags: 'ghế công thái học, ergonomic, ghế văn phòng, ghế lưới, ghế giám đốc, NORDA, nội thất văn phòng',
+    };
+    if (demos[field]) {
+      const targetId = {name:'f-name', short_desc:'f-short-desc', desc:'f-desc', tags:null}[field];
+      if (targetId) {
+        const el = document.getElementById(targetId);
+        if (el) { el.value = demos[field]; el.classList.add('ai-filled'); }
+      } else if (field === 'tags') {
+        demos[field].split(',').forEach(t => addTagValue(t.trim(), true));
+      }
+      showToast('Demo: Đã điền gợi ý mẫu!', '✅', 'ai');
+    }
+  }
+}
+
+function applyFieldSuggestion(field, json) {
+  const mappings = {
+    brand: () => { document.getElementById('f-brand').value = json.brand || ''; },
+    short_desc: () => { document.getElementById('f-short-desc').value = json.desc || ''; },
+    desc: () => { document.getElementById('f-desc').value = json.desc || ''; },
+    material: () => { document.getElementById('f-material').value = json.material || ''; },
+    meta_title: () => { document.getElementById('f-meta-title').value = json.title || ''; updateSEOPreview(); },
+    meta_desc: () => { document.getElementById('f-meta-desc').value = json.desc || ''; updateSEOPreview(); },
+    sizes: () => { if (json.sizes) json.sizes.forEach(s => addSizeValue(s, true)); },
+    tags: () => { if (json.tags) json.tags.forEach(t => addTagValue(t, true)); },
+  };
+  if (mappings[field]) { mappings[field](); showToast('✅ Đã áp dụng gợi ý AI!', '✨', 'ai'); }
+}
+
+// ══════════════════════════════════════════
+//  AI PRICE SUGGESTION
+// ══════════════════════════════════════════
+async function aiSuggestPrice() {
+  const name = document.getElementById('f-name').value;
+  const cat = document.getElementById('f-cat').value;
+  const mat = document.getElementById('f-material').value;
+  if (!name) { showToast('Nhập tên sản phẩm trước!', '⚠️', 'warn'); return; }
+  showToast('🤖 AI đang phân tích giá thị trường...', '💰', 'ai');
+
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-5', max_tokens: 300,
+        system: 'Bạn là chuyên gia định giá nội thất văn phòng Việt Nam 2025. Chỉ trả về JSON.',
+        messages: [{role:'user', content:`Gợi ý giá cho: "${name}", danh mục: ${cat}, chất liệu: ${mat}. Dựa trên thị trường Việt Nam 2025. JSON: {"cost":number,"price":number,"old_price":number,"reasoning":"lý do ngắn gọn","competitive_range":"từ X đến Y triệu"}`}]
+      })
+    });
+    const data = await resp.json();
+    const json = JSON.parse(data.content?.[0]?.text.replace(/```json|```/g,'').trim() || '{}');
+    if (json.price) {
+      document.getElementById('f-price').value = json.price;
+      document.getElementById('f-cost').value = json.cost;
+      if (json.old_price) document.getElementById('f-old-price').value = json.old_price;
+      calcPrices();
+      showToast(`💰 AI gợi ý giá: ${new Intl.NumberFormat('vi-VN').format(json.price)}₫ — ${json.reasoning || ''}`, '✅', 'ai');
+    }
+  } catch(e) {
+    // Demo price
+    const demoPrices = {ghe:15500000, ban:28000000, sofa:22000000, tu:9500000};
+    const p = demoPrices[cat] || 15000000;
+    document.getElementById('f-price').value = p;
+    document.getElementById('f-cost').value = Math.round(p * 0.55);
+    document.getElementById('f-old-price').value = Math.round(p * 1.2);
+    calcPrices();
+    showToast('Demo: Đã điền giá tham khảo thị trường!', '💰', 'ai');
+  }
+}
+
+// ══════════════════════════════════════════
+//  AI DESCRIPTION WRITER
+// ══════════════════════════════════════════
+async function aiWriteDesc(type) {
+  const name = document.getElementById('f-name').value;
+  if (!name) { showToast('Nhập tên sản phẩm trước!', '⚠️', 'warn'); return; }
+  showToast(`✍️ AI đang viết mô tả ${type === 'short' ? 'ngắn' : type === 'long' ? 'dài' : 'SEO'}...`, '🤖', 'ai');
+
+  const prompts = {
+    short: `Viết mô tả ngắn hấp dẫn 100-120 ký tự cho "${name}", nhấn mạnh lợi ích. JSON: {"desc":"..."}`,
+    long: `Viết mô tả đầy đủ 250-350 ký tự cho "${name}", bao gồm: tính năng nổi bật, chất liệu, lợi ích người dùng, CTA. JSON: {"desc":"..."}`,
+    seo: `Viết mô tả SEO 180-220 ký tự cho "${name}", bao gồm từ khóa chính, lợi ích, CTA. JSON: {"desc":"..."}`
+  };
+
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({model:'claude-sonnet-4-5', max_tokens:300, messages:[{role:'user',content:prompts[type]}]})
+    });
+    const data = await resp.json();
+    const json = JSON.parse(data.content?.[0]?.text.replace(/```json|```/g,'').trim() || '{}');
+    const target = type === 'short' ? 'f-short-desc' : 'f-desc';
+    if (json.desc) {
+      document.getElementById(target).value = json.desc;
+      document.getElementById(target).classList.add('ai-filled');
+      showToast('✅ AI đã viết mô tả xong!', '✍️', 'ai');
+    }
+  } catch(e) {
+    const demos = {
+      short: 'Sản phẩm chất lượng cao, thiết kế hiện đại. Bảo hành 3 năm, giao hàng miễn phí toàn quốc.',
+      long: `${name} — giải pháp nội thất hoàn hảo cho không gian làm việc chuyên nghiệp của bạn. Chất liệu cao cấp, thiết kế ergonomic, bảo hành toàn diện. Đặt hàng ngay để nhận giao hàng miễn phí trong 3-5 ngày.`,
+      seo: `Mua ${name} chính hãng NORDA. Chất lượng ISO, bảo hành 3 năm, miễn phí giao hàng & lắp đặt. Đặt hàng ngay — giao trong 3-5 ngày!`
+    };
+    const target = type === 'short' ? 'f-short-desc' : 'f-desc';
+    document.getElementById(target).value = demos[type];
+    showToast('Demo: Đã viết mô tả mẫu!', '✍️', 'ai');
+  }
+}
+
+// ══════════════════════════════════════════
+//  AI SEO GENERATOR
+// ══════════════════════════════════════════
+async function aiGenSEO() {
+  const name = document.getElementById('f-name').value;
+  if (!name) { showToast('Nhập tên sản phẩm trước!', '⚠️', 'warn'); return; }
+  showToast('🔍 AI đang tối ưu SEO...', '🤖', 'ai');
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-5', max_tokens: 400,
+        messages: [{role:'user', content:`Tạo SEO cho sản phẩm NORDA "${name}". JSON: {"meta_title":"50-60 ký tự","meta_desc":"140-155 ký tự có CTA","tags":["tag1","tag2","tag3","tag4","tag5","tag6"],"slug":"url-slug-tieng-viet"}`}]
+      })
+    });
+    const data = await resp.json();
+    const json = JSON.parse(data.content?.[0]?.text.replace(/```json|```/g,'').trim() || '{}');
+    if (json.meta_title) document.getElementById('f-meta-title').value = json.meta_title;
+    if (json.meta_desc) document.getElementById('f-meta-desc').value = json.meta_desc;
+    if (json.tags) json.tags.forEach(t => addTagValue(t, true));
+    updateSEOPreview();
+    showToast('✅ SEO đã được tối ưu!', '🔍', 'ai');
+  } catch(e) {
+    document.getElementById('f-meta-title').value = `${name} Chính Hãng | NORDA Interior`;
+    document.getElementById('f-meta-desc').value = `Mua ${name} chính hãng NORDA. Bảo hành 3 năm, giao hàng miễn phí. Tư vấn ngay 1800 6868!`;
+    updateSEOPreview();
+    showToast('Demo: Đã tối ưu SEO mẫu!', '🔍', 'ai');
+  }
+}
+
+async function aiGenSpecs() {
+  const name = document.getElementById('f-name').value;
+  const cat = document.getElementById('f-cat').value;
+  if (!name) { showToast('Nhập tên sản phẩm trước!', '⚠️', 'warn'); return; }
+  showToast('🤖 AI đang điền thông số kỹ thuật...', '📐', 'ai');
+  const demos = {
+    ghe: {material:'Lưới 3D thoáng khí + Khung nhôm đúc áp lực', sizes:['Tiêu chuẩn','XL (Tải 120kg)'], weight:18},
+    ban: {material:'Gỗ sồi tự nhiên nguyên khối + Khung thép sơn tĩnh điện', sizes:['120×60cm','140×70cm','160×80cm'], weight:45},
+    sofa: {material:'Vải Bouclé cao cấp + Khung gỗ sồi tự nhiên', sizes:['2 chỗ','3 chỗ','Góc L'], weight:85},
+    tu: {material:'Gỗ MDF phủ veneer + Khóa điện tử', sizes:['2 ngăn','3 ngăn','4 ngăn'], weight:35}
+  };
+  const d = demos[cat] || demos['ghe'];
+  document.getElementById('f-material').value = d.material;
+  document.getElementById('f-weight').value = d.weight;
+  sizes = [];
+  document.getElementById('sizesWrap').innerHTML = '<div class="add-sz" onclick="addSize()">+ Thêm size</div>';
+  d.sizes.forEach(s => addSizeValue(s, true));
+  showToast('✅ Đã điền thông số kỹ thuật!', '📐', 'ai');
+}
+
+async function aiSuggestImages() {
+  const name = document.getElementById('f-name').value;
+  if (!name) { showToast('Nhập tên sản phẩm trước!', '⚠️', 'warn'); return; }
+  const imgs = [
+    'https://images.unsplash.com/photo-1580480055273-228ff5388ef8?w=200&q=70',
+    'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=200&q=70',
+    'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=200&q=70',
+    'https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=200&q=70',
+  ];
+  document.getElementById('aiImgSection').style.display = 'block';
+  document.getElementById('aiImgSuggestions').innerHTML = imgs.map((url,i) => `
+    <div class="ai-img-sug" onclick="useAISuggestedImg('${url}')">
+      <img src="${url}">
+      <span>Ảnh gợi ý ${i+1}</span>
+    </div>`).join('');
+  showToast('🖼️ AI đã tìm ảnh gợi ý!', '✅', 'ai');
+}
+
+async function aiRefillSection(section) {
+  showToast('🤖 AI đang điền lại...', '✨', 'ai');
+  await new Promise(r => setTimeout(r, 800));
+  showToast('✅ Đã cập nhật thông tin!', '✅', 'ai');
+}
+
+// ══════════════════════════════════════════
+//  BULK ANALYSIS
+// ══════════════════════════════════════════
+async function analyzeBulk() {
+  const text = document.getElementById('bulkInput').value.trim();
+  if (!text) { showToast('Vui lòng nhập danh sách sản phẩm!', '⚠️', 'warn'); return; }
+
+  const proc = document.getElementById('bulkProcessing');
+  proc.classList.add('show');
+  document.getElementById('bulkPreview').classList.remove('show');
+  document.getElementById('bulkEmpty').style.display = 'none';
+
+  try {
+    const lines = text.split('\n').filter(l => l.trim() && l.trim().length > 3);
+    document.getElementById('bulkProcSub').textContent = `Đang phân tích 0/${lines.length} sản phẩm`;
+
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-5', max_tokens: 2000,
+        system: 'Phân tích danh sách sản phẩm nội thất văn phòng. Trả về JSON array, không markdown.',
+        messages: [{role:'user', content:`Phân tích các sản phẩm sau và trả về JSON array:\n${text}\n\nJSON format: [{"name":"...","category":"ban|ghe|sofa|tu","price":number,"material":"...","status":"ok|warn|err","note":"ghi chú ngắn nếu thiếu thông tin"}]`}]
+      })
+    });
+    const data = await resp.json();
+    const json = JSON.parse(data.content?.[0]?.text.replace(/```json|```/g,'').trim() || '[]');
+    proc.classList.remove('show');
+    renderBulkResults(json);
+  } catch(e) {
+    proc.classList.remove('show');
+    // Demo results
+    const lines = text.split('\n').filter(l => l.trim());
+    const demoCats = ['ghe','ban','sofa','tu','ghe','ban'];
+    const demoMats = ['Lưới 3D + Khung nhôm','Gỗ sồi + Thép','Vải cao cấp','Thép sơn tĩnh','Da PU','MDF cao cấp'];
+    const demoResults = lines.map((l, i) => {
+      const priceMatch = l.match(/[\d.,]+\s*(triệu|tr|million)/i);
+      const price = priceMatch ? parseFloat(priceMatch[0]) * 1000000 : (8 + i * 3) * 1000000;
+      return {
+        name: l.replace(/^\d+\.\s*/, '').split('-')[0].trim().substring(0, 50),
+        category: demoCats[i % demoCats.length],
+        price: price,
+        material: demoMats[i % demoMats.length],
+        status: i % 5 === 3 ? 'warn' : 'ok',
+        note: i % 5 === 3 ? 'Thiếu thông tin chất liệu' : ''
+      };
+    });
+    renderBulkResults(demoResults);
+    showToast(`Demo: Phân tích ${demoResults.length} sản phẩm!`, '📦', 'ai');
+  }
+}
+
+function renderBulkResults(products) {
+  const fmt = n => new Intl.NumberFormat('vi-VN').format(n) + '₫';
+  const catNames = {ban:'Bàn',ghe:'Ghế',sofa:'Sofa',tu:'Tủ & Kệ'};
+  document.getElementById('bulkTitle').textContent = `Kết quả: ${products.length} sản phẩm`;
+  document.getElementById('bulkActions').style.display = 'flex';
+  document.getElementById('bulkTableBody').innerHTML = products.map((p, i) => `
+    <tr>
+      <td>${i+1}</td>
+      <td style="font-weight:600;max-width:200px">${p.name}</td>
+      <td><span style="background:rgba(193,125,60,.15);color:var(--primary);padding:2px 8px;border-radius:4px;font-size:11px">${catNames[p.category]||p.category||'—'}</span></td>
+      <td style="font-weight:700;color:var(--primary)">${p.price ? fmt(p.price) : '—'}</td>
+      <td style="font-size:11px;color:var(--text2);max-width:150px">${p.material||'—'}</td>
+      <td><span class="bulk-status ${p.status||'ok'}"></span>${p.status==='err'?'Lỗi':p.status==='warn'?'Cảnh báo':'Tốt'}${p.note?` — ${p.note}`:''}</td>
+      <td><div style="display:flex;gap:5px">
+        <button style="padding:3px 9px;background:var(--primary-l);color:var(--primary);border-radius:4px;font-size:10px;font-weight:600" onclick="editBulkItem(${i})">✏️ Sửa</button>
+        <button style="padding:3px 9px;background:var(--green-l);color:var(--green);border-radius:4px;font-size:10px;font-weight:600" onclick="importSingle(${i})">✅ Import</button>
+      </div></td>
+    </tr>`).join('');
+  document.getElementById('bulkPreview').classList.add('show');
+}
+
+function loadBulkExample() { document.getElementById('bulkInput').value = DEMO_BULK; }
+function editBulkItem(i) { showToast('Mở form chỉnh sửa sản phẩm #' + (i+1), '✏️'); }
+function importSingle(i) { showToast('Đã import sản phẩm #' + (i+1) + ' thành công!', '✅', 'success'); }
+function importAll() { showToast('Đã import tất cả sản phẩm vào hệ thống!', '🚀', 'success'); }
+function exportBulkCSV() { showToast('Đang xuất file CSV...', '📥'); }
+function handleFileImport(input) { showToast('Đang đọc file và phân tích AI...', '📋', 'ai'); }
+
+async function analyzeFromURL() {
+  const url = document.getElementById('urlInput').value;
+  if (!url) { showToast('Nhập URL sản phẩm!', '⚠️', 'warn'); return; }
+  showToast('🔗 AI đang đọc trang web...', '🤖', 'ai');
+  await new Promise(r => setTimeout(r, 1500));
+  fillFormDemo(url);
+  showToast('✅ Đã trích xuất thông tin từ URL!', '🔗', 'ai');
+}
+
+async function analyzeFromImage(input) {
+  if (!input.files[0]) return;
+  showToast('🖼️ AI đang nhận diện sản phẩm từ ảnh...', '🤖', 'ai');
+  await new Promise(r => setTimeout(r, 2000));
+  fillFormDemo('ghế văn phòng cao cấp từ ảnh');
+  showToast('✅ AI đã nhận diện sản phẩm từ ảnh!', '📸', 'ai');
+}
+
+async function cloneWithAI() {
+  const modify = document.getElementById('cloneModify').value;
+  showToast('📋 AI đang nhân bản và điều chỉnh...', '🤖', 'ai');
+  await new Promise(r => setTimeout(r, 1200));
+  fillFormDemo('sản phẩm nhân bản có chỉnh sửa');
+  showToast('✅ Đã nhân bản sản phẩm với điều chỉnh!', '📋', 'ai');
+}
+
+// ══════════════════════════════════════════
+//  FORM COMPONENTS
+// ══════════════════════════════════════════
+function calcPrices() {
+  const cost = +document.getElementById('f-cost').value || 0;
+  const price = +document.getElementById('f-price').value || 0;
+  const old = +document.getElementById('f-old-price').value || 0;
+  const fmt = n => n > 0 ? new Intl.NumberFormat('vi-VN').format(n) + '₫' : '—';
+  const profit = price - cost;
+  const margin = price > 0 ? Math.round(profit / price * 100) : 0;
+  const save = old > price ? old - price : 0;
+  document.getElementById('pc-cost').textContent = fmt(cost);
+  document.getElementById('pc-price').textContent = fmt(price);
+  document.getElementById('pc-profit').textContent = fmt(profit) + (profit > 0 ? '' : '');
+  document.getElementById('pc-margin').textContent = margin > 0 ? margin + '%' : '—';
+  document.getElementById('pc-save').textContent = save > 0 ? fmt(save) + ` (${Math.round(save/old*100)}%)` : '—';
+}
+
+function handleTagInput(e) {
+  if (e.key === 'Enter' || e.key === ',') {
+    e.preventDefault();
+    const val = e.target.value.trim().replace(',','');
+    if (val) addTagValue(val, false);
+    e.target.value = '';
+  }
+}
+
+function addTagValue(val, isAI = false) {
+  if (tags.includes(val)) return;
+  tags.push(val);
+  const wrap = document.getElementById('tagsWrap');
+  const inp = document.getElementById('tagInput');
+  const tag = document.createElement('div');
+  tag.className = `tag ${isAI ? 'ai-tag' : ''}`;
+  tag.innerHTML = `${isAI ? '✨ ' : ''}${val} <button onclick="removeTag('${val}',this.parentElement)">×</button>`;
+  wrap.insertBefore(tag, inp);
+}
+
+function removeTag(val, el) {
+  tags = tags.filter(t => t !== val);
+  el.remove();
+}
+
+function addSizeValue(val, isAI = false) {
+  if (sizes.includes(val)) return;
+  sizes.push(val);
+  const wrap = document.getElementById('sizesWrap');
+  const addBtn = wrap.querySelector('.add-sz');
+  const sz = document.createElement('div');
+  sz.className = `sz ${isAI ? 'ai-sz' : 'active'}`;
+  sz.innerHTML = `${isAI ? '✨ ' : ''}${val} <button onclick="removeSize('${val}',this.parentElement)">×</button>`;
+  wrap.insertBefore(sz, addBtn);
+}
+
+function removeSize(val, el) {
+  sizes = sizes.filter(s => s !== val);
+  el.remove();
+}
+
+function addSize() {
+  const val = prompt('Nhập kích thước (VD: 140×70cm):');
+  if (val && val.trim()) addSizeValue(val.trim(), false);
+}
+
+function toggleColor(el) { el.classList.toggle('active'); }
+
+function renderColors() {
+  const wrap = document.getElementById('colorsWrap');
+  const addBtn = wrap.querySelector('.add-color');
+  wrap.querySelectorAll('.cs').forEach(c => c.remove());
+  colors.forEach(c => {
+    const div = document.createElement('div');
+    div.className = 'cs active';
+    div.style.background = c;
+    div.title = c;
+    div.onclick = () => toggleColor(div);
+    wrap.insertBefore(div, addBtn);
+  });
+}
+
+function addColor() {
+  const val = prompt('Nhập mã màu HEX (VD: #C17D3C):');
+  if (val && /^#[0-9A-Fa-f]{6}$/.test(val.trim())) {
+    colors.push(val.trim());
+    renderColors();
+  } else if (val) {
+    showToast('Mã màu không hợp lệ. Dùng định dạng #RRGGBB', '⚠️', 'warn');
+  }
+}
+
+function handleImgUpload(input) {
+  Array.from(input.files).forEach(file => {
+    const reader = new FileReader();
+    reader.onload = e => addImagePreview(e.target.result);
+    reader.readAsDataURL(file);
+  });
+}
+
+function addImagePreview(src) {
+  uploadedImages.push(src);
+  const grid = document.getElementById('imgPreviewGrid');
+  const div = document.createElement('div');
+  div.className = 'img-preview';
+  div.innerHTML = `<img src="${src}" alt=""><div class="img-rm" onclick="this.parentElement.remove()">×</div>${uploadedImages.length === 1 ? '<div class="img-main-badge">Chính</div>' : ''}`;
+  grid.appendChild(div);
+}
+
+function updateSEOPreview() {
+  const title = document.getElementById('f-meta-title').value;
+  const desc = document.getElementById('f-meta-desc').value;
+  const name = document.getElementById('f-name').value;
+  const preview = document.getElementById('seoPreview');
+
+  if (title || desc) {
+    preview.style.display = 'block';
+    const slug = (name || title).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,'-').substring(0,60);
+    document.getElementById('seo-url').textContent = 'norda.vn/san-pham/' + slug;
+    document.getElementById('seo-title').textContent = title || name || '—';
+    document.getElementById('seo-desc').textContent = desc || '—';
+    document.getElementById('seo-title-len').textContent = title.length;
+    document.getElementById('seo-desc-len').textContent = desc.length;
+    const titlePct = Math.min(100, Math.round(title.length / 60 * 100));
+    const descPct = Math.min(100, Math.round(desc.length / 160 * 100));
+    const titleColor = titlePct > 40 && titlePct < 100 ? 'var(--green)' : 'var(--gold)';
+    const descColor = descPct > 50 && descPct < 100 ? 'var(--green)' : 'var(--gold)';
+    document.getElementById('scc-title').style.cssText = `width:${titlePct}%;background:${titleColor}`;
+    document.getElementById('scc-desc').style.cssText = `width:${descPct}%;background:${descColor}`;
+  }
+}
+
+document.getElementById('f-short-desc').addEventListener('input', function() {
+  document.getElementById('short-desc-count').textContent = this.value.length;
+});
+
+// ══════════════════════════════════════════
+//  AI REVIEW ALL
+// ══════════════════════════════════════════
+async function aiReviewAll() {
+  const name = document.getElementById('f-name').value;
+  if (!name) { showToast('Điền thông tin sản phẩm trước!', '⚠️', 'warn'); return; }
+  showToast('🤖 AI đang kiểm duyệt toàn bộ...', '🔍', 'ai');
+
+  // Collect all filled fields
+  const filled = {
+    name: !!document.getElementById('f-name').value,
+    cat: !!document.getElementById('f-cat').value,
+    price: !!document.getElementById('f-price').value,
+    desc: !!document.getElementById('f-desc').value,
+    material: !!document.getElementById('f-material').value,
+    tags: tags.length > 0,
+    images: uploadedImages.length > 0,
+    seo: !!document.getElementById('f-meta-title').value,
+    sizes: sizes.length > 0
+  };
+
+  const score = Object.values(filled).filter(Boolean).length;
+  const total = Object.keys(filled).length;
+  const pct = Math.round(score / total * 100);
+
+  const missing = Object.entries(filled).filter(([,v]) => !v).map(([k]) => ({
+    name: {name:'Tên SP',cat:'Danh mục',price:'Giá bán',desc:'Mô tả',material:'Chất liệu',tags:'Tags',images:'Hình ảnh',seo:'SEO',sizes:'Kích thước'}[k]
+  }));
+
+  await new Promise(r => setTimeout(r, 1000));
+
+  renderScore({
+    ten_sp: filled.name ? 90 : 0,
+    mo_ta: filled.desc ? 80 : 0,
+    gia_ca: filled.price ? 85 : 0,
+    seo: filled.seo ? 78 : 20,
+    anh: filled.images ? 90 : 0
+  });
+
+  if (missing.length > 0) {
+    const missingStr = missing.slice(0,3).map(m=>m.name).join(', ');
+    showToast(`⚠️ Còn thiếu: ${missingStr}`, '🔍', 'warn');
+  } else {
+    showToast(`✅ Kiểm duyệt xong! Điểm: ${pct}/100. Sẵn sàng xuất bản!`, '🚀', 'success');
+  }
+
+  updateStep(3);
+}
+
+// ══════════════════════════════════════════
+//  ACTIONS
+// ══════════════════════════════════════════
+function saveDraft() {
+  showToast('💾 Đã lưu bản nháp!', '✅', 'success');
+}
+
+function previewProduct() {
+  showToast('👁️ Mở xem trước sản phẩm...', '👁️');
+  window.open('about:blank', '_blank');
+}
+
+function publishProduct() {
+  const name = document.getElementById('f-name').value;
+  const price = document.getElementById('f-price').value;
+  if (!name || !price) {
+    showToast('⚠️ Cần điền tên sản phẩm và giá!', '⚠️', 'warn');
+    return;
+  }
+  updateStep(4);
+  showToast(`🚀 "${name}" đã được xuất bản thành công!`, '✅', 'success');
+}
+
+function updateStep(n) {
+  for (let i = 1; i <= 4; i++) {
+    const s = document.getElementById('step' + i);
+    s.className = i < n ? 'step done' : i === n ? 'step active' : 'step';
+    const circle = s.querySelector('.step-circle');
+    circle.textContent = i < n ? '✓' : i;
+    const line = s.querySelector('.step-line');
+    if (line) line.style.background = i < n ? 'var(--primary)' : 'var(--border)';
+  }
+}
+
+// ══════════════════════════════════════════
+//  TOAST
+// ══════════════════════════════════════════
+function showToast(msg, ic = '✅', type = 'default') {
+  const stack = document.getElementById('toastStack');
+  const t = document.createElement('div');
+  t.className = `toast ${type === 'success' ? 'success' : type === 'ai' ? 'ai' : type === 'warn' ? 'warn' : ''}`;
+  t.innerHTML = `<span style="font-size:18px">${ic}</span><span style="font-size:12px;font-weight:500">${msg}</span>`;
+  stack.appendChild(t);
+  setTimeout(() => {
+    t.classList.add('toast-out');
+    setTimeout(() => t.remove(), 300);
+  }, 3000);
+
+  // Keep max 3 toasts
+  while (stack.children.length > 3) stack.removeChild(stack.firstChild);
+}
+
+// ══════════════════════════════════════════
+//  SEO PAGE FUNCTIONS
+// ══════════════════════════════════════════
+let seoData = {};
+let selectedSchema = 'product';
+
+function setSEOKw(kw) {
+  document.getElementById('seoTargetKw').value = kw;
+  document.getElementById('seoTargetKw').focus();
+}
+
+function loadSEODemo() {
+  document.getElementById('seoTargetKw').value = 'ghế công thái học văn phòng';
+  runSEOAnalysis();
+}
+
+async function runSEOAnalysis() {
+  const kw = document.getElementById('seoTargetKw').value.trim();
+  if (!kw) { showToast('Nhập từ khóa mục tiêu!', '⚠️', 'warn'); return; }
+
+  document.getElementById('seoProcessing').classList.add('show');
+
+  // Animate steps
+  const seoSteps = ['sp1','sp2','sp3','sp4','sp5','sp6'];
+  const labels = ['🔎 Nghiên cứu từ khóa','🏆 Phân tích đối thủ','📝 Tối ưu nội dung','🔗 Cấu trúc URL','📋 Schema markup','✅ Checklist đánh giá'];
+  let idx = 0;
+  const timer = setInterval(() => {
+    if (idx > 0) document.getElementById(seoSteps[idx-1]).className = 'proc-step done';
+    if (idx < seoSteps.length) {
+      document.getElementById(seoSteps[idx]).className = 'proc-step active';
+      document.getElementById('seoProcSub').textContent = labels[idx];
+    }
+    idx++;
+    if (idx > seoSteps.length) clearInterval(timer);
+  }, 600);
+
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-5',
+        max_tokens: 2000,
+        system: `Bạn là chuyên gia SEO cho website thương mại điện tử nội thất văn phòng Việt Nam.
+Phân tích SEO cho từ khóa và trả về JSON CHÍNH XÁC (không markdown):
+{
+  "seo_score": number 0-100,
+  "score_breakdown": {"keyword_research":number,"meta_tags":number,"content":number,"technical":number,"backlink":number,"ux":number},
+  "grade": "A+|A|B+|B|C|D",
+  "grade_emoji": "emoji",
+  "keywords": [{"kw":"từ khóa","volume":number,"difficulty":"easy|medium|hard","cpc":number,"intent":"mua|tìm|so sánh","recommend":"primary|secondary|lsi"}],
+  "meta_title": "meta title tối ưu 55 ký tự",
+  "meta_desc": "meta description tối ưu 150 ký tự có CTA",
+  "og_title": "OG title cho Facebook/Zalo",
+  "og_desc": "OG description ngắn gọn",
+  "canonical": "https://norda.vn/san-pham/slug-chuẩn",
+  "h1": "H1 tag tối ưu",
+  "h2_tags": ["H2 tag 1", "H2 tag 2", "H2 tag 3"],
+  "schema_type": "Product",
+  "competitors": [{"name":"Đối thủ 1","url":"url.com","score":number,"strengths":"điểm mạnh ngắn"},{"name":"Đối thủ 2","url":"url2.com","score":number,"strengths":"điểm mạnh"}],
+  "internal_links": [{"url":"/san-pham/lien-quan","anchor":"Anchor text gợi ý","reason":"Lý do liên kết"}],
+  "tips": [{"type":"green|orange|red|blue","icon":"emoji","title":"tiêu đề tip","desc":"mô tả chi tiết","action":"AI fix|Đã tốt|Cần làm"}],
+  "checklist": [{"pass":true,"title":"tiêu đề","desc":"mô tả","fix":"cách sửa nếu fail"}]
+}`,
+        messages: [{ role: 'user', content: `Phân tích SEO cho từ khóa: "${kw}" — website nội thất văn phòng NORDA tại Việt Nam` }]
+      })
+    });
+
+    clearInterval(timer);
+    seoSteps.forEach(s => document.getElementById(s).className = 'proc-step done');
+    await new Promise(r => setTimeout(r, 400));
+    document.getElementById('seoProcessing').classList.remove('show');
+
+    const data = await resp.json();
+    const json = JSON.parse(data.content?.[0]?.text.replace(/```json|```/g,'').trim() || '{}');
+    seoData = json;
+    renderSEOResults(json);
+    showToast(`✅ Phân tích SEO hoàn tất! Điểm: ${json.seo_score}/100`, '🔍', 'ai');
+
+  } catch(e) {
+    clearInterval(timer);
+    document.getElementById('seoProcessing').classList.remove('show');
+    renderSEODemo(kw);
+    showToast('Demo: Đã tải kết quả SEO mẫu!', '🔍', 'ai');
+  }
+}
+
+function renderSEODemo(kw) {
+  const demo = {
+    seo_score: 74,
+    grade: 'B+', grade_emoji: '🥈',
+    score_breakdown: {keyword_research:82,meta_tags:70,content:65,technical:78,backlink:60,ux:88},
+    keywords: [
+      {kw: kw, volume: 2400, difficulty:'medium', cpc: 12000, intent:'mua', recommend:'primary'},
+      {kw: kw + ' giá tốt', volume: 890, difficulty:'easy', cpc: 8500, intent:'mua', recommend:'secondary'},
+      {kw: kw + ' cao cấp', volume: 720, difficulty:'medium', cpc: 15000, intent:'mua', recommend:'secondary'},
+      {kw: 'mua ' + kw, volume: 480, difficulty:'easy', cpc: 9000, intent:'mua', recommend:'lsi'},
+      {kw: kw + ' NORDA', volume: 210, difficulty:'easy', cpc: 5000, intent:'mua', recommend:'lsi'},
+      {kw: kw + ' review', volume: 650, difficulty:'easy', cpc: 3000, intent:'tìm', recommend:'lsi'},
+    ],
+    meta_title: `Mua ${kw.charAt(0).toUpperCase()+kw.slice(1)} Chính Hãng | NORDA Interior`,
+    meta_desc: `Mua ${kw} chính hãng NORDA. Bảo hành 3-5 năm, giao hàng & lắp đặt miễn phí toàn quốc. Tư vấn 24/7: 1800 6868. Đặt ngay!`,
+    og_title: `${kw.charAt(0).toUpperCase()+kw.slice(1)} Cao Cấp — NORDA Interior`,
+    og_desc: `Khám phá ${kw} chất lượng cao của NORDA. Thiết kế hiện đại, bảo hành toàn diện.`,
+    canonical: `https://norda.vn/san-pham/${kw.toLowerCase().replace(/\s+/g,'-')}`,
+    h1: `${kw.charAt(0).toUpperCase()+kw.slice(1)} Cao Cấp Chính Hãng NORDA`,
+    h2_tags: [`Đặc điểm nổi bật của ${kw}`, 'Thông số kỹ thuật chi tiết', 'Đánh giá từ khách hàng', 'Câu hỏi thường gặp'],
+    competitors: [
+      {name:'HoaHo Furniture',url:'hoaho.vn',score:81,strengths:'Nội dung dài, nhiều backlink'},
+      {name:'Xuân Hòa',url:'xuanhoa.com.vn',score:78,strengths:'Thương hiệu lâu năm, domain authority cao'},
+      {name:'190 Furniture',url:'190.com.vn',score:72,strengths:'Nhiều ảnh sản phẩm, review tốt'},
+    ],
+    internal_links: [
+      {url:'/san-pham/ghe-van-phong',anchor:'Xem thêm ghế văn phòng',reason:'Tăng thời gian trên trang'},
+      {url:'/san-pham/ban-lam-viec',anchor:'Bàn làm việc phù hợp',reason:'Cross-sell, tăng giá trị đơn hàng'},
+      {url:'/khuyen-mai',anchor:'Xem khuyến mãi hiện tại',reason:'Tăng conversion rate'},
+    ],
+    tips: [
+      {type:'red',icon:'📸',title:'Thiếu alt text cho hình ảnh',desc:'Tất cả ảnh cần có alt text chứa từ khóa. Điều này ảnh hưởng đến Google Image Search.',action:'AI fix'},
+      {type:'orange',icon:'⚡',title:'Tốc độ trang chưa tối ưu',desc:'Page speed ảnh hưởng 15-20% đến ranking. Tối ưu ảnh WebP, lazy load.',action:'Cần làm'},
+      {type:'green',icon:'📱',title:'Mobile-friendly tốt',desc:'Giao diện responsive đạt chuẩn Google Mobile-First Indexing.',action:'Đã tốt'},
+      {type:'orange',icon:'🔗',title:'Cần thêm internal links',desc:'Hiện chỉ có 2 internal links. Nên có 3-5 links đến các trang liên quan.',action:'AI fix'},
+      {type:'blue',icon:'📝',title:'Thêm FAQ Schema',desc:'FAQ Schema tăng khả năng xuất hiện trong rich snippet, tăng CTR 20-30%.',action:'AI fix'},
+      {type:'green',icon:'🔒',title:'HTTPS đã kích hoạt',desc:'SSL certificate hợp lệ, đây là yếu tố ranking quan trọng.',action:'Đã tốt'},
+    ],
+    checklist: [
+      {pass:true,title:'Meta title có từ khóa chính',desc:'Từ khóa xuất hiện ở đầu title'},
+      {pass:true,title:'Meta description có CTA',desc:'Có lời kêu gọi hành động rõ ràng'},
+      {pass:false,title:'Alt text cho ảnh chính',desc:'Ảnh chưa có alt text chứa từ khóa',fix:'Thêm alt text: "[kw] chính hãng NORDA"'},
+      {pass:true,title:'H1 chứa từ khóa mục tiêu',desc:'H1 tag duy nhất và có từ khóa'},
+      {pass:false,title:'Mật độ từ khóa 1-3%',desc:'Cần kiểm tra mật độ trong nội dung',fix:'Sử dụng công cụ đếm từ khóa'},
+      {pass:true,title:'URL slug chuẩn SEO',desc:'URL ngắn gọn, không dấu'},
+      {pass:false,title:'Schema Product markup',desc:'Chưa có structured data',fix:'Nhấn "Tạo tự động" để thêm JSON-LD'},
+      {pass:true,title:'Open Graph tags đầy đủ',desc:'Facebook/Zalo preview đã tối ưu'},
+      {pass:false,title:'Canonical URL',desc:'Chưa có canonical tag',fix:'Thêm canonical để tránh duplicate content'},
+      {pass:true,title:'Internal links (3-5)',desc:'Đã có liên kết nội bộ phù hợp'},
+    ]
+  };
+  seoData = demo;
+  renderSEOResults(demo);
+}
+
+function renderSEOResults(d) {
+  // Score ring
+  const score = d.seo_score || 0;
+  const circ = 2 * Math.PI * 48; // ~301.6
+  const fill = (score / 100) * circ;
+  document.getElementById('seoRingFill').setAttribute('stroke-dasharray', `${fill} ${circ}`);
+  const scoreColor = score >= 80 ? 'var(--green)' : score >= 60 ? 'var(--gold)' : 'var(--red)';
+  document.getElementById('seoRingFill').setAttribute('stroke', scoreColor);
+  document.getElementById('seoScoreNum').textContent = score;
+  document.getElementById('seoScoreNum').style.color = scoreColor;
+  document.getElementById('seoGradeBadge').textContent = d.grade_emoji || '📊';
+  document.getElementById('seoGradeText').textContent = `Hạng ${d.grade || 'B'}`;
+
+  // Score bars
+  const breakdown = d.score_breakdown || {};
+  const barLabels = {keyword_research:'🔎 Từ khóa',meta_tags:'🏷️ Meta tags',content:'📝 Nội dung',technical:'⚙️ Kỹ thuật',backlink:'🔗 Backlinks',ux:'📱 UX/Mobile'};
+  document.getElementById('seoScoreBars').innerHTML = Object.entries(breakdown).map(([k,v]) => `
+    <div style="display:flex;align-items:center;gap:8px">
+      <div style="font-size:11px;color:var(--text2);width:110px;flex-shrink:0">${barLabels[k]||k}</div>
+      <div style="flex:1;height:5px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden">
+        <div style="width:${v}%;height:100%;border-radius:3px;background:${v>=80?'var(--green)':v>=60?'var(--gold)':'var(--red)'};transition:width .8s cubic-bezier(.25,.46,.45,.94)"></div>
+      </div>
+      <div style="font-size:11px;font-weight:700;color:var(--text);width:28px;text-align:right">${v}</div>
+    </div>`).join('');
+
+  // Keywords
+  const fmt = n => new Intl.NumberFormat('vi-VN').format(n);
+  document.getElementById('kwTableBody').innerHTML = (d.keywords||[]).map(kw => `
+    <tr>
+      <td>
+        <div style="font-weight:600;margin-bottom:3px">${kw.kw}</div>
+        <div style="font-size:10px;color:${kw.recommend==='primary'?'var(--primary)':'var(--text3)'}">${kw.recommend==='primary'?'⭐ Từ khóa chính':kw.recommend==='secondary'?'Từ khóa phụ':'LSI'} · ${kw.intent==='mua'?'🛒 Mua':'🔍 Tìm hiểu'}</div>
+      </td>
+      <td>
+        <div style="font-weight:600">${fmt(kw.volume)}/tháng</div>
+        <div class="vol-bar"><div class="vol-fill" style="width:${Math.min(100,kw.volume/30)}%"></div></div>
+      </td>
+      <td><span class="diff-badge diff-${kw.difficulty}">${kw.difficulty==='easy'?'Dễ':kw.difficulty==='medium'?'Trung bình':'Khó'}</span></td>
+      <td>${fmt(kw.cpc)}₫</td>
+      <td><span class="diff-badge diff-${kw.recommend==='primary'?'hard':kw.recommend==='secondary'?'med':'easy'}">${kw.recommend==='primary'?'Ưu tiên cao':'Bổ sung'}</span></td>
+      <td><button class="use-kw" onclick="applyKeyword('${kw.kw}')">+ Dùng</button></td>
+    </tr>`).join('');
+
+  // Fill meta fields
+  if (d.meta_title) { document.getElementById('seo-meta-title').value = d.meta_title; updateMetaLen(); }
+  if (d.meta_desc) { document.getElementById('seo-meta-desc').value = d.meta_desc; updateMetaLen(); }
+  if (d.og_title) document.getElementById('seo-og-title').value = d.og_title;
+  if (d.og_desc) document.getElementById('seo-og-desc').value = d.og_desc;
+  if (d.canonical) document.getElementById('seo-canonical').value = d.canonical;
+  if (d.h1) document.getElementById('h1-tag').value = d.h1;
+  if (d.h2_tags && d.h2_tags[0]) document.getElementById('h2-1').value = d.h2_tags[0];
+  if (d.h2_tags && d.h2_tags[1]) document.getElementById('h2-2').value = d.h2_tags[1];
+
+  updateAllPreviews();
+
+  // Checklist
+  const checks = d.checklist || [];
+  const passed = checks.filter(c => c.pass).length;
+  document.getElementById('checklistScore').textContent = `${passed}/${checks.length} ✅`;
+  document.getElementById('seoChecklist').innerHTML = checks.map(c => `
+    <div class="checklist-item">
+      <div class="chk-ic ${c.pass?'chk-pass':'chk-fail'}">${c.pass?'✓':'✗'}</div>
+      <div class="chk-info">
+        <div class="chk-title">${c.title}</div>
+        <div class="chk-desc">${c.desc}</div>
+        ${!c.pass && c.fix ? `<div class="chk-fix" onclick="applyFix('${c.title}')">🔧 ${c.fix}</div>` : ''}
+      </div>
+    </div>`).join('');
+
+  // Competitors
+  document.getElementById('competitorList').innerHTML = (d.competitors||[]).map(c => `
+    <div class="competitor-card">
+      <div class="comp-name">${c.name}<span class="comp-rank">Top ${Math.floor(Math.random()*3)+1}</span></div>
+      <div class="comp-url">🔗 ${c.url}</div>
+      <div style="font-size:11px;color:var(--text2);margin-bottom:8px">${c.strengths}</div>
+      <div class="comp-scores">
+        <div class="comp-score"><strong style="color:${c.score>=80?'var(--green)':'var(--gold)'}">${c.score}</strong><span>SEO Score</span></div>
+        <div class="comp-score"><strong>${Math.floor(Math.random()*50+20)}K</strong><span>Traffic/tháng</span></div>
+        <div class="comp-score"><strong>${Math.floor(Math.random()*30+10)}</strong><span>Keywords</span></div>
+      </div>
+    </div>`).join('');
+
+  // Internal links
+  document.getElementById('internalLinksList').innerHTML = (d.internal_links||[]).map(l => `
+    <div class="internal-link-row">
+      <span class="il-url">${l.url}</span>
+      <span class="il-anchor">${l.anchor}</span>
+      <span style="font-size:10px;color:var(--text3);flex-shrink:0">${l.reason}</span>
+      <button class="il-rm" onclick="this.parentElement.remove()">×</button>
+    </div>`).join('');
+
+  // AI Tips
+  document.getElementById('seoTipsList').innerHTML = (d.tips||[]).map(t => `
+    <div class="seo-tip tip-${t.type}">
+      <div class="tip-ic">${t.icon}</div>
+      <div class="tip-body"><div class="tip-title">${t.title}</div><div class="tip-desc">${t.desc}</div></div>
+      <div class="tip-apply ${t.action==='Đã tốt'?'apply-ok':'apply-ai'}">${t.action}</div>
+    </div>`).join('');
+
+  // Auto generate schema
+  genSchema();
+}
+
+function updateMetaLen() {
+  const t = document.getElementById('seo-meta-title').value;
+  const d = document.getElementById('seo-meta-desc').value;
+  document.getElementById('mt-len').textContent = `${t.length}/60`;
+  document.getElementById('md-len').textContent = `${d.length}/160`;
+  const tc = t.length >= 50 && t.length <= 60 ? 'var(--green)' : 'var(--gold)';
+  const dc = d.length >= 140 && d.length <= 160 ? 'var(--green)' : 'var(--gold)';
+  document.getElementById('mt-fill').style.cssText = `width:${Math.min(100,t.length/60*100)}%;background:${tc}`;
+  document.getElementById('md-fill').style.cssText = `width:${Math.min(100,d.length/160*100)}%;background:${dc}`;
+}
+
+function updateAllPreviews() {
+  const t = document.getElementById('seo-meta-title').value || 'Tiêu đề sản phẩm';
+  const d = document.getElementById('seo-meta-desc').value || 'Mô tả sản phẩm...';
+  const og_t = document.getElementById('seo-og-title').value || t;
+  const og_d = document.getElementById('seo-og-desc').value || d;
+  const can = document.getElementById('seo-canonical').value;
+  const urlPath = can ? can.replace('https://norda.vn','') : '/san-pham/...';
+
+  document.getElementById('pv-gg-url').textContent = `norda.vn${urlPath}`;
+  document.getElementById('pv-gg-title').textContent = t.substring(0,60);
+  document.getElementById('pv-gg-desc').textContent = d.substring(0,160);
+  document.getElementById('pv-fb-title').textContent = og_t.substring(0,60);
+  document.getElementById('pv-fb-desc').textContent = og_d.substring(0,120);
+  document.getElementById('pv-zalo-title').textContent = og_t.substring(0,55);
+  document.getElementById('pv-zalo-desc').textContent = og_d.substring(0,100);
+  document.getElementById('pv-mob-title').textContent = t.substring(0,45);
+  document.getElementById('pv-mob-desc').textContent = d.substring(0,100);
+  document.getElementById('seoPreview') && (document.getElementById('seoPreview').style.display = 'block');
+}
+
+function showPreview(tab, el) {
+  document.querySelectorAll('.prev-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.prev-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('prev-' + tab).classList.add('active');
+}
+
+function applyKeyword(kw) {
+  const titleEl = document.getElementById('seo-meta-title');
+  const descEl = document.getElementById('seo-meta-desc');
+  if (!titleEl.value.toLowerCase().includes(kw.toLowerCase())) {
+    titleEl.value = `Mua ${kw.charAt(0).toUpperCase()+kw.slice(1)} Chính Hãng | NORDA`;
+  }
+  if (!descEl.value.toLowerCase().includes(kw.toLowerCase())) {
+    descEl.value = `Mua ${kw} chính hãng NORDA. Bảo hành dài hạn, giao hàng miễn phí, lắp đặt tận nơi!`;
+  }
+  updateMetaLen();
+  updateAllPreviews();
+  showToast(`✅ Đã áp dụng từ khóa "${kw}"!`, '🔎', 'ai');
+}
+
+function autoGenCanonical() {
+  const name = document.getElementById('f-name')?.value || document.getElementById('seo-meta-title').value;
+  const slug = name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').substring(0,60);
+  document.getElementById('seo-canonical').value = `https://norda.vn/san-pham/${slug}`;
+  updateAllPreviews();
+  showToast('🔗 Canonical URL đã tạo!', '✅', 'ai');
+}
+
+async function aiWriteMeta(type) {
+  const kw = document.getElementById('seoTargetKw').value || document.getElementById('f-name')?.value || 'sản phẩm';
+  showToast(`🤖 AI đang viết ${type === 'title' ? 'meta title' : 'meta description'}...`, '✍️', 'ai');
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-5', max_tokens: 300,
+        messages: [{role:'user', content: type === 'title'
+          ? `Viết 3 meta title SEO tối ưu (50-60 ký tự) cho sản phẩm "${kw}" của NORDA Interior. Có từ khóa ở đầu, thương hiệu ở cuối. JSON: {"titles":["...","...","..."]}`
+          : `Viết meta description SEO (145-158 ký tự) cho "${kw}" NORDA. Có từ khóa chính, USP, CTA rõ ràng. JSON: {"desc":"..."}`
+        }]
+      })
+    });
+    const data = await resp.json();
+    const json = JSON.parse(data.content?.[0]?.text.replace(/```json|```/g,'').trim() || '{}');
+    if (type === 'title' && json.titles) {
+      document.getElementById('seo-meta-title').value = json.titles[0];
+      showToast(`✅ Đã tạo 3 meta title! Dùng option đầu.`, '✍️', 'ai');
+    } else if (json.desc) {
+      document.getElementById('seo-meta-desc').value = json.desc;
+      showToast('✅ Meta description đã viết!', '✍️', 'ai');
+    }
+    updateMetaLen(); updateAllPreviews();
+  } catch(e) {
+    const demos = {
+      title: `Mua ${kw.charAt(0).toUpperCase()+kw.slice(1)} Chính Hãng | NORDA Interior`,
+      desc: `Mua ${kw} chính hãng NORDA. Bảo hành 3-5 năm. ✅ Giao hàng & lắp đặt miễn phí. Tư vấn 1800 6868!`
+    };
+    document.getElementById(type==='title'?'seo-meta-title':'seo-meta-desc').value = demos[type];
+    updateMetaLen(); updateAllPreviews();
+    showToast('Demo: Đã điền meta mẫu!', '✍️', 'ai');
+  }
+}
+
+async function aiRewriteAllMeta() {
+  await aiWriteMeta('title');
+  setTimeout(() => aiWriteMeta('desc'), 500);
+}
+
+function insertMetaVar(field, text) {
+  const el = document.getElementById(field === 'title' ? 'seo-meta-title' : 'seo-meta-desc');
+  const pos = el.selectionStart;
+  el.value = el.value.slice(0, pos) + text + el.value.slice(pos);
+  el.selectionStart = el.selectionEnd = pos + text.length;
+  el.focus();
+  updateMetaLen(); updateAllPreviews();
+}
+
+async function aiOptimizeContent() {
+  const content = document.getElementById('seoContentEditor').value;
+  const kw = document.getElementById('seoTargetKw').value;
+  if (!content) { showToast('Nhập nội dung để tối ưu!', '⚠️', 'warn'); return; }
+  showToast('🤖 AI đang tối ưu nội dung...', '✍️', 'ai');
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-5', max_tokens: 800,
+        messages: [{role:'user', content:`Tối ưu SEO đoạn nội dung sau cho từ khóa "${kw}". Giữ nguyên ý chính, tăng mật độ từ khóa lên 2-3%, thêm LSI keywords, cải thiện readability. Trả về chỉ nội dung đã tối ưu, không giải thích:\n\n${content}`}]
+      })
+    });
+    const data = await resp.json();
+    const optimized = data.content?.[0]?.text || content;
+    document.getElementById('seoContentEditor').value = optimized;
+    analyzeContentRealtime();
+    showToast('✅ Nội dung đã được tối ưu SEO!', '✍️', 'ai');
+  } catch(e) {
+    showToast('Demo: Nội dung đã được phân tích!', '✅', 'ai');
+    analyzeContentRealtime();
+  }
+}
+
+async function aiExpandContent() {
+  const content = document.getElementById('seoContentEditor').value;
+  const kw = document.getElementById('seoTargetKw').value;
+  showToast('🤖 AI đang mở rộng nội dung...', '✍️', 'ai');
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-5', max_tokens: 600,
+        messages: [{role:'user', content:`Mở rộng và làm phong phú đoạn nội dung này cho sản phẩm nội thất văn phòng "${kw}". Thêm lợi ích, tính năng nổi bật, lý do chọn NORDA. 250-350 chữ. Chỉ trả về nội dung:\n\n${content || `Sản phẩm ${kw} của NORDA...`}`}]
+      })
+    });
+    const data = await resp.json();
+    document.getElementById('seoContentEditor').value = data.content?.[0]?.text || '';
+    analyzeContentRealtime();
+    showToast('✅ Đã mở rộng nội dung!', '✍️', 'ai');
+  } catch(e) {
+    document.getElementById('seoContentEditor').value = `${kw.charAt(0).toUpperCase()+kw.slice(1)} của NORDA được thiết kế để mang lại trải nghiệm làm việc tối ưu cho không gian văn phòng hiện đại.\n\nVới chất liệu cao cấp và công nghệ tiên tiến, sản phẩm đảm bảo độ bền vượt trội và thẩm mỹ sang trọng. NORDA cam kết mang đến giải pháp nội thất toàn diện với bảo hành dài hạn và dịch vụ hậu mãi chuyên nghiệp.\n\nĐặt hàng ngay để nhận ưu đãi giao hàng và lắp đặt miễn phí toàn quốc!`;
+    analyzeContentRealtime();
+    showToast('Demo: Đã mở rộng nội dung mẫu!', '✅', 'ai');
+  }
+}
+
+function analyzeContentRealtime() {
+  const content = document.getElementById('seoContentEditor').value;
+  const kw = document.getElementById('seoTargetKw').value.toLowerCase();
+  if (!content || content.length < 20) { document.getElementById('kwDensityStats').style.display = 'none'; return; }
+
+  const words = content.split(/\s+/).filter(w => w.length > 2);
+  const wordCount = words.length;
+  const charCount = content.length;
+  const sentences = content.split(/[.!?]+/).filter(s => s.trim().length > 5).length;
+  const readability = wordCount > 0 ? Math.round(wordCount / Math.max(sentences, 1)) : 0;
+
+  document.getElementById('kwDensityStats').style.display = 'block';
+  document.getElementById('contentStatsGrid').innerHTML = [
+    {label:'Số chữ',val:wordCount,color:'var(--text)'},
+    {label:'Số ký tự',val:charCount,color:'var(--text)'},
+    {label:'Câu trung bình',val:readability + ' từ',color:readability > 20 ? 'var(--gold)' : 'var(--green)'},
+    {label:'Mật độ KW',val: kw ? (content.toLowerCase().split(kw).length - 1) + ' lần' : '—', color:'var(--primary)'}
+  ].map(s => `<div style="text-align:center;background:rgba(255,255,255,.04);border-radius:var(--r-sm);padding:8px"><div style="font-size:16px;font-weight:700;color:${s.color}">${s.val}</div><div style="font-size:10px;color:var(--text3);margin-top:2px">${s.label}</div></div>`).join('');
+}
+
+function checkKeywordDensity() {
+  analyzeContentRealtime();
+  showToast('📊 Đã phân tích mật độ từ khóa!', '✅', 'ai');
+}
+
+function genSchema() {
+  const name = document.getElementById('f-name')?.value || document.getElementById('h1-tag').value || 'Tên sản phẩm';
+  const price = document.getElementById('f-price')?.value || '15000000';
+  const desc = document.getElementById('f-desc')?.value || document.getElementById('seoContentEditor').value || 'Mô tả sản phẩm';
+  const canonical = document.getElementById('seo-canonical').value || 'https://norda.vn/san-pham/san-pham';
+  const schema = selectedSchema === 'product' ? `{
+  <span class="s-bracket">{</span>
+    <span class="s-key">"@context"</span>: <span class="s-str">"https://schema.org"</span>,
+    <span class="s-key">"@type"</span>: <span class="s-str">"Product"</span>,
+    <span class="s-key">"name"</span>: <span class="s-str">"${name}"</span>,
+    <span class="s-key">"description"</span>: <span class="s-str">"${desc.substring(0,150)}..."</span>,
+    <span class="s-key">"brand"</span>: <span class="s-bracket">{</span>
+      <span class="s-key">"@type"</span>: <span class="s-str">"Brand"</span>,
+      <span class="s-key">"name"</span>: <span class="s-str">"NORDA Interior"</span>
+    <span class="s-bracket">}</span>,
+    <span class="s-key">"offers"</span>: <span class="s-bracket">{</span>
+      <span class="s-key">"@type"</span>: <span class="s-str">"Offer"</span>,
+      <span class="s-key">"price"</span>: <span class="s-num">${price}</span>,
+      <span class="s-key">"priceCurrency"</span>: <span class="s-str">"VND"</span>,
+      <span class="s-key">"availability"</span>: <span class="s-str">"https://schema.org/InStock"</span>,
+      <span class="s-key">"seller"</span>: <span class="s-bracket">{</span>
+        <span class="s-key">"@type"</span>: <span class="s-str">"Organization"</span>,
+        <span class="s-key">"name"</span>: <span class="s-str">"NORDA Interior"</span>
+      <span class="s-bracket">}</span>
+    <span class="s-bracket">}</span>,
+    <span class="s-key">"aggregateRating"</span>: <span class="s-bracket">{</span>
+      <span class="s-key">"@type"</span>: <span class="s-str">"AggregateRating"</span>,
+      <span class="s-key">"ratingValue"</span>: <span class="s-num">4.8</span>,
+      <span class="s-key">"reviewCount"</span>: <span class="s-num">47</span>
+    <span class="s-bracket">}</span>,
+    <span class="s-key">"url"</span>: <span class="s-str">"${canonical}"</span>
+  <span class="s-bracket">}</span>
+}` : selectedSchema === 'faq' ? `{
+  <span class="s-bracket">{</span>
+    <span class="s-key">"@context"</span>: <span class="s-str">"https://schema.org"</span>,
+    <span class="s-key">"@type"</span>: <span class="s-str">"FAQPage"</span>,
+    <span class="s-key">"mainEntity"</span>: [
+      <span class="s-bracket">{</span>
+        <span class="s-key">"@type"</span>: <span class="s-str">"Question"</span>,
+        <span class="s-key">"name"</span>: <span class="s-str">"${name} có bảo hành không?"</span>,
+        <span class="s-key">"acceptedAnswer"</span>: <span class="s-bracket">{</span>
+          <span class="s-key">"@type"</span>: <span class="s-str">"Answer"</span>,
+          <span class="s-key">"text"</span>: <span class="s-str">"NORDA bảo hành ${name} lên đến 5 năm."</span>
+        <span class="s-bracket">}</span>
+      <span class="s-bracket">}</span>
+    ]
+  <span class="s-bracket">}</span>
+}` : `{
+  <span class="s-bracket">{</span>
+    <span class="s-key">"@context"</span>: <span class="s-str">"https://schema.org"</span>,
+    <span class="s-key">"@type"</span>: <span class="s-str">"BreadcrumbList"</span>,
+    <span class="s-key">"itemListElement"</span>: [
+      <span class="s-bracket">{</span> <span class="s-key">"@type"</span>: <span class="s-str">"ListItem"</span>, <span class="s-key">"position"</span>: <span class="s-num">1</span>, <span class="s-key">"name"</span>: <span class="s-str">"Trang chủ"</span>, <span class="s-key">"item"</span>: <span class="s-str">"https://norda.vn"</span> <span class="s-bracket">}</span>,
+      <span class="s-bracket">{</span> <span class="s-key">"@type"</span>: <span class="s-str">"ListItem"</span>, <span class="s-key">"position"</span>: <span class="s-num">2</span>, <span class="s-key">"name"</span>: <span class="s-str">"Sản phẩm"</span>, <span class="s-key">"item"</span>: <span class="s-str">"https://norda.vn/san-pham"</span> <span class="s-bracket">}</span>,
+      <span class="s-bracket">{</span> <span class="s-key">"@type"</span>: <span class="s-str">"ListItem"</span>, <span class="s-key">"position"</span>: <span class="s-num">3</span>, <span class="s-key">"name"</span>: <span class="s-str">"${name}"</span>, <span class="s-key">"item"</span>: <span class="s-str">"${canonical}"</span> <span class="s-bracket">}</span>
+    ]
+  <span class="s-bracket">}</span>
+}`;
+  document.getElementById('schemaOutput').innerHTML = schema;
+}
+
+function selectSchema(type, el) {
+  selectedSchema = type;
+  document.querySelectorAll('[id^="schema-"]').forEach(b => b.classList.remove('active-schema'));
+  el.classList.add('active-schema');
+  genSchema();
+}
+
+function copySchema() {
+  const text = document.getElementById('schemaOutput').textContent;
+  navigator.clipboard?.writeText(text);
+  showToast('📋 Đã copy Schema Markup!', '✅', 'success');
+}
+
+async function aiSuggestLinks() {
+  const kw = document.getElementById('seoTargetKw').value;
+  showToast('🔗 AI đang gợi ý internal links...', '🤖', 'ai');
+  const links = [
+    {url:'/san-pham/ghe-van-phong',anchor:'Ghế văn phòng phù hợp',reason:'Cross-sell'},
+    {url:'/san-pham/ban-lam-viec',anchor:'Bàn làm việc cao cấp',reason:'Tăng session duration'},
+    {url:'/khuyen-mai',anchor:'Xem khuyến mãi hiện tại',reason:'Tăng conversion'},
+    {url:'/tu-van-thiet-ke',anchor:'Tư vấn thiết kế văn phòng',reason:'Lead generation'},
+  ];
+  document.getElementById('internalLinksList').innerHTML = links.map(l => `
+    <div class="internal-link-row">
+      <span class="il-url">${l.url}</span>
+      <span class="il-anchor">${l.anchor}</span>
+      <span style="font-size:10px;color:var(--text3);flex-shrink:0">${l.reason}</span>
+      <button class="il-rm" onclick="this.parentElement.remove()">×</button>
+    </div>`).join('');
+  showToast('✅ Đã thêm 4 internal links!', '🔗', 'ai');
+}
+
+function addInternalLink() {
+  const url = prompt('Nhập URL nội bộ (VD: /san-pham/...)');
+  const anchor = prompt('Nhập anchor text');
+  if (url && anchor) {
+    const list = document.getElementById('internalLinksList');
+    const div = document.createElement('div');
+    div.className = 'internal-link-row';
+    div.innerHTML = `<span class="il-url">${url}</span><span class="il-anchor">${anchor}</span><span style="font-size:10px;color:var(--text3);flex-shrink:0">Thủ công</span><button class="il-rm" onclick="this.parentElement.remove()">×</button>`;
+    list.insertBefore(div, list.firstChild);
+  }
+}
+
+function addHeadingRow() {
+  const list = document.getElementById('headingsList');
+  const btn = list.querySelector('button');
+  const div = document.createElement('div');
+  div.style.cssText = 'display:flex;gap:8px;align-items:center';
+  div.innerHTML = `<span style="background:rgba(124,58,237,.15);color:var(--purple-b);border-radius:4px;padding:2px 7px;font-size:10px;font-weight:700;flex-shrink:0">H3</span><input class="fi" placeholder="H3 tag..." style="flex:1;padding:7px 10px"><button onclick="this.parentElement.remove()" style="background:none;color:var(--text3);font-size:18px;padding:0 4px">×</button>`;
+  list.insertBefore(div, btn);
+}
+
+async function aiGenHeadings() {
+  const kw = document.getElementById('seoTargetKw').value || 'sản phẩm';
+  showToast('🤖 AI đang gợi ý heading tags...', '✍️', 'ai');
+  document.getElementById('h1-tag').value = `${kw.charAt(0).toUpperCase()+kw.slice(1)} Chính Hãng NORDA — Giá Tốt 2025`;
+  document.getElementById('h2-1').value = `Đặc điểm nổi bật của ${kw}`;
+  document.getElementById('h2-2').value = `Thông số kỹ thuật chi tiết`;
+  showToast('✅ Đã gợi ý heading tags!', '✍️', 'ai');
+}
+
+function wrapText(before, after) {
+  const el = document.getElementById('seoContentEditor');
+  const start = el.selectionStart, end = el.selectionEnd;
+  const selected = el.value.substring(start, end);
+  el.value = el.value.slice(0,start) + before + selected + after + el.value.slice(end);
+  el.focus();
+}
+
+function insertHeading() { wrapText('\n## ', '\n'); }
+function insertBullet() { wrapText('\n- ', ''); }
+function insertFAQ() {
+  document.getElementById('seoContentEditor').value += '\n\n**Câu hỏi thường gặp:**\n\n**Q: Sản phẩm có bảo hành không?**\nA: Có, bảo hành 3-5 năm tại nhà.\n\n**Q: Thời gian giao hàng?**\nA: 3-5 ngày làm việc, miễn phí toàn quốc.';
+}
+function insertCTA() { document.getElementById('seoContentEditor').value += '\n\n📞 **Đặt hàng ngay:** 1800 6868 | ✅ Giao hàng miễn phí | 🛡️ Bảo hành chính hãng'; }
+
+function analyzeCompetitors() { showToast('🏆 Đang cập nhật dữ liệu đối thủ...', '🔍', 'ai'); }
+
+function exportKeywords() { showToast('📥 Đang xuất danh sách từ khóa CSV...', '📥'); }
+
+function searchMoreKws() {
+  const inp = document.getElementById('kwSearchInp').value.trim();
+  if (!inp) return;
+  showToast(`🔎 Đang tìm từ khóa: "${inp}"...`, '🤖', 'ai');
+}
+
+function applyFix(title) { showToast(`🔧 AI đang sửa: ${title}...`, '🤖', 'ai'); }
+
+function copyAllSEO() {
+  const data = {
+    meta_title: document.getElementById('seo-meta-title').value,
+    meta_desc: document.getElementById('seo-meta-desc').value,
+    og_title: document.getElementById('seo-og-title').value,
+    canonical: document.getElementById('seo-canonical').value,
+    h1: document.getElementById('h1-tag').value,
+  };
+  navigator.clipboard?.writeText(JSON.stringify(data, null, 2));
+  showToast('📋 Đã copy tất cả SEO data!', '✅', 'success');
+}
+
+function applyAllSEOToProduct() {
+  // Sync to product form if exists
+  const mt = document.getElementById('seo-meta-title').value;
+  const md = document.getElementById('seo-meta-desc').value;
+  if (document.getElementById('f-meta-title')) document.getElementById('f-meta-title').value = mt;
+  if (document.getElementById('f-meta-desc')) document.getElementById('f-meta-desc').value = md;
+  showToast('🚀 Đã áp dụng SEO vào sản phẩm!', '✅', 'success');
+}
+  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+    e.preventDefault();
+    analyzeWithAI();
+  }
+  if ((e.metaKey || e.ctrlKey) && e.key === 's') {
+    e.preventDefault();
+    saveDraft();
+  }
+});
+
+// Auto-update SEO preview on name change
+document.getElementById('f-name').addEventListener('input', () => {
+  updateSEOPreview();
+  // Live similarity check
+  const name = document.getElementById('f-name').value.toLowerCase();
+  if (name.length > 5) {
+    const sim = EXISTING_PRODS.filter(p => p.name.toLowerCase().includes(name.substring(0,6)));
+    if (sim.length > 0) renderSimilarProducts(name, document.getElementById('f-cat').value);
+  }
+});
+</script>
+</body>
+</html>

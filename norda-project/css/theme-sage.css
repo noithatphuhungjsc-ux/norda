@@ -1,0 +1,303 @@
+/**
+ * NORDA Interior — Theme: Sage 🌿
+ * Mood: Tự nhiên, Eco-conscious, Bền vững
+ * Best for: Thương hiệu gỗ tự nhiên, wellness, organic
+ * Fonts: Lora + Source Sans 3
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* ═══════════ BRAND COLORS ═══════════ */
+  --primary:          #4D7C5F;
+  --primary-d:        #3A5E47;
+  --primary-l:        #EBF4EE;
+  --primary-xl:       #F4FAF6;
+
+  /* ═══════════ BACKGROUNDS ═══════════ */
+  --bg:               #F6F7F4;
+  --white:            #FDFFFE;
+  --cream:            #EDF0E8;
+  --surface:          #F8FAF6;
+
+  /* ═══════════ TEXT ═══════════ */
+  --charcoal:         #1C2219;
+  --text:             #1C2219;
+  --text-2:           #445040;
+  --text-3:           #7A8C78;
+
+  /* ═══════════ STATUS ═══════════ */
+  --red:              #C84B31;
+  --red-l:            #FDF0EC;
+  --green:            #2E7D4F;
+  --green-l:          #E8F5EE;
+  --blue:             #4A7FA5;
+  --blue-l:           #EAF3FA;
+  --gold:             #D4922E;
+  --purple:           #7B5EA7;
+  --purple-l:         rgba(123, 94, 167, 0.12);
+  --purple-b:         #9B7EC8;
+
+  /* ═══════════ BORDERS ═══════════ */
+  --border:           #D8DDD4;
+  --border-2:         #B8C4B2;
+
+  /* ═══════════ SHADOWS ═══════════ */
+  --shadow-sm:        0 1px 4px rgba(28, 34, 25, 0.05);
+  --shadow:           0 2px 8px rgba(28, 34, 25, 0.08);
+  --shadow-md:        0 4px 16px rgba(28, 34, 25, 0.11);
+  --shadow-lg:        0 8px 32px rgba(28, 34, 25, 0.15);
+  --shadow-xl:        0 16px 48px rgba(28, 34, 25, 0.19);
+
+  /* ═══════════ RADIUS ═══════════ */
+  --r:                6px;
+  --r-sm:             3px;
+  --r-lg:             10px;
+  --r-xl:             18px;
+
+  /* ═══════════ TYPOGRAPHY ═══════════ */
+  --font-display:     'Lora', Georgia, 'Times New Roman', serif;
+  --font-body:        'Source Sans 3', system-ui, -apple-system, sans-serif;
+
+  /* ═══════════ GRADIENTS ═══════════ */
+  --grad-primary:     linear-gradient(135deg, #4D7C5F, #3A5E47);
+  --grad-hero:        linear-gradient(135deg, #1C2A1E 0%, #2E5040 50%, #4D7C5F 100%);
+  --grad-dark:        linear-gradient(135deg, #1C2219, #2A3826);
+
+  /* ═══════════ ADMIN DARK THEME ═══════════ */
+  --adm-bg:           #0E1A11;
+  --adm-sidebar:      #172519;
+  --adm-card:         #172519;
+  --adm-card-2:       #121E14;
+  --adm-border:       #253B29;
+  --adm-border-2:     #1E2F21;
+  --adm-text:         #E8F0E9;
+  --adm-text-2:       #7A9C7D;
+  --adm-text-3:       #5A7A5D;
+
+  /* ═══════════ SAGE EXCLUSIVE ═══════════ */
+  --bark:             #8B6347;   /* Wood bark brown */
+  --bark-l:           #F0E8E0;
+  --moss:             #6A8F5A;   /* Moss green */
+  --clay:             #B5724A;   /* Terracotta clay */
+  --clay-l:           #F5EDE6;
+  --linen:            #E8E4DC;   /* Natural linen */
+
+  /* ═══════════ TRANSITIONS ═══════════ */
+  --transition:       all 0.25s ease;
+  --transition-slow:  all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ═══════════ BASE ═══════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.font-display { font-family: var(--font-display); }
+
+/* ═══════════ SCROLLBAR ═══════════ */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+/* ═══════════ LOGO ═══════════ */
+.logo { font-family: var(--font-display); font-size: 24px; font-weight: 700; letter-spacing: .5px; cursor: pointer; }
+.logo span { color: var(--primary); }
+
+/* ═══════════ BUTTONS ═══════════ */
+.btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: var(--font-body); font-size: 13px; font-weight: 600;
+  padding: 10px 22px; border-radius: var(--r);
+  border: none; cursor: pointer; transition: var(--transition);
+  text-decoration: none; white-space: nowrap;
+}
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-d); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(77,124,95,.35); }
+
+.btn-secondary { background: var(--primary-l); color: var(--primary); }
+.btn-secondary:hover { background: #DCEEE2; }
+
+.btn-outline { background: transparent; color: var(--text); border: 1.5px solid var(--border); }
+.btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+.btn-ghost { background: rgba(77,124,95,.06); color: var(--text-2); border: 1px solid var(--border); }
+.btn-ghost:hover { background: rgba(77,124,95,.1); color: var(--text); }
+
+.btn-danger { background: var(--red); color: white; }
+.btn-danger:hover { background: #A83A22; }
+
+.btn-success { background: var(--green); color: white; }
+.btn-success:hover { background: #256040; }
+
+.btn-ai {
+  background: linear-gradient(135deg, var(--purple), var(--blue));
+  color: white; box-shadow: 0 3px 12px rgba(123, 94, 167, 0.3);
+}
+.btn-ai:hover { transform: translateY(-1px); box-shadow: 0 5px 18px rgba(123, 94, 167, 0.45); }
+
+/* Sage special: bark button */
+.btn-bark { background: var(--bark); color: white; }
+.btn-bark:hover { background: #7A5539; }
+
+/* ═══════════ CARDS ═══════════ */
+.card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--r-lg); overflow: hidden;
+  transition: var(--transition);
+}
+.card:hover { box-shadow: var(--shadow-md); }
+.card-body { padding: 18px 20px; }
+
+/* Sage special: wood-grain card variant */
+.card-natural {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  border-bottom: 3px solid var(--primary);
+}
+.card-natural:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-bottom-color: var(--bark); }
+
+/* ═══════════ BADGES ═══════════ */
+.badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 99px; font-size: 10px; font-weight: 700; }
+.badge-primary { background: var(--primary-l); color: var(--primary); }
+.badge-new { background: var(--primary); color: white; }
+.badge-sale { background: var(--red); color: white; }
+.badge-hot { background: var(--bark); color: white; }
+.badge-success { background: var(--green-l); color: var(--green); }
+.badge-warning { background: rgba(212,146,46,.15); color: #B8791E; }
+.badge-info { background: var(--blue-l); color: var(--blue); }
+.badge-ai { background: linear-gradient(135deg, var(--purple), var(--blue)); color: white; }
+.badge-eco { background: var(--primary-l); color: var(--primary); } /* Sage exclusive */
+
+/* ═══════════ FORMS ═══════════ */
+.form-input {
+  width: 100%; padding: 10px 13px;
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: var(--r-sm); font-family: var(--font-body);
+  font-size: 13px; color: var(--text);
+  transition: var(--transition);
+}
+.form-input:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(77,124,95,.12); }
+.form-input::placeholder { color: var(--text-3); }
+.form-label { font-size: 11px; font-weight: 600; color: var(--text-2); margin-bottom: 5px; display: block; }
+
+/* ═══════════ NAV ═══════════ */
+.nav-active { color: var(--primary) !important; border-bottom-color: var(--primary) !important; }
+.topbar { background: #1C2A1E; }
+.cat-bar { background: var(--white); border-bottom: 1px solid var(--border); }
+.cat-bar-item { color: var(--text-2); }
+.cat-bar-item.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+/* ═══════════ PRODUCT CARDS ═══════════ */
+.price-main { color: var(--red); font-weight: 700; }
+.price-old { color: var(--text-3); text-decoration: line-through; }
+.rating-stars { color: var(--gold); }
+.stock-ok { color: var(--green); }
+.stock-low { color: var(--bark); }
+
+/* ═══════════ FLASH SALE ═══════════ */
+.flash-sale-bar { background: linear-gradient(90deg, var(--red), var(--clay)); }
+.countdown-box { background: rgba(0,0,0,.2); color: white; }
+
+/* ═══════════ HERO ═══════════ */
+.hero-gradient { background: var(--grad-hero); }
+.hero-tag-badge { background: var(--primary); color: white; }
+.btn-hero { background: var(--primary); }
+.btn-hero:hover { background: var(--primary-d); }
+
+/* ═══════════ TRUST BAR ═══════════ */
+.trust-bar-bg { background: var(--cream); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+/* ═══════════ PROMO STRIP ═══════════ */
+.promo-strip { background: linear-gradient(90deg, var(--primary-d), var(--primary), var(--moss)); }
+
+/* ═══════════ FOOTER ═══════════ */
+.footer-bg { background: #1C2A1E; }
+
+/* ═══════════ SECTION COLORS ═══════════ */
+.section-accent { background: var(--primary); }
+.section-accent-light { background: var(--primary-l); }
+.section-linen { background: var(--linen); }  /* Sage exclusive */
+
+/* ═══════════ ECO INDICATORS (Sage exclusive) ═══════════ */
+.eco-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--primary-l); color: var(--primary);
+  border: 1px solid rgba(77,124,95,.25);
+  padding: 4px 10px; border-radius: 99px;
+  font-size: 10px; font-weight: 600;
+}
+.eco-badge::before { content: '🌿'; font-size: 11px; }
+
+.fsc-cert {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: var(--green-l); color: var(--green);
+  padding: 2px 8px; border-radius: 4px;
+  font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px;
+}
+
+/* ═══════════ WOOD TEXTURE OVERLAY (decorative) ═══════════ */
+.wood-texture {
+  position: relative;
+}
+.wood-texture::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 60px,
+    rgba(139,99,71,.03) 60px,
+    rgba(139,99,71,.03) 62px
+  );
+  pointer-events: none;
+}
+
+/* ═══════════ ANIMATIONS ═══════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .6; transform: scale(1.2); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes grow { from { transform: scaleY(0); transform-origin: bottom; } to { transform: scaleY(1); } }
+
+.animate-fade-up { animation: fadeUp .5s ease forwards; }
+.animate-pulse   { animation: pulse 2s ease-in-out infinite; }
+.animate-spin    { animation: spin .8s linear infinite; }
+.animate-float   { animation: float 3s ease-in-out infinite; }
+
+/* Skeleton */
+.skeleton {
+  background: linear-gradient(90deg, var(--border) 25%, var(--linen) 50%, var(--border) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.8s infinite;
+  border-radius: var(--r-sm);
+}
+
+/* ═══════════ UTILITIES ═══════════ */
+.text-primary   { color: var(--primary); }
+.text-muted     { color: var(--text-3); }
+.text-success   { color: var(--green); }
+.text-danger    { color: var(--red); }
+.text-bark      { color: var(--bark); }
+.bg-primary-l   { background: var(--primary-l); }
+.bg-cream       { background: var(--cream); }
+.bg-linen       { background: var(--linen); }
+.border-primary { border-color: var(--primary); }
+.rounded-full   { border-radius: 999px; }
+.shadow         { box-shadow: var(--shadow); }
+.shadow-md      { box-shadow: var(--shadow-md); }
+.truncate       { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.line-clamp-2   { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }

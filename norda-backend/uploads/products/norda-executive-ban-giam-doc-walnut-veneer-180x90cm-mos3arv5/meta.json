@@ -1,0 +1,92 @@
+{
+  "requestId": "req_1777952955975_6c84151e",
+  "slug": "norda-executive-ban-giam-doc-walnut-veneer-180x90cm-mos3arv5",
+  "sku": "NRD-BAN-2025-0001",
+  "name": "NORDA Executive Bàn Giám Đốc Walnut Veneer 180x90cm",
+  "brand": "NORDA Executive",
+  "category": "ban",
+  "categorySlug": "ban-lam-viec",
+  "price": 35000000,
+  "oldPrice": 45000000,
+  "stock": 8,
+  "description": "Bàn giám đốc NORDA Executive thể hiện đỉnh cao thiết kế Bắc Âu với mặt bàn veneer óc chó tự nhiên được chọn lọc kỹ lưỡng. Khung thép sơn tĩnh điện đen midnight kết hợp hoàn hảo với mặt gỗ, tạo nên vẻ sang trọng vượt thời gian. Tích hợp hộp quản lý dây cáp ẩn tinh tế và ngăn kéo lưu trữ thông minh. Kích thước 180x90cm phù hợp cho phòng giám đốc đẳng cấp.",
+  "shortDesc": "Bàn giám đốc đẳng cấp với mặt veneer óc chó tự nhiên, thiết kế Scandinavian tinh xảo, tích hợp hệ thống quản lý dây cáp",
+  "material": "Mặt bàn veneer óc chó tự nhiên 25mm, khung thép hộp 50x50mm sơn tĩnh điện màu đen, chân đế hợp kim nhôm đúc nguyên khối",
+  "warranty": "5 năm",
+  "origin": "Việt Nam",
+  "weight": 85,
+  "dimensions": "180x90x75 cm",
+  "colors": [
+    {
+      "name": "Walnut Đen",
+      "hex": "#6B4F35"
+    },
+    {
+      "name": "Midnight Black",
+      "hex": "#1C1C1A"
+    }
+  ],
+  "sizes": [
+    "Tiêu chuẩn"
+  ],
+  "tags": [
+    "bàn giám đốc",
+    "NORDA Executive",
+    "veneer óc chó",
+    "Scandinavian",
+    "bàn làm việc cao cấp",
+    "nội thất văn phòng"
+  ],
+  "metaTitle": "Bàn Giám Đốc NORDA Executive Walnut 180cm | Hải Phòng",
+  "metaDesc": "Bàn giám đốc NORDA Executive - Veneer óc chó tự nhiên, thiết kế Scandinavian đẳng cấp. Bảo hành 5 năm. Miễn phí giao lắp. Hotline 1800 6868",
+  "badge": "sale",
+  "images": [],
+  "main_image": "01-main.jpg",
+  "ai": {
+    "content_by": "claude-sonnet-4-5",
+    "content_at": "2026-05-05T03:49:40.626Z",
+    "image_by": null,
+    "image_at": null,
+    "idea": "Bàn giám đốc",
+    "claude_usage": {
+      "input_tokens": 2373,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 1388,
+      "service_tier": "standard",
+      "inference_geo": "not_available"
+    },
+    "image_prompts": [
+      {
+        "filename": "01-main.jpg",
+        "angle": "3/4 front view, isolated on off-white seamless backdrop, studio lighting",
+        "prompt": "Scandinavian minimalist executive desk with natural soft lighting and neutral backdrop, featuring warm walnut veneer #6B4F35 tabletop and midnight black #1C1C1A steel frame, captured in 3/4 front view angle, isolated on off-white #F5F0E8 seamless backdrop with professional studio lighting, showing the full 180x90cm proportions, clean geometric lines, integrated cable management box, minimalist aesthetic, no clutter, no text overlay, no watermark, 1024x1024 resolution"
+      },
+      {
+        "filename": "02-side.jpg",
+        "angle": "pure side profile, same off-white backdrop, soft shadow underneath",
+        "prompt": "Scandinavian minimalist executive desk with natural soft lighting, warm walnut veneer #6B4F35 top surface, midnight black #1C1C1A powder-coated steel frame visible, captured in pure side profile view on off-white #F5F0E8 seamless backdrop, soft shadow underneath showing desk thickness and leg structure, clean lines emphasizing 75cm height and 90cm depth, minimalist design, no clutter, no text, 1024x1024 resolution"
+      },
+      {
+        "filename": "03-detail.jpg",
+        "angle": "macro closeup of material texture and craftsmanship details",
+        "prompt": "Scandinavian minimalist style macro closeup, natural soft lighting revealing warm walnut veneer #6B4F35 wood grain texture and natural patterns, showing edge detail with midnight black #1C1C1A steel frame joint, craftsmanship details of 25mm thick veneer surface, visible wood quality and finish, gold accent #C4973F subtle hardware detail, neutral off-white #F5F0E8 background, no clutter, extreme detail focus, 1024x1024 resolution"
+      },
+      {
+        "filename": "04-context.jpg",
+        "angle": "product placed in a modern Scandinavian office, soft window daylight, lifestyle shot",
+        "prompt": "Scandinavian minimalist executive desk with warm walnut veneer #6B4F35 top and midnight black #1C1C1A frame, placed in modern Nordic office interior with off-white #F5F0E8 walls and sage green #4D6358 accent wall, soft natural window daylight from left side, lifestyle shot showing desk with minimalist leather chair, small potted plant, laptop, contemporary artwork, wooden floor, clean uncluttered space, professional atmosphere, no human faces, no text overlay, 1024x1024 resolution"
+      }
+    ],
+    "dispatch_error": {
+      "error": "Image service URL not configured"
+    }
+  },
+  "status": "image_dispatch_failed",
+  "auto_publish": true,
+  "published_at": null
+}

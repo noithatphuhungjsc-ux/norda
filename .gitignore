@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+.npm
+
+# Environment — KHÔNG bao giờ commit
+.env
+.env.local
+.env.production
+.env.*.local
+norda-backend/.env
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Runtime / generated — lưu ý: trên Railway free tier, uploads bị mất khi redeploy.
+# Khi production thật, migrate sang Cloudinary (đã có tích hợp trong backend).
+norda-backend/uploads/inbox/
+norda-backend/uploads/tmp/
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Build
+dist/
+build/
+
+# Vercel
+.vercel/
+
+# Tasks (claude-code temp)
+*.output

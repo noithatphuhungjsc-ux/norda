@@ -1,0 +1,2699 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NORDA — Nội Thất Văn Phòng</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#C17D3C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  /* Gray scale (not in theme files) */
+  --gray-1:#F2F1EE;--gray-2:#E5E3DE;--gray-3:#B8B5AE;--gray-4:#6B6860;
+  /* Admin vars (not in theme files) */
+  --adm-bg:#0F172A;--adm-sidebar:#1E293B;--adm-card:#1E293B;
+  --adm-border:#334155;--adm-text:#F1F5F9;--adm-text-2:#94A3B8;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);overflow-x:hidden;font-size:14px}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+button{font-family:var(--font-body);cursor:pointer;border:none;outline:none}
+input,select,textarea{font-family:var(--font-body);border:none;outline:none}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-thumb{background:var(--gray-3);border-radius:3px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ══════ MODE TOGGLE BUTTON ══════ */
+#modeToggle{
+  position:fixed;bottom:90px;right:20px;z-index:9999;
+  display:none;align-items:center;gap:8px;
+  padding:10px 16px;border-radius:999px;
+  font-size:13px;font-weight:700;
+  box-shadow:0 4px 20px rgba(0,0,0,.25);
+  transition:all .3s;cursor:pointer;
+  animation:float 3s ease-in-out infinite;
+}
+#modeToggle.store-mode{background:linear-gradient(135deg,#1E293B,#0F172A);color:white}
+#modeToggle.admin-mode{background:linear-gradient(135deg,var(--primary),var(--primary-d));color:white}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.mt-dot{width:8px;height:8px;border-radius:50%;background:#22C55E;animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.3)}}
+
+/* ══════ STORE SHELL ══════ */
+#storeShell{display:block}
+#adminShell{display:none}
+
+/* ══════════════════════════════════════
+   STORE STYLES
+══════════════════════════════════════ */
+.topbar{background:var(--charcoal);color:white;height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-size:12px}
+.topbar-left{display:flex;gap:20px;align-items:center}
+.topbar-left span{display:flex;align-items:center;gap:5px;opacity:.8}
+.topbar-right{display:flex;gap:16px;align-items:center}
+.topbar-right a{opacity:.7;transition:opacity .2s;font-size:12px}
+.topbar-right a:hover{opacity:1}
+.tb-div{width:1px;height:14px;background:rgba(255,255,255,.2)}
+#storeNav{position:sticky;top:0;z-index:100;background:var(--white);border-bottom:1px solid var(--border);box-shadow:var(--shadow)}
+.nav-main{display:flex;align-items:center;gap:16px;padding:0 20px;height:60px;max-width:1400px;margin:0 auto}
+.logo{font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--charcoal);letter-spacing:1px;cursor:pointer;flex-shrink:0}
+.logo span{color:var(--primary)}
+.search-wrap{flex:1;max-width:560px;display:flex;align-items:center;border:1.5px solid var(--border);border-radius:var(--r);background:var(--gray-1);overflow:hidden;transition:border-color .2s}
+.search-wrap:focus-within{border-color:var(--primary);background:var(--white)}
+.search-cat{padding:0 12px;height:40px;border-right:1px solid var(--border);background:transparent;font-size:12px;color:var(--text-2);cursor:pointer}
+.search-input{flex:1;height:40px;padding:0 12px;background:transparent;font-size:13px;color:var(--text)}
+.search-input::placeholder{color:var(--gray-3)}
+.search-btn{width:44px;height:40px;background:var(--primary);color:white;display:flex;align-items:center;justify-content:center;font-size:18px;transition:background .2s;flex-shrink:0}
+.search-btn:hover{background:var(--primary-d)}
+.nav-actions{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.nav-action{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 10px;border-radius:var(--r);transition:background .2s;cursor:pointer;background:none;color:var(--text)}
+.nav-action:hover{background:var(--gray-1)}
+.nav-action .ic{font-size:20px;line-height:1}
+.nav-action .lbl{font-size:10px;color:var(--text-3);white-space:nowrap}
+.nav-action.cart-act{flex-direction:row;gap:8px;align-items:center;background:var(--primary);color:white;padding:8px 16px;border-radius:var(--r)}
+.nav-action.cart-act:hover{background:var(--primary-d)}
+.nav-action.cart-act .lbl{font-size:12px;color:rgba(255,255,255,.9)}
+.cart-cnt{background:var(--red);color:white;border-radius:99px;padding:1px 6px;font-size:10px;font-weight:700;min-width:18px;text-align:center}
+.cat-bar{background:var(--white);border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
+.cat-bar::-webkit-scrollbar{display:none}
+.cat-bar-inner{display:flex;align-items:center;padding:0 20px;max-width:1400px;margin:0 auto;white-space:nowrap}
+.cbi{display:flex;align-items:center;gap:6px;padding:10px 16px;font-size:13px;font-weight:500;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;color:var(--text-2);flex-shrink:0}
+.cbi:hover,.cbi.active{color:var(--primary);border-bottom-color:var(--primary)}
+.cb-div{width:1px;height:20px;background:var(--border);flex-shrink:0;margin:0 4px}
+/* store pages */
+.s-page{display:none}
+.s-page.active{display:block}
+.container{max-width:1400px;margin:0 auto;padding:0 20px}
+/* hero */
+.hero-wrap{padding:16px 20px;max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 300px;gap:12px}
+.hero-main{position:relative;border-radius:var(--r);overflow:hidden;background:var(--grad-hero);min-height:300px;display:flex;align-items:center;cursor:pointer}
+.hero-main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;transition:transform 8s ease}
+.hero-main:hover img{transform:scale(1.04)}
+.hero-content{position:relative;z-index:1;padding:36px 44px;max-width:500px}
+.hero-tag{display:inline-block;background:var(--primary);color:white;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:99px;margin-bottom:14px}
+.hero-title{font-family:var(--font-display);font-size:clamp(26px,3vw,40px);font-weight:700;color:white;line-height:1.2;margin-bottom:10px}
+.hero-title em{font-style:italic;color:var(--primary);display:block}
+.hero-sub{font-size:13px;color:rgba(255,255,255,.75);line-height:1.6;margin-bottom:24px}
+.hero-cta-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.btn-hero{padding:11px 26px;background:var(--primary);color:white;border-radius:var(--r);font-size:13px;font-weight:600;transition:all .2s}
+.btn-hero:hover{background:var(--primary-d);transform:translateY(-1px)}
+.hero-offer{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:var(--r);padding:7px 14px;color:white;font-size:12px}
+.hero-side{display:flex;flex-direction:column;gap:10px}
+.hero-mini{position:relative;border-radius:var(--r);overflow:hidden;flex:1;cursor:pointer;min-height:90px}
+.hero-mini img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.hero-mini:hover img{transform:scale(1.06)}
+.hero-mini-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.65),transparent 60%);display:flex;flex-direction:column;justify-content:flex-end;padding:14px;color:white}
+.hero-mini-ov h3{font-size:13px;font-weight:600;margin-bottom:2px}
+.hero-mini-ov span{font-size:11px;opacity:.8}
+.hmb{position:absolute;top:8px;left:8px;background:var(--red);color:white;font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px}
+/* trust */
+.trust-bar{background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:12px 20px}
+.trust-inner{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.t-item{display:flex;align-items:center;gap:10px;padding:6px 18px;border-right:1px solid var(--border)}
+.t-item:last-child{border-right:none}
+.t-ic{font-size:26px;flex-shrink:0}
+.t-text p{font-size:13px;font-weight:700}
+.t-text span{font-size:11px;color:var(--text-3)}
+/* flash */
+.flash-bar{background:linear-gradient(90deg,var(--red),#E8522A);padding:10px 20px}
+.flash-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:16px;overflow-x:auto;scrollbar-width:none}
+.flash-inner::-webkit-scrollbar{display:none}
+.flash-ttl{display:flex;align-items:center;gap:8px;color:white;font-weight:700;font-size:14px;flex-shrink:0}
+.flash-fire{font-size:20px;animation:flicker 1.5s ease-in-out infinite}
+@keyframes flicker{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.cdown{display:flex;gap:4px;align-items:center;flex-shrink:0}
+.cb{background:rgba(0,0,0,.25);color:white;border-radius:4px;padding:3px 8px;font-size:14px;font-weight:700;min-width:32px;text-align:center;font-variant-numeric:tabular-nums}
+.csep{color:rgba(255,255,255,.8);font-weight:700}
+.fl-div{width:1px;height:28px;background:rgba(255,255,255,.25);flex-shrink:0}
+.flash-prods{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;flex:1}
+.flash-prods::-webkit-scrollbar{display:none}
+.fc{background:white;border-radius:var(--r);padding:8px;display:flex;gap:8px;align-items:center;flex-shrink:0;width:200px;cursor:pointer;transition:box-shadow .2s}
+.fc:hover{box-shadow:var(--shadow-md)}
+.fc img{width:56px;height:46px;object-fit:cover;border-radius:var(--r-sm);flex-shrink:0}
+.fc-n{font-size:11px;font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fc-ps{display:flex;gap:5px;align-items:baseline;margin-top:3px}
+.fc-np{font-size:13px;font-weight:700;color:var(--red)}
+.fc-op{font-size:10px;color:var(--gray-3);text-decoration:line-through}
+.fc-pb{margin-top:4px}
+.pb-t{height:4px;background:var(--gray-2);border-radius:2px;overflow:hidden}
+.pb-f{height:100%;background:linear-gradient(90deg,var(--red),#FF7A45);border-radius:2px}
+.pb-l{font-size:9px;color:var(--gray-4);margin-top:2px}
+/* sec hdr */
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;padding:18px 0 12px}
+.shl{display:flex;align-items:center;gap:10px}
+.shbar{width:4px;height:20px;background:var(--primary);border-radius:2px;flex-shrink:0}
+.sec-hdr h2{font-size:16px;font-weight:700}
+.s-tabs{display:flex;gap:4px}
+.s-tab{padding:5px 13px;border-radius:99px;font-size:12px;font-weight:500;border:1.5px solid var(--border);background:transparent;color:var(--text-2);transition:all .2s}
+.s-tab.active,.s-tab:hover{background:var(--primary);color:white;border-color:var(--primary)}
+.see-all{font-size:12px;color:var(--primary);font-weight:500;display:flex;align-items:center;gap:4px;cursor:pointer;transition:gap .2s;white-space:nowrap}
+.see-all:hover{gap:8px}
+/* prod grid */
+.pg5{display:grid;gap:10px;grid-template-columns:repeat(5,1fr)}
+.pg4{display:grid;gap:10px;grid-template-columns:repeat(4,1fr)}
+.pg6{display:grid;gap:8px;grid-template-columns:repeat(6,1fr)}
+/* prod card */
+.pc{background:var(--white);border-radius:var(--r);border:1px solid var(--border);overflow:hidden;cursor:pointer;transition:all .25s;position:relative}
+.pc:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);border-color:transparent}
+.pc-img{position:relative;aspect-ratio:1;overflow:hidden;background:var(--gray-1)}
+.pc-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.pc:hover .pc-img img{transform:scale(1.07)}
+.pc-bs{position:absolute;top:7px;left:7px;display:flex;flex-direction:column;gap:3px;z-index:2}
+.bn{background:var(--primary);color:white;font-size:9px;font-weight:700;padding:2px 6px;border-radius:99px}
+.bs{background:var(--red);color:white;font-size:9px;font-weight:700;padding:2px 6px;border-radius:99px}
+.bh{background:var(--green);color:white;font-size:9px;font-weight:700;padding:2px 6px;border-radius:99px}
+.bp{position:absolute;top:7px;right:7px;background:var(--red);color:white;font-size:10px;font-weight:700;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:2}
+.pc-ov{position:absolute;inset:0;background:rgba(0,0,0,.25);display:flex;align-items:flex-end;justify-content:center;padding:8px;gap:6px;opacity:0;transition:opacity .25s;z-index:3}
+.pc:hover .pc-ov{opacity:1}
+.pc-add{flex:1;padding:8px 0;background:var(--primary);color:white;border-radius:var(--r-sm);font-size:11px;font-weight:600;transition:background .2s}
+.pc-add:hover{background:var(--primary-d)}
+.pc-wish{width:34px;height:34px;background:white;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:15px;transition:all .2s}
+.pc-wish:hover,.pc-wish.liked{background:var(--red-l);color:var(--red)}
+.pc-body{padding:9px 9px 11px}
+.pc-brand{font-size:10px;color:var(--primary);font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-bottom:3px}
+.pc-name{font-size:12px;font-weight:500;line-height:1.4;margin-bottom:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc-rat{display:flex;align-items:center;gap:3px;margin-bottom:6px}
+.stsm{color:var(--gold);font-size:10px;letter-spacing:-1px}
+.rvn{font-size:10px;color:var(--gray-3)}
+.pc-ps{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
+.pc-pr{font-size:14px;font-weight:700;color:var(--red)}
+.pc-old{font-size:10px;color:var(--gray-3);text-decoration:line-through}
+.pc-pr-only{font-size:14px;font-weight:700;color:var(--text)}
+.pc-stk{font-size:9px;color:var(--green);font-weight:500;margin-top:3px}
+/* promo */
+.promo-strip{background:linear-gradient(90deg,var(--primary-d),var(--primary),var(--primary-l));padding:18px 20px}
+.promo-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.promo-text h3{font-family:var(--font-display);font-size:20px;font-weight:700;color:white}
+.promo-text p{font-size:12px;color:rgba(255,255,255,.8);margin-top:2px}
+.promo-cta{display:flex;align-items:center;gap:10px}
+.pcode{background:rgba(255,255,255,.2);color:white;border:1.5px dashed rgba(255,255,255,.5);padding:7px 14px;border-radius:var(--r-sm);font-size:13px;font-weight:700;letter-spacing:1px}
+.pbtn{padding:9px 22px;background:white;color:var(--primary-d);border-radius:var(--r-sm);font-size:12px;font-weight:700;transition:all .2s}
+.pbtn:hover{background:var(--primary-l)}
+/* shop layout */
+.shop-wrap{max-width:1400px;margin:0 auto;padding:14px 20px;display:grid;grid-template-columns:210px 1fr;gap:14px;align-items:start}
+.sidebar{background:var(--white);border-radius:var(--r);border:1px solid var(--border);overflow:hidden}
+.sb-sec{padding:13px 14px;border-bottom:1px solid var(--border)}
+.sb-sec:last-child{border-bottom:none}
+.sb-ttl{font-size:12px;font-weight:700;color:var(--text);margin-bottom:10px;display:flex;justify-content:space-between;cursor:pointer}
+.sb-body{display:grid;gap:7px}
+.sb-ck{display:flex;align-items:center;gap:7px;cursor:pointer;padding:3px 0}
+.sb-ck input[type=radio]{accent-color:var(--primary);cursor:pointer;flex-shrink:0}
+.sb-ck label{font-size:12px;color:var(--text-2);cursor:pointer;display:flex;justify-content:space-between;flex:1}
+.sbcnt{font-size:10px;color:var(--gray-3);background:var(--gray-1);padding:1px 5px;border-radius:99px}
+.pi-row{display:flex;gap:6px;align-items:center}
+.pi{flex:1;padding:6px 9px;border:1px solid var(--border);border-radius:var(--r-sm);font-size:11px;text-align:center;background:var(--gray-1)}
+.pi:focus{border-color:var(--primary);background:white;outline:none}
+.af-btn{width:100%;padding:8px;background:var(--primary);color:white;border-radius:var(--r-sm);font-size:11px;font-weight:600;transition:background .2s;margin-top:6px}
+.af-btn:hover{background:var(--primary-d)}
+.cf-btn{width:100%;padding:7px;background:transparent;color:var(--gray-4);border:1px solid var(--border);border-radius:var(--r-sm);font-size:11px;margin-top:5px;transition:all .2s}
+.cf-btn:hover{border-color:var(--text);color:var(--text)}
+.shop-main{}
+.shop-bar{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:9px 14px;display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.res-info{font-size:12px;color:var(--text-2);flex:1}
+.res-info strong{color:var(--text)}
+.sort-sel{padding:6px 10px;border:1px solid var(--border);border-radius:var(--r-sm);font-size:12px;color:var(--text);background:var(--gray-1);cursor:pointer;appearance:none;padding-right:24px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath fill='%236B6860' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:calc(100% - 8px) center}
+.vm-btns{display:flex;gap:3px}
+.vmb{width:30px;height:30px;border:1px solid var(--border);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:13px;background:transparent;color:var(--gray-4);transition:all .2s}
+.vmb.active{background:var(--primary);color:white;border-color:var(--primary)}
+.a-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.a-tag{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;background:var(--primary-l);color:var(--primary);border-radius:99px;font-size:11px;font-weight:500}
+.a-tag button{background:none;color:var(--primary);font-size:12px;line-height:1}
+.pagination{display:flex;gap:4px;justify-content:center;padding:24px 0 4px;flex-wrap:wrap}
+.pg-btn{width:34px;height:34px;border:1px solid var(--border);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:12px;background:var(--white);color:var(--text-2);cursor:pointer;transition:all .2s}
+.pg-btn.active{background:var(--primary);color:white;border-color:var(--primary);font-weight:600}
+.pg-btn:hover:not(.active){border-color:var(--primary);color:var(--primary)}
+/* detail */
+.detail-wrap{max-width:1400px;margin:0 auto;padding:14px 20px}
+.breadcrumb{display:flex;align-items:center;gap:5px;margin-bottom:14px;flex-wrap:wrap}
+.breadcrumb span{font-size:11px;color:var(--text-3);cursor:pointer;transition:color .2s}
+.breadcrumb span:hover{color:var(--primary)}
+.breadcrumb span:last-child{color:var(--text);cursor:default}
+.breadcrumb .sep{color:var(--gray-3);font-size:10px}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.gal-main{aspect-ratio:1;border-radius:var(--r);overflow:hidden;border:1px solid var(--border);background:var(--gray-1);margin-bottom:8px;cursor:zoom-in}
+.gal-main img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gal-main:hover img{transform:scale(1.05)}
+.gal-thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.g-th{aspect-ratio:1;border-radius:var(--r-sm);overflow:hidden;border:2px solid transparent;cursor:pointer;background:var(--gray-1);transition:border-color .2s}
+.g-th.active{border-color:var(--primary)}
+.g-th img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.g-th:hover img{transform:scale(1.08)}
+.d-info{position:sticky;top:70px}
+.d-badge-row{display:flex;gap:5px;margin-bottom:8px;flex-wrap:wrap}
+.db{padding:3px 9px;border-radius:99px;font-size:11px;font-weight:600}
+.db.new{background:var(--primary-l);color:var(--primary)}
+.db.sale{background:var(--red-l);color:var(--red)}
+.db.ok{background:var(--green-l);color:var(--green)}
+.d-name{font-size:20px;font-weight:700;line-height:1.35;margin-bottom:8px}
+.d-meta{display:flex;align-items:center;gap:14px;margin-bottom:12px;flex-wrap:wrap}
+.d-stars{display:flex;align-items:center;gap:4px}
+.d-stars .st{color:var(--gold);font-size:13px}
+.d-stars span{font-size:11px;color:var(--gray-4)}
+.d-pb{background:var(--gray-1);border-radius:var(--r);padding:12px 14px;margin-bottom:16px}
+.d-price{font-size:26px;font-weight:700;color:var(--red);line-height:1}
+.d-pr-row{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+.d-old{font-size:14px;color:var(--gray-3);text-decoration:line-through}
+.d-save{font-size:11px;color:var(--green);font-weight:600;background:var(--green-l);padding:2px 7px;border-radius:99px}
+.d-inst{font-size:11px;color:var(--text-3);margin-top:4px}
+.d-inst strong{color:var(--blue)}
+.d-opts{margin-bottom:14px}
+.d-opt-t{font-size:12px;font-weight:600;margin-bottom:7px}
+.d-co{display:flex;gap:7px;flex-wrap:wrap}
+.d-c{width:26px;height:26px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:all .2s;box-shadow:0 0 0 1px var(--border)}
+.d-c.active{border-color:var(--charcoal);box-shadow:0 0 0 3px var(--charcoal)}
+.d-so{display:flex;gap:7px;flex-wrap:wrap}
+.d-s{padding:6px 12px;border:1.5px solid var(--border);border-radius:var(--r-sm);font-size:11px;font-weight:500;cursor:pointer;transition:all .2s;background:white}
+.d-s.active,.d-s:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-l)}
+.d-qty-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.qty-w{display:flex;align-items:center;border:1.5px solid var(--border);border-radius:var(--r-sm);overflow:hidden}
+.qty-b{width:34px;height:34px;background:var(--gray-1);font-size:16px;color:var(--text);transition:background .2s;display:flex;align-items:center;justify-content:center}
+.qty-b:hover{background:var(--gray-2)}
+.qty-v{width:40px;height:34px;text-align:center;font-size:13px;font-weight:600;background:transparent}
+.stk-info{font-size:11px;color:var(--text-3)}
+.stk-info strong{color:var(--green)}
+.d-cta{display:flex;gap:8px;margin-bottom:12px}
+.btn-ac{flex:1;padding:12px 0;background:var(--primary);color:white;border-radius:var(--r);font-size:13px;font-weight:700;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn-ac:hover{background:var(--primary-d);transform:translateY(-1px)}
+.btn-bn{flex:1;padding:12px 0;background:var(--red);color:white;border-radius:var(--r);font-size:13px;font-weight:700;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn-bn:hover{background:#B52D20;transform:translateY(-1px)}
+.btn-wl{width:44px;height:44px;border:1.5px solid var(--border);border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:19px;background:white;transition:all .2s}
+.btn-wl:hover,.btn-wl.liked{border-color:var(--red);color:var(--red);background:var(--red-l)}
+.d-pols{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:14px}
+.pol{display:flex;align-items:center;gap:7px;padding:9px 11px;background:var(--gray-1);border-radius:var(--r-sm)}
+.pol .ic{font-size:17px;flex-shrink:0}
+.pol p{font-size:11px;color:var(--text-2);line-height:1.4}
+.pol p strong{display:block;font-size:12px;color:var(--text)}
+.d-tabs{margin-top:20px;border-top:1px solid var(--border)}
+.tab-nav{display:flex;border-bottom:1px solid var(--border);overflow-x:auto}
+.tab-nav::-webkit-scrollbar{display:none}
+.tab-btn{padding:11px 18px;font-size:12px;font-weight:500;color:var(--text-2);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;background:none;transition:all .2s;flex-shrink:0}
+.tab-btn.active{color:var(--primary);border-bottom-color:var(--primary);font-weight:600}
+.tab-pane{display:none;padding:16px 0;font-size:12px;line-height:1.8;color:var(--text-2)}
+.tab-pane.active{display:block}
+.spec-tbl{width:100%;border-collapse:collapse}
+.spec-tbl tr{border-bottom:1px solid var(--border)}
+.spec-tbl tr:hover td{background:var(--gray-1)}
+.spec-tbl td{padding:9px 11px;font-size:12px}
+.spec-tbl td:first-child{color:var(--text-3);width:38%;font-weight:500}
+/* cart */
+.cart-wrap{max-width:1100px;margin:0 auto;padding:18px 20px}
+.cart-ttl{font-size:18px;font-weight:700;margin-bottom:14px}
+.cart-grid{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start}
+.cart-box{background:var(--white);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.cart-hd{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 36px;padding:9px 14px;background:var(--gray-1);border-bottom:1px solid var(--border);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--gray-4);align-items:center}
+.cart-row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 36px;padding:12px 14px;border-bottom:1px solid var(--border);align-items:center}
+.cart-row:last-child{border-bottom:none}
+.c-prod{display:flex;align-items:center;gap:10px}
+.c-img{width:64px;height:52px;object-fit:cover;border-radius:var(--r-sm);flex-shrink:0;background:var(--gray-1)}
+.c-pn{font-size:12px;font-weight:600;line-height:1.4;margin-bottom:2px}
+.c-pv{font-size:10px;color:var(--gray-4)}
+.c-cell{font-size:12px;font-weight:600;text-align:center}
+.c-cell.red{color:var(--red)}
+.c-cell.tot{color:var(--red);font-weight:700;font-size:14px}
+.c-qty{display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:var(--r-sm);width:84px;margin:0 auto}
+.cqb{width:26px;height:26px;background:transparent;font-size:15px;color:var(--text-2);display:flex;align-items:center;justify-content:center;transition:background .2s}
+.cqb:hover{background:var(--gray-1)}
+.cqv{width:32px;height:26px;text-align:center;font-size:12px;font-weight:600;background:transparent}
+.c-rm{width:26px;height:26px;background:none;color:var(--gray-3);font-size:16px;display:flex;align-items:center;justify-content:center;border-radius:4px;margin:0 auto;transition:all .2s}
+.c-rm:hover{color:var(--red);background:var(--red-l)}
+.cart-sum{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:18px;position:sticky;top:70px}
+.cs-ttl{font-size:14px;font-weight:700;margin-bottom:14px;padding-bottom:11px;border-bottom:1px solid var(--border)}
+.cs-rows{display:grid;gap:9px;margin-bottom:14px}
+.cs-row{display:flex;justify-content:space-between;font-size:12px}
+.cs-row .l{color:var(--text-3)}
+.cs-row .free{color:var(--green);font-weight:600}
+.cs-tot{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-top:2px solid var(--border);margin-bottom:14px}
+.cs-tot .l{font-size:13px;font-weight:700}
+.cs-tot .v{font-size:20px;font-weight:700;color:var(--red)}
+.cpn-w{display:flex;gap:6px;margin-bottom:12px}
+.cpn-i{flex:1;padding:8px 10px;border:1px solid var(--border);border-radius:var(--r-sm);font-size:12px}
+.cpn-i:focus{border-color:var(--primary);outline:none}
+.cpn-b{padding:8px 12px;background:var(--gray-1);border:1px solid var(--border);border-radius:var(--r-sm);font-size:11px;font-weight:600;transition:all .2s}
+.cpn-b:hover{background:var(--primary-l);color:var(--primary);border-color:var(--primary)}
+.btn-co{width:100%;padding:13px;background:var(--red);color:white;border-radius:var(--r);font-size:13px;font-weight:700;transition:all .2s;margin-bottom:7px}
+.btn-co:hover{background:#B52D20}
+.btn-ct{width:100%;padding:10px;background:transparent;color:var(--primary);border:1.5px solid var(--primary);border-radius:var(--r);font-size:12px;font-weight:600;transition:all .2s}
+.btn-ct:hover{background:var(--primary-l)}
+.cs-note{font-size:10px;color:var(--gray-4);text-align:center;margin-top:8px;line-height:1.6}
+.empty-c{text-align:center;padding:70px 20px}
+.empty-c .ic{font-size:56px;margin-bottom:14px;opacity:.4}
+.empty-c h3{font-size:16px;font-weight:600;margin-bottom:6px}
+.empty-c p{font-size:13px;color:var(--text-3);margin-bottom:20px}
+/* checkout */
+.co-wrap{max-width:1000px;margin:0 auto;padding:18px 20px}
+.co-ttl{font-size:18px;font-weight:700;margin-bottom:18px}
+.co-grid{display:grid;grid-template-columns:1fr 320px;gap:18px}
+.co-sec{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:18px;margin-bottom:12px}
+.co-sec-ttl{font-size:13px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:7px}
+.co-num{width:22px;height:22px;background:var(--primary);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.fr.full{grid-template-columns:1fr}
+.fg{display:flex;flex-direction:column;gap:4px}
+.fl{font-size:11px;font-weight:600;color:var(--text-2)}
+.fi{padding:9px 11px;border:1.5px solid var(--border);border-radius:var(--r-sm);font-size:12px;color:var(--text);background:var(--white);transition:border-color .2s}
+.fi:focus{border-color:var(--primary);outline:none}
+.pay-opts{display:grid;gap:7px}
+.pay-opt{display:flex;align-items:center;gap:10px;padding:11px 13px;border:1.5px solid var(--border);border-radius:var(--r);cursor:pointer;transition:all .2s}
+.pay-opt:hover{border-color:var(--primary-d)}
+.pay-opt.active{border-color:var(--primary);background:var(--primary-l)}
+.pay-rad{width:15px;height:15px;border-radius:50%;border:2px solid var(--gray-3);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.pay-opt.active .pay-rad{border-color:var(--primary)}
+.pay-dot{width:7px;height:7px;border-radius:50%;background:var(--primary);display:none}
+.pay-opt.active .pay-dot{display:block}
+.pay-ic{font-size:20px}
+.pay-nm{font-size:12px;font-weight:600}
+.pay-dc{font-size:10px;color:var(--gray-4);margin-top:1px}
+.op{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:16px;position:sticky;top:70px}
+.oi-list{max-height:240px;overflow-y:auto;margin-bottom:14px}
+.oi-r{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border)}
+.oi-r:last-child{border-bottom:none}
+.oi-img{width:48px;height:38px;object-fit:cover;border-radius:var(--r-sm);background:var(--gray-1);flex-shrink:0;position:relative}
+.oi-qb{position:absolute;top:-5px;right:-5px;background:var(--charcoal);color:white;border-radius:50%;width:16px;height:16px;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.oi-nm{font-size:11px;font-weight:500;flex:1;line-height:1.4}
+.oi-pr{font-size:12px;font-weight:700;color:var(--red);white-space:nowrap}
+.o-rows{display:grid;gap:7px;margin-bottom:12px}
+.o-row{display:flex;justify-content:space-between;font-size:12px}
+.o-row .l{color:var(--text-3)}
+.o-row .free{color:var(--green);font-weight:600}
+.o-tot{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0;border-top:2px solid var(--border);margin-bottom:12px}
+.o-tot .l{font-size:13px;font-weight:700}
+.o-tot .v{font-size:20px;font-weight:700;color:var(--red)}
+.btn-place{width:100%;padding:13px;background:var(--green);color:white;border-radius:var(--r);font-size:13px;font-weight:700;transition:background .2s}
+.btn-place:hover{background:#235F3D}
+/* success */
+.succ-wrap{display:flex;align-items:center;justify-content:center;min-height:60vh;padding:40px 20px}
+.succ-box{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:44px 36px;text-align:center;max-width:440px;width:100%}
+.succ-ic{font-size:60px;margin-bottom:14px;display:block;animation:pop .5s cubic-bezier(.68,-.55,.27,1.55)}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.succ-box h2{font-family:var(--font-display);font-size:26px;font-weight:700;margin-bottom:7px;color:var(--green)}
+.succ-box p{font-size:13px;color:var(--text-3);line-height:1.7;margin-bottom:18px}
+.oid-box{background:var(--gray-1);border-radius:var(--r-sm);padding:10px 18px;margin-bottom:22px;font-size:12px;color:var(--text-3)}
+.oid-box strong{display:block;font-size:16px;color:var(--primary);font-family:var(--font-display)}
+/* about/contact */
+.inner-pg{max-width:1000px;margin:0 auto;padding:22px 20px}
+.inner-hero{background:var(--grad-dark);border-radius:var(--r);padding:44px 36px;margin-bottom:20px;color:white}
+.inner-hero h1{font-family:var(--font-display);font-size:clamp(26px,4vw,40px);font-weight:700;margin-bottom:10px}
+.inner-hero h1 em{font-style:italic;color:var(--primary)}
+.inner-hero p{font-size:14px;color:rgba(255,255,255,.7);max-width:520px;line-height:1.7}
+/* mob menu */
+.mob-btn{display:none;background:none;width:38px;height:38px;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.mob-btn span{display:block;width:20px;height:2px;background:var(--text);transition:all .3s;border-radius:2px}
+.mob-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.mob-btn.open span:nth-child(2){opacity:0}
+.mob-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mob-drawer{position:fixed;top:0;left:-100%;width:80%;max-width:290px;height:100vh;z-index:500;background:var(--white);padding:66px 18px 28px;display:flex;flex-direction:column;box-shadow:4px 0 20px rgba(0,0,0,.15);transition:left .3s cubic-bezier(.25,.46,.45,.94);border-right:1px solid var(--border);overflow-y:auto}
+.mob-drawer.open{left:0}
+.mob-ov{position:fixed;inset:0;z-index:499;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .3s}
+.mob-ov.open{opacity:1;pointer-events:all}
+.mob-nav{list-style:none;flex:1}
+.mob-nav li{border-bottom:1px solid var(--border)}
+.mob-nav a{display:flex;align-items:center;gap:9px;padding:13px 0;font-size:13px;font-weight:500;color:var(--text);transition:color .2s}
+.mob-nav a:hover,.mob-nav a.active{color:var(--primary)}
+.mob-nav .ic{font-size:17px;width:22px;text-align:center}
+/* toast */
+.toast{position:fixed;bottom:22px;right:22px;z-index:9998;background:var(--charcoal);color:white;border-radius:var(--r);padding:11px 16px;display:flex;align-items:center;gap:8px;min-width:240px;box-shadow:var(--shadow-md);transform:translateY(80px);opacity:0;transition:all .3s;pointer-events:none}
+.toast.show{transform:translateY(0);opacity:1}
+/* footer */
+footer{background:var(--charcoal);color:white;margin-top:36px}
+.ft{max-width:1400px;margin:0 auto;padding:36px 20px 24px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px}
+.fb p{font-size:12px;color:rgba(255,255,255,.5);line-height:1.7;margin:10px 0 14px}
+.fn{display:flex}
+.fn-i{flex:1;padding:9px 11px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:white;font-size:11px;border-radius:var(--r-sm) 0 0 var(--r-sm)}
+.fn-i::placeholder{color:rgba(255,255,255,.35)}
+.fn-i:focus{outline:none;border-color:var(--primary)}
+.fn-b{padding:9px 14px;background:var(--primary);color:white;font-size:11px;font-weight:600;border-radius:0 var(--r-sm) var(--r-sm) 0;transition:background .2s}
+.fn-b:hover{background:var(--primary-d)}
+.fc-col h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.35);margin-bottom:12px}
+.fc-col ul{list-style:none;display:grid;gap:7px}
+.fc-col a{font-size:12px;color:rgba(255,255,255,.6);transition:color .2s}
+.fc-col a:hover{color:white}
+.fbot{border-top:1px solid rgba(255,255,255,.08);padding:14px 20px;max-width:1400px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.fbot p{font-size:11px;color:rgba(255,255,255,.3)}
+.socs{display:flex;gap:7px}
+.soc{width:32px;height:32px;border-radius:var(--r-sm);background:rgba(255,255,255,.08);color:rgba(255,255,255,.55);font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s}
+.soc:hover{background:var(--primary);color:white}
+
+/* ══════════════════════════════════════
+   CHATBOT
+══════════════════════════════════════ */
+#chatBtn{
+  position:fixed;bottom:22px;right:20px;z-index:9997;
+  width:54px;height:54px;border-radius:50%;
+  background:linear-gradient(135deg,var(--primary),var(--primary-d));
+  color:white;font-size:24px;display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--shadow-lg);
+  transition:all .3s;cursor:pointer;
+}
+#chatBtn:hover{transform:scale(1.1);box-shadow:var(--shadow-xl)}
+#chatBtn .chat-badge{
+  position:absolute;top:-3px;right:-3px;
+  width:16px;height:16px;border-radius:50%;
+  background:var(--red);color:white;font-size:9px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  animation:pulse 1.5s ease-in-out infinite;
+}
+#chatPanel{
+  position:fixed;bottom:84px;right:20px;z-index:9996;
+  width:360px;background:var(--white);
+  border-radius:16px;
+  box-shadow:0 8px 40px rgba(0,0,0,.2);
+  display:none;flex-direction:column;overflow:hidden;
+  border:1px solid var(--border);
+  max-height:560px;
+}
+#chatPanel.open{display:flex;animation:slideUp .3s cubic-bezier(.25,.46,.45,.94)}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.chat-head{
+  background:linear-gradient(135deg,var(--primary),var(--primary-d));
+  padding:14px 16px;display:flex;align-items:center;gap:10px;flex-shrink:0;
+}
+.chat-avatar{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.chat-head-info{flex:1}
+.chat-head-name{font-size:14px;font-weight:700;color:white}
+.chat-head-status{font-size:11px;color:rgba(255,255,255,.8);display:flex;align-items:center;gap:5px}
+.online-dot{width:7px;height:7px;border-radius:50%;background:#22C55E;flex-shrink:0}
+.chat-close{background:none;color:rgba(255,255,255,.7);font-size:20px;line-height:1;transition:color .2s}
+.chat-close:hover{color:white}
+.chat-body{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:200px;max-height:340px}
+.chat-body::-webkit-scrollbar{width:4px}
+.chat-body::-webkit-scrollbar-thumb{background:var(--gray-2);border-radius:2px}
+.msg{display:flex;gap:8px;max-width:88%;animation:msgIn .25s ease}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.msg.bot{align-self:flex-start}
+.msg.user{align-self:flex-end;flex-direction:row-reverse}
+.msg-av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-d));display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;align-self:flex-end}
+.msg-bubble{padding:9px 13px;border-radius:16px;font-size:12px;line-height:1.6;max-width:260px}
+.msg.bot .msg-bubble{background:var(--gray-1);color:var(--text);border-bottom-left-radius:4px}
+.msg.user .msg-bubble{background:linear-gradient(135deg,var(--primary),var(--primary-d));color:white;border-bottom-right-radius:4px}
+.msg-bubble a{color:var(--primary);text-decoration:underline;cursor:pointer}
+.msg.user .msg-bubble a{color:rgba(255,255,255,.9)}
+.typing{display:flex;gap:4px;align-items:center;padding:9px 13px;background:var(--gray-1);border-radius:16px;border-bottom-left-radius:4px;width:fit-content}
+.typing span{width:7px;height:7px;border-radius:50%;background:var(--gray-3);animation:typingDot 1.2s ease-in-out infinite}
+.typing span:nth-child(2){animation-delay:.2s}
+.typing span:nth-child(3){animation-delay:.4s}
+@keyframes typingDot{0%,60%,100%{transform:translateY(0);background:var(--gray-3)}30%{transform:translateY(-5px);background:var(--primary)}}
+.chat-quick{padding:8px 14px 0;display:flex;flex-wrap:wrap;gap:5px}
+.qbtn{padding:5px 12px;border:1px solid var(--primary);color:var(--primary);border-radius:99px;font-size:11px;font-weight:500;background:transparent;transition:all .2s;cursor:pointer;white-space:nowrap}
+.qbtn:hover{background:var(--primary);color:white}
+.chat-foot{padding:10px 12px;border-top:1px solid var(--border);display:flex;gap:8px;align-items:center;flex-shrink:0}
+.chat-inp{flex:1;padding:9px 13px;background:var(--gray-1);border-radius:99px;font-size:12px;color:var(--text);transition:all .2s}
+.chat-inp:focus{background:white;outline:2px solid var(--primary)}
+.chat-send{width:34px;height:34px;background:var(--primary);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;transition:all .2s}
+.chat-send:hover{background:var(--primary-d);transform:scale(1.05)}
+.chat-prod-cards{display:flex;flex-direction:column;gap:7px;margin-top:6px}
+.chat-pc{display:flex;gap:8px;background:white;border:1px solid var(--border);border-radius:var(--r);padding:8px;cursor:pointer;transition:all .2s}
+.chat-pc:hover{border-color:var(--primary);box-shadow:var(--shadow)}
+.chat-pc img{width:48px;height:40px;object-fit:cover;border-radius:4px;flex-shrink:0}
+.chat-pc-info{flex:1}
+.chat-pc-name{font-size:11px;font-weight:600;line-height:1.3;color:var(--text)}
+.chat-pc-price{font-size:12px;font-weight:700;color:var(--primary);margin-top:2px}
+
+/* ══════════════════════════════════════
+   ADMIN DASHBOARD
+══════════════════════════════════════ */
+#adminShell{background:var(--adm-bg);min-height:100vh;color:var(--adm-text)}
+.adm-layout{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+
+/* sidebar */
+.adm-sidebar{background:var(--adm-sidebar);border-right:1px solid var(--adm-border);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
+.adm-logo{padding:20px 20px 16px;border-bottom:1px solid var(--adm-border)}
+.adm-logo .logo{color:white}
+.adm-logo .logo span{color:var(--primary)}
+.adm-logo p{font-size:10px;color:var(--adm-text-2);margin-top:3px;letter-spacing:.5px;text-transform:uppercase}
+.adm-nav{padding:14px 10px;flex:1}
+.adm-nav-section{margin-bottom:8px}
+.adm-nav-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--adm-text-2);padding:8px 10px 6px;opacity:.5}
+.adm-nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r);cursor:pointer;transition:all .2s;color:var(--adm-text-2);font-size:13px;font-weight:500;margin-bottom:2px}
+.adm-nav-item:hover{background:rgba(255,255,255,.06);color:var(--adm-text)}
+.adm-nav-item.active{background:var(--primary);color:white}
+.adm-nav-item .ic{font-size:17px;width:22px;text-align:center;flex-shrink:0}
+.adm-nav-item .badge{margin-left:auto;background:var(--red);color:white;font-size:9px;padding:1px 6px;border-radius:99px;font-weight:700}
+.adm-nav-footer{padding:14px;border-top:1px solid var(--adm-border)}
+.adm-user{display:flex;align-items:center;gap:10px}
+.adm-ava{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-d));display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.adm-user-info{flex:1}
+.adm-user-name{font-size:13px;font-weight:600;color:var(--adm-text)}
+.adm-user-role{font-size:10px;color:var(--adm-text-2)}
+
+/* main */
+.adm-main{overflow-y:auto}
+.adm-topbar{background:var(--adm-sidebar);border-bottom:1px solid var(--adm-border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.adm-page-title{font-size:16px;font-weight:700;color:var(--adm-text)}
+.adm-topbar-right{display:flex;align-items:center;gap:12px}
+.adm-tb-btn{width:36px;height:36px;background:rgba(255,255,255,.06);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:17px;cursor:pointer;position:relative;transition:background .2s}
+.adm-tb-btn:hover{background:rgba(255,255,255,.1)}
+.adm-notif-dot{position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--red)}
+.adm-content{padding:20px 24px}
+
+/* a-pages */
+.a-page{display:none}
+.a-page.active{display:block}
+
+/* stats cards */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.stat-c{background:var(--adm-card);border-radius:var(--r);border:1px solid var(--adm-border);padding:18px;position:relative;overflow:hidden;transition:transform .2s}
+.stat-c:hover{transform:translateY(-2px)}
+.stat-c::before{content:'';position:absolute;top:-20px;right:-20px;width:80px;height:80px;border-radius:50%;opacity:.1}
+.stat-c.revenue::before{background:var(--primary)}
+.stat-c.orders::before{background:var(--blue)}
+.stat-c.visitors::before{background:var(--purple)}
+.stat-c.cvr::before{background:var(--green)}
+.stat-label{font-size:11px;color:var(--adm-text-2);font-weight:500;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
+.stat-val{font-size:26px;font-weight:700;color:var(--adm-text);line-height:1;margin-bottom:6px;font-family:var(--font-display)}
+.stat-change{font-size:11px;display:flex;align-items:center;gap:4px}
+.stat-change.up{color:#22C55E}
+.stat-change.down{color:var(--red)}
+.stat-icon{position:absolute;bottom:14px;right:16px;font-size:32px;opacity:.25}
+
+/* charts area */
+.charts-grid{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:20px}
+.adm-card{background:var(--adm-card);border-radius:var(--r);border:1px solid var(--adm-border);padding:18px}
+.adm-card h3{font-size:14px;font-weight:700;color:var(--adm-text);margin-bottom:4px}
+.adm-card-sub{font-size:11px;color:var(--adm-text-2);margin-bottom:16px}
+.chart-area{height:180px;display:flex;align-items:flex-end;gap:8px;padding-top:8px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px}
+.bar{border-radius:4px 4px 0 0;width:100%;transition:all .4s;cursor:pointer;min-height:4px}
+.bar.primary{background:linear-gradient(to top,var(--primary-d),var(--primary))}
+.bar.blue{background:linear-gradient(to top,#1D4ED8,#3B82F6)}
+.bar.green{background:linear-gradient(to top,#166534,#22C55E)}
+.bar:hover{opacity:.8;transform:scaleY(1.03);transform-origin:bottom}
+.bar-lbl{font-size:9px;color:var(--adm-text-2)}
+.bar-val{font-size:9px;color:var(--adm-text-2)}
+.donut-area{display:flex;flex-direction:column;align-items:center;gap:14px}
+.donut{width:120px;height:120px;position:relative;flex-shrink:0}
+.donut svg{transform:rotate(-90deg)}
+.donut-legend{width:100%;display:grid;gap:7px}
+.dl-item{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--adm-text-2)}
+.dl-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.dl-lbl{flex:1}
+.dl-val{font-weight:600;color:var(--adm-text)}
+
+/* table */
+.adm-table-wrap{background:var(--adm-card);border-radius:var(--r);border:1px solid var(--adm-border);overflow:hidden;margin-bottom:20px}
+.adm-table-head{padding:14px 18px;border-bottom:1px solid var(--adm-border);display:flex;align-items:center;justify-content:space-between}
+.adm-table-head h3{font-size:14px;font-weight:700;color:var(--adm-text)}
+.adm-actions{display:flex;gap:8px}
+.adm-btn{padding:7px 14px;border-radius:var(--r-sm);font-size:12px;font-weight:600;transition:all .2s;cursor:pointer}
+.adm-btn.primary{background:var(--primary);color:white;border:none}
+.adm-btn.primary:hover{background:var(--primary-d)}
+.adm-btn.ghost{background:rgba(255,255,255,.06);color:var(--adm-text-2);border:1px solid var(--adm-border)}
+.adm-btn.ghost:hover{background:rgba(255,255,255,.1);color:var(--adm-text)}
+.adm-btn.green{background:var(--green);color:white;border:none}
+.adm-btn.red{background:var(--red);color:white;border:none}
+.adm-search{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid var(--adm-border);border-radius:var(--r-sm);padding:0 12px;height:34px}
+.adm-search input{background:transparent;color:var(--adm-text);font-size:12px;width:180px}
+.adm-search input::placeholder{color:var(--adm-text-2)}
+table.adm-tbl{width:100%;border-collapse:collapse}
+table.adm-tbl thead tr{background:rgba(255,255,255,.03);border-bottom:1px solid var(--adm-border)}
+table.adm-tbl th{padding:10px 16px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--adm-text-2);text-align:left;white-space:nowrap}
+table.adm-tbl td{padding:12px 16px;font-size:12px;color:var(--adm-text);border-bottom:1px solid rgba(255,255,255,.04)}
+table.adm-tbl tr:last-child td{border-bottom:none}
+table.adm-tbl tbody tr:hover td{background:rgba(255,255,255,.03)}
+.status-badge{padding:3px 9px;border-radius:99px;font-size:10px;font-weight:700}
+.st-pending{background:rgba(245,158,11,.15);color:var(--gold)}
+.st-processing{background:rgba(37,99,235,.15);color:#3B82F6}
+.st-shipped{background:rgba(124,58,237,.15);color:#8B5CF6}
+.st-done{background:rgba(34,197,94,.15);color:#22C55E}
+.st-cancelled{background:rgba(208,57,43,.15);color:#F87171}
+.st-instock{background:rgba(34,197,94,.15);color:#22C55E}
+.st-low{background:rgba(245,158,11,.15);color:var(--gold)}
+.st-out{background:rgba(208,57,43,.15);color:#F87171}
+.prod-cell{display:flex;align-items:center;gap:10px}
+.prod-cell img{width:40px;height:32px;object-fit:cover;border-radius:4px;flex-shrink:0}
+.prod-cell-info{flex:1;min-width:0}
+.prod-cell-name{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prod-cell-brand{font-size:10px;color:var(--adm-text-2)}
+.tbl-action{display:flex;gap:5px}
+.ta-btn{width:28px;height:28px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .2s;cursor:pointer;background:rgba(255,255,255,.06);border:none;color:var(--adm-text-2)}
+.ta-btn:hover{background:rgba(255,255,255,.12);color:var(--adm-text)}
+.ta-btn.red:hover{background:var(--red-l);color:var(--red)}
+
+/* AI Panel */
+.ai-panel{background:var(--adm-card);border-radius:var(--r);border:1px solid var(--adm-border);overflow:hidden;margin-bottom:20px}
+.ai-panel-head{background:linear-gradient(135deg,var(--purple),#5B21B6);padding:14px 18px;display:flex;align-items:center;gap:10px}
+.ai-panel-head h3{font-size:14px;font-weight:700;color:white;flex:1}
+.ai-model-tag{background:rgba(255,255,255,.15);color:rgba(255,255,255,.9);font-size:10px;padding:3px 8px;border-radius:99px;font-weight:600}
+.ai-chat-body{padding:0;max-height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:0}
+.ai-chat-body::-webkit-scrollbar{width:4px}
+.ai-chat-body::-webkit-scrollbar-thumb{background:var(--adm-border);border-radius:2px}
+.ai-msg{padding:12px 18px;border-bottom:1px solid var(--adm-border);display:flex;gap:10px;font-size:12px;line-height:1.7}
+.ai-msg:last-child{border-bottom:none}
+.ai-msg.system{background:linear-gradient(90deg,rgba(124,58,237,.08),transparent)}
+.ai-msg-av{width:28px;height:28px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px;align-self:flex-start;margin-top:1px}
+.ai-msg.system .ai-msg-av{background:linear-gradient(135deg,var(--purple),#5B21B6)}
+.ai-msg.user .ai-msg-av{background:var(--primary)}
+.ai-msg-content{flex:1;color:var(--adm-text);white-space:pre-wrap}
+.ai-suggestions{padding:12px 18px;border-top:1px solid var(--adm-border);display:flex;flex-wrap:wrap;gap:6px}
+.ai-sug{padding:5px 12px;background:rgba(124,58,237,.15);color:#A78BFA;border-radius:99px;font-size:11px;cursor:pointer;transition:all .2s;border:none}
+.ai-sug:hover{background:rgba(124,58,237,.3)}
+.ai-inp-area{padding:12px 16px;border-top:1px solid var(--adm-border);display:flex;gap:8px}
+.ai-inp{flex:1;padding:9px 14px;background:rgba(255,255,255,.06);border:1px solid var(--adm-border);border-radius:var(--r-sm);font-size:12px;color:var(--adm-text);transition:all .2s}
+.ai-inp:focus{border-color:var(--purple);outline:none;background:rgba(255,255,255,.08)}
+.ai-inp::placeholder{color:var(--adm-text-2)}
+.ai-send{padding:9px 16px;background:var(--purple);color:white;border-radius:var(--r-sm);font-size:12px;font-weight:600;transition:background .2s}
+.ai-send:hover{background:#6D28D9}
+.ai-thinking{display:flex;gap:4px;align-items:center;padding:12px 18px}
+.ai-thinking span{width:6px;height:6px;border-radius:50%;background:var(--purple);animation:typingDot 1.2s ease-in-out infinite}
+.ai-thinking span:nth-child(2){animation-delay:.2s}
+.ai-thinking span:nth-child(3){animation-delay:.4s}
+
+/* alerts */
+.alerts-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+.alert-card{background:var(--adm-card);border-radius:var(--r);border:1px solid var(--adm-border);padding:16px}
+.alert-card h4{font-size:12px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:7px}
+.alert-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--adm-border);font-size:11px}
+.alert-item:last-child{border-bottom:none}
+.alert-item .ai{font-size:16px;flex-shrink:0;width:22px;text-align:center}
+.alert-item .at{flex:1;color:var(--adm-text-2)}
+.alert-item .at strong{color:var(--adm-text);display:block;font-size:12px}
+.alert-item .av{font-weight:600;white-space:nowrap}
+.progress-mini{height:4px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;margin-top:4px}
+.pm-fill{height:100%;border-radius:2px}
+
+/* customer table section */
+.customer-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.cs-mini{background:var(--adm-card);border:1px solid var(--adm-border);border-radius:var(--r);padding:16px;text-align:center}
+.cs-mini .n{font-size:28px;font-weight:700;font-family:var(--font-display);margin-bottom:4px}
+.cs-mini .l{font-size:11px;color:var(--adm-text-2)}
+
+/* mobile admin */
+.adm-mob-bar{display:none;background:var(--adm-sidebar);border-bottom:1px solid var(--adm-border);padding:0 16px;height:52px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20}
+.adm-mob-menu{display:flex;flex-direction:column;gap:4px;cursor:pointer;padding:6px}
+.adm-mob-menu span{width:18px;height:2px;background:var(--adm-text);border-radius:1px}
+
+/* ═══ DUAL SCREEN ONE-CLICK BUTTON ═══ */
+.ds-toggle-btn{display:flex;align-items:center;gap:8px;padding:7px 16px;border-radius:99px;font-size:12px;font-weight:600;cursor:pointer;transition:all .3s ease;border:2px solid #22C55E;background:rgba(34,197,94,.08);color:#22C55E;position:relative;overflow:hidden}
+.ds-toggle-btn:hover{background:rgba(34,197,94,.18);transform:translateY(-1px);box-shadow:0 4px 12px rgba(34,197,94,.25)}
+.ds-toggle-btn.active{background:#22C55E;color:white;border-color:#22C55E;animation:ds-glow 2s ease infinite}
+@keyframes ds-glow{0%,100%{box-shadow:0 0 6px rgba(34,197,94,.3)}50%{box-shadow:0 0 16px rgba(34,197,94,.5)}}
+.ds-btn-icon{font-size:16px;line-height:1}
+.ds-btn-status{width:8px;height:8px;border-radius:50%;background:currentColor;flex-shrink:0}
+.ds-toggle-btn.active .ds-btn-status{background:white;animation:pulse 1.5s infinite}
+
+/* ═══ DUAL SCREEN FLOATING PANEL ═══ */
+.ds-float-panel{position:fixed;top:60px;right:20px;width:380px;max-width:calc(100vw - 40px);z-index:800;background:var(--adm-card);border:1px solid var(--adm-border);border-radius:12px;box-shadow:0 16px 48px rgba(0,0,0,.35);animation:fadeUp .25s ease}
+.ds-float-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--adm-border);font-size:14px;font-weight:700;color:var(--adm-text)}
+.ds-float-body{padding:14px 18px;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 200px);overflow-y:auto}
+.ds-float-status{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:var(--r);font-size:12px;font-weight:600;background:rgba(255,255,255,.04);border:1px solid var(--adm-border)}
+.ds-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;transition:background .3s}
+.ds-dot.online{background:#22C55E;box-shadow:0 0 8px rgba(34,197,94,.5);animation:pulse 1.5s infinite}
+.ds-dot.offline{background:#EF4444}
+.ds-float-section{display:flex;flex-direction:column;gap:8px}
+.ds-float-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--adm-text-2)}
+.ds-float-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ds-float-grid.col3{grid-template-columns:1fr 1fr 1fr}
+.ds-float-grid.col2{grid-template-columns:1fr 1fr}
+.ds-float-grid button{padding:8px 10px;border-radius:var(--r-sm);font-size:11px;font-weight:600;background:rgba(255,255,255,.06);border:1px solid var(--adm-border);color:var(--adm-text);cursor:pointer;transition:all .2s;min-height:36px}
+.ds-float-grid button:hover{background:rgba(255,255,255,.12);border-color:var(--primary)}
+@media(max-width:640px){
+  .ds-float-panel{right:8px;left:8px;width:auto;top:52px}
+  .ds-btn-text{display:none}
+  .ds-toggle-btn{padding:6px 10px;gap:4px}
+}
+
+/* responsive */
+@media(max-width:1100px){
+  .topbar,.cat-bar{display:none}
+  .mob-btn{display:flex}
+  .nav-main{gap:8px}
+  .hero-wrap{grid-template-columns:1fr;padding:10px 14px}
+  .hero-side{display:none}
+  .trust-inner{grid-template-columns:1fr 1fr}
+  .t-item:nth-child(2){border-right:none}
+  .t-item:nth-child(3){border-right:1px solid var(--border)}
+  .pg5,.pg4{grid-template-columns:repeat(3,1fr)}
+  .pg6{grid-template-columns:repeat(3,1fr)}
+  .shop-wrap{grid-template-columns:1fr;padding:10px 14px}
+  .sidebar{display:none}
+  .detail-grid{grid-template-columns:1fr}
+  .d-info{position:static}
+  .cart-grid{grid-template-columns:1fr}
+  .cart-sum{position:static}
+  .co-grid{grid-template-columns:1fr}
+  .op{position:static}
+  .ft{grid-template-columns:1fr 1fr;gap:24px;padding:28px 16px 20px}
+  .fbot{padding:12px 16px}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .charts-grid{grid-template-columns:1fr}
+  .adm-layout{grid-template-columns:1fr}
+  .adm-sidebar{display:none}
+  .adm-mob-bar{display:flex}
+  .alerts-grid{grid-template-columns:1fr}
+  #chatPanel{width:320px}
+}
+@media(max-width:640px){
+  .nav-main{height:54px;padding:0 12px;gap:6px}
+  .logo{font-size:20px}
+  .search-cat{display:none}
+  .nav-action.cart-act .lbl{display:none}
+  .hero-content{padding:26px 22px}
+  .hero-title{font-size:clamp(22px,6vw,32px)}
+  .pg5,.pg4,.pg6{grid-template-columns:repeat(2,1fr);gap:8px}
+  .shop-bar{flex-direction:column;align-items:flex-start;gap:7px}
+  .cart-hd{display:none}
+  .cart-row{grid-template-columns:1fr auto}
+  .cart-row .c-cell:not(.tot){display:none}
+  .co-grid{grid-template-columns:1fr}
+  .fr{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .ft{grid-template-columns:1fr;padding:24px 14px 16px}
+  .fbot{flex-direction:column;text-align:center}
+  #chatPanel{width:calc(100vw - 24px);right:12px}
+  .customer-summary{grid-template-columns:1fr}
+}
+</style>
+<link id="norda-theme-css" rel="stylesheet" href="css/theme-walnut.css">
+</head>
+<body>
+
+<!-- ══════ MODE TOGGLE ══════ -->
+<button id="modeToggle" class="store-mode" onclick="toggleMode()">
+  <span class="mt-dot"></span>
+  <span id="modeLabel">⚙️ Admin Panel</span>
+</button>
+
+<!-- ════════════════════════════════════════
+  STORE SHELL
+════════════════════════════════════════ -->
+<div id="storeShell">
+
+<!-- topbar -->
+<div class="topbar">
+  <div class="topbar-left">
+    <span>🚚 Miễn phí giao hàng từ 5 triệu</span>
+    <span>📞 Hotline: 1800 6868</span>
+  </div>
+  <div class="topbar-right">
+    <a href="#" onclick="sNav('about')">Về chúng tôi</a>
+    <div class="tb-div"></div>
+    <a href="#" onclick="sNav('contact')">Liên hệ</a>
+    <div class="tb-div"></div>
+    <a href="#" onclick="openAuthModal()">Đăng nhập</a>
+  </div>
+</div>
+
+<!-- mob overlays -->
+<div class="mob-ov" id="mobOv" onclick="closeMob()"></div>
+<div class="mob-drawer" id="mobDrawer">
+  <ul class="mob-nav">
+    <li><a href="#" onclick="mobGo('home')"><span class="ic">🏠</span>Trang chủ</a></li>
+    <li><a href="#" onclick="mobGo('products')"><span class="ic">🛍️</span>Sản phẩm</a></li>
+    <li><a href="#" onclick="mobGo('about')"><span class="ic">🏢</span>Về chúng tôi</a></li>
+    <li><a href="#" onclick="mobGo('contact')"><span class="ic">📞</span>Liên hệ</a></li>
+    <li><a href="#" onclick="mobGo('cart')"><span class="ic">🛒</span>Giỏ hàng <span id="mobBadge" style="background:var(--red);color:white;border-radius:99px;padding:1px 7px;font-size:10px;margin-left:4px">0</span></a></li>
+  </ul>
+</div>
+
+<!-- nav -->
+<nav id="storeNav">
+  <div class="nav-main">
+    <button class="mob-btn" id="mobBtn" onclick="toggleMob()"><span></span><span></span><span></span></button>
+    <div class="logo" onclick="sNav('home')">NORDA<span>.</span></div>
+    <div class="search-wrap">
+      <select class="search-cat"><option>Tất cả</option><option>Bàn làm việc</option><option>Ghế văn phòng</option><option>Sofa</option><option>Tủ & Kệ</option></select>
+      <input class="search-input" placeholder="Tìm kiếm sản phẩm..." id="storeSearchInp" oninput="debounceSearch(this.value)">
+      <button class="search-btn" onclick="sNav('products')">🔍</button>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-action" onclick="sNav('about')"><span class="ic">🏢</span><span class="lbl">Về chúng tôi</span></button>
+      <button class="nav-action" onclick="sNav('contact')"><span class="ic">📞</span><span class="lbl">Liên hệ</span></button>
+      <button class="nav-action cart-act" onclick="sNav('cart')">
+        <span class="ic">🛒</span>
+        <span class="lbl">Giỏ hàng</span>
+        <span class="cart-cnt" id="cartCnt">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- cat bar -->
+<div class="cat-bar">
+  <div class="cat-bar-inner">
+    <div class="cbi active" onclick="sCatNav('all',this)"><span>🏠</span>Trang chủ</div>
+    <div class="cb-div"></div>
+    <div class="cbi" onclick="sCatNav('ban',this)"><span>🗄️</span>Bàn làm việc</div>
+    <div class="cbi" onclick="sCatNav('ghe',this)"><span>🪑</span>Ghế văn phòng</div>
+    <div class="cbi" onclick="sCatNav('sofa',this)"><span>🛋️</span>Sofa tiếp khách</div>
+    <div class="cbi" onclick="sCatNav('tu',this)"><span>🗃️</span>Tủ & Kệ</div>
+    <div class="cb-div"></div>
+    <div class="cbi" onclick="sNav('products')" style="color:var(--red);font-weight:700"><span>🔥</span>Flash Sale</div>
+    <div class="cbi" onclick="sNav('products')"><span>✨</span>Hàng mới</div>
+  </div>
+</div>
+
+<!-- store pages -->
+<div id="storeApp">
+<!-- pages injected by JS -->
+<div class="s-page active" id="sp-home"></div>
+<div class="s-page" id="sp-products"></div>
+<div class="s-page" id="sp-detail"></div>
+<div class="s-page" id="sp-cart"></div>
+<div class="s-page" id="sp-checkout"></div>
+<div class="s-page" id="sp-success"></div>
+<div class="s-page" id="sp-about">
+  <div class="inner-pg">
+    <div class="inner-hero"><h1>Câu chuyện <em>NORDA</em></h1><p>Hơn 15 năm kiến tạo không gian làm việc đẳng cấp cho hàng nghìn doanh nghiệp Việt Nam.</p></div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px">
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:18px;text-align:center"><div style="font-family:var(--font-display);font-size:32px;font-weight:700;color:var(--primary)">15+</div><div style="font-size:11px;color:var(--text-3);margin-top:4px">Năm kinh nghiệm</div></div>
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:18px;text-align:center"><div style="font-family:var(--font-display);font-size:32px;font-weight:700;color:var(--primary)">12K+</div><div style="font-size:11px;color:var(--text-3);margin-top:4px">Khách hàng</div></div>
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:18px;text-align:center"><div style="font-family:var(--font-display);font-size:32px;font-weight:700;color:var(--primary)">500+</div><div style="font-size:11px;color:var(--text-3);margin-top:4px">Sản phẩm</div></div>
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:18px;text-align:center"><div style="font-family:var(--font-display);font-size:32px;font-weight:700;color:var(--primary)">3</div><div style="font-size:11px;color:var(--text-3);margin-top:4px">Showroom</div></div>
+    </div>
+    <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:22px"><p style="font-size:14px;color:var(--text-2);line-height:1.8">NORDA được thành lập năm 2009 tại Hải Phòng với sứ mệnh mang đến không gian làm việc đẳng cấp cho mọi doanh nghiệp Việt Nam. Từ một xưởng nhỏ, NORDA đã phát triển thành thương hiệu nội thất văn phòng hàng đầu với ISO 9001:2015.</p></div>
+  </div>
+</div>
+<div class="s-page" id="sp-contact">
+  <div class="inner-pg">
+    <div class="inner-hero"><h1>Liên hệ <em>với chúng tôi</em></h1><p>Đội ngũ NORDA luôn sẵn sàng tư vấn 24/7.</p></div>
+    <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:18px">
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--r);overflow:hidden">
+        <div style="height:180px;background:linear-gradient(135deg,var(--charcoal),var(--primary-d));display:flex;align-items:center;justify-content:center;font-size:48px">📍</div>
+        <div style="padding:18px;display:grid;gap:14px">
+          <div style="display:flex;gap:10px;align-items:flex-start;padding-bottom:12px;border-bottom:1px solid var(--border)"><div style="width:34px;height:34px;background:var(--primary-l);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">📍</div><div><div style="font-size:10px;color:var(--text-3)">Địa chỉ</div><div style="font-size:13px;font-weight:600">120 Lê Lợi, Hồng Bàng, Hải Phòng</div></div></div>
+          <div style="display:flex;gap:10px;align-items:flex-start"><div style="width:34px;height:34px;background:var(--primary-l);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">📞</div><div><div style="font-size:10px;color:var(--text-3)">Hotline</div><div style="font-size:13px;font-weight:600">1800 6868 (Miễn phí)</div></div></div>
+        </div>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:22px">
+        <h3 style="font-size:15px;font-weight:700;margin-bottom:14px">Gửi yêu cầu tư vấn</h3>
+        <div style="display:grid;gap:10px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <input style="padding:9px 11px;border:1.5px solid var(--border);border-radius:var(--r-sm);font-size:12px" placeholder="Họ tên *">
+            <input style="padding:9px 11px;border:1.5px solid var(--border);border-radius:var(--r-sm);font-size:12px" placeholder="Điện thoại *">
+          </div>
+          <input style="padding:9px 11px;border:1.5px solid var(--border);border-radius:var(--r-sm);font-size:12px" placeholder="Email">
+          <textarea style="padding:9px 11px;border:1.5px solid var(--border);border-radius:var(--r-sm);font-size:12px;resize:vertical" rows="3" placeholder="Nội dung tư vấn..."></textarea>
+          <button class="btn-hero" style="width:100%;justify-content:center" onclick="showToast('Đã gửi! Chúng tôi liên hệ sớm.','✅')">Gửi yêu cầu →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- CHATBOT -->
+<button id="chatBtn" onclick="toggleChat()">
+  💬
+  <span class="chat-badge">1</span>
+</button>
+<div id="chatPanel">
+  <div class="chat-head">
+    <div class="chat-avatar">🤖</div>
+    <div class="chat-head-info">
+      <div class="chat-head-name">NORDA Assistant</div>
+      <div class="chat-head-status"><span class="online-dot"></span>Trực tuyến · AI được đào tạo về nội thất văn phòng</div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-quick" id="chatQuick"></div>
+  <div class="chat-foot">
+    <input class="chat-inp" id="chatInp" placeholder="Nhập câu hỏi..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button class="chat-send" onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<!-- footer -->
+<footer>
+  <div class="ft">
+    <div class="fb">
+      <div class="logo">NORDA<span>.</span></div>
+      <p>Thương hiệu nội thất văn phòng cao cấp hàng đầu Việt Nam.</p>
+      <div class="fn"><input class="fn-i" placeholder="Email nhận ưu đãi..."><button class="fn-b">Đăng ký</button></div>
+    </div>
+    <div class="fc-col"><h4>Sản phẩm</h4><ul><li><a href="#" onclick="sNav('products','ban')">Bàn làm việc</a></li><li><a href="#" onclick="sNav('products','ghe')">Ghế văn phòng</a></li><li><a href="#" onclick="sNav('products','sofa')">Sofa tiếp khách</a></li><li><a href="#" onclick="sNav('products','tu')">Tủ & Kệ</a></li></ul></div>
+    <div class="fc-col"><h4>Dịch vụ</h4><ul><li><a href="#">Tư vấn thiết kế</a></li><li><a href="#">Lắp đặt tận nơi</a></li><li><a href="#">Bảo hành</a></li></ul></div>
+    <div class="fc-col"><h4>Công ty</h4><ul><li><a href="#" onclick="sNav('about')">Về NORDA</a></li><li><a href="#" onclick="sNav('contact')">Liên hệ</a></li><li><a href="#">Tuyển dụng</a></li></ul></div>
+  </div>
+  <div class="fbot"><p>© 2025 NORDA Interior. MST: 0200123456</p><div class="socs"><div class="soc">f</div><div class="soc">in</div><div class="soc">ig</div><div class="soc">yt</div></div></div>
+</footer>
+
+</div><!-- /storeShell -->
+
+<!-- ════════════════════════════════════════
+  ADMIN SHELL
+════════════════════════════════════════ -->
+<div id="adminShell">
+  <!-- mobile topbar -->
+  <div class="adm-mob-bar">
+    <div class="logo" style="color:white">NORDA<span style="color:var(--primary)">.</span></div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button onclick="toggleDualScreen()" class="ds-toggle-btn" style="padding:5px 10px;font-size:11px;gap:5px"><span class="ds-btn-icon">🖥️</span><span class="ds-btn-status"></span></button>
+      <div class="adm-tb-btn" style="color:var(--adm-text)">🔔<div class="adm-notif-dot"></div></div>
+      <div class="adm-mob-menu" onclick="toggleAdmDrawer()"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+
+  <div class="adm-layout">
+    <!-- sidebar -->
+    <aside class="adm-sidebar" id="admSidebar">
+      <div class="adm-logo">
+        <div class="logo" style="color:white">NORDA<span style="color:var(--primary)">.</span></div>
+        <p>Admin Dashboard v2.0</p>
+      </div>
+      <nav class="adm-nav">
+        <div class="adm-nav-section">
+          <div class="adm-nav-label">Tổng quan</div>
+          <div class="adm-nav-item active" onclick="admNav('dashboard',this)"><span class="ic">📊</span>Dashboard</div>
+          <div class="adm-nav-item" onclick="admNav('ai',this)"><span class="ic">🤖</span>AI Analytics<span class="badge">AI</span></div>
+        </div>
+        <div class="adm-nav-section">
+          <div class="adm-nav-label">Quản lý</div>
+          <div class="adm-nav-item" onclick="admNav('orders',this)"><span class="ic">📦</span>Đơn hàng<span class="badge" id="pendingBadge">5</span></div>
+          <div class="adm-nav-item" onclick="admNav('products',this)"><span class="ic">🛍️</span>Sản phẩm</div>
+          <div class="adm-nav-item" onclick="admNav('customers',this)"><span class="ic">👥</span>Khách hàng</div>
+          <div class="adm-nav-item" onclick="admNav('inventory',this)"><span class="ic">🏭</span>Kho hàng</div>
+        </div>
+        <div class="adm-nav-section">
+          <div class="adm-nav-label">Công cụ</div>
+          <div class="adm-nav-item" onclick="admNav('chattraining',this)"><span class="ic">💬</span>Đào tạo Chatbot</div>
+          <div class="adm-nav-item" onclick="admNav('settings',this)"><span class="ic">⚙️</span>Cài đặt</div>
+        </div>
+      </nav>
+      <div class="adm-nav-footer">
+        <div class="adm-user">
+          <div class="adm-ava">👨‍💼</div>
+          <div class="adm-user-info"><div class="adm-user-name">Nguyễn Đức Anh</div><div class="adm-user-role">Super Admin</div></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- main content -->
+    <main class="adm-main">
+      <div class="adm-topbar">
+        <div class="adm-page-title" id="admPageTitle">📊 Dashboard</div>
+        <div class="adm-topbar-right">
+          <!-- ONE-CLICK DUAL SCREEN BUTTON -->
+          <button id="dualScreenBtn" onclick="toggleDualScreen()" class="ds-toggle-btn">
+            <span class="ds-btn-icon">🖥️</span>
+            <span class="ds-btn-text">2 Màn hình</span>
+            <span class="ds-btn-status" id="dsBtnStatus"></span>
+          </button>
+          <div id="syncStatus" style="display:none;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;font-size:11px;font-weight:600;background:rgba(34,197,94,.15);color:#22C55E" id="syncStatusIdx">
+            <span id="syncDotIdx" style="width:8px;height:8px;border-radius:50%;background:#22C55E;animation:pulse 1.5s infinite"></span>
+            <span id="syncLabelIdx">Preview: Online</span>
+          </div>
+          <div class="adm-tb-btn">🔔<div class="adm-notif-dot"></div></div>
+          <div class="adm-tb-btn">🌙</div>
+          <div class="adm-ava" style="width:32px;height:32px;font-size:14px">👨‍💼</div>
+        </div>
+      </div>
+
+      <!-- DUAL SCREEN FLOATING PANEL (ẩn/hiện) -->
+      <div id="dsFloatPanel" class="ds-float-panel" style="display:none">
+        <div class="ds-float-header">
+          <span>🎮 Điều khiển màn hình 2</span>
+          <button onclick="document.getElementById('dsFloatPanel').style.display='none'" style="background:none;color:var(--adm-text-2);font-size:16px;padding:4px">✕</button>
+        </div>
+        <div class="ds-float-body">
+          <div class="ds-float-status" id="dsFloatStatus">
+            <span id="dsFloatDot" class="ds-dot offline"></span>
+            <span id="dsFloatLabel">Preview: Chưa kết nối</span>
+          </div>
+          <div class="ds-float-section">
+            <div class="ds-float-label">Chuyển trang Preview</div>
+            <div class="ds-float-grid">
+              <button onclick="dsSendNav('home')">🏠 Trang chủ</button>
+              <button onclick="dsSendNav('products')">🛍️ Sản phẩm</button>
+              <button onclick="dsSendNav('cart')">🛒 Giỏ hàng</button>
+              <button onclick="dsSendNav('checkout')">💳 Thanh toán</button>
+            </div>
+          </div>
+          <div class="ds-float-section">
+            <div class="ds-float-label">Đổi Theme</div>
+            <div class="ds-float-grid col3">
+              <button onclick="dsSendTheme('walnut')" style="border-color:#C17D3C;color:#C17D3C">🟤 Walnut</button>
+              <button onclick="dsSendTheme('midnight')" style="border-color:#3B82F6;color:#3B82F6">🔵 Midnight</button>
+              <button onclick="dsSendTheme('sage')" style="border-color:#4D7C5F;color:#4D7C5F">🌿 Sage</button>
+            </div>
+          </div>
+          <div class="ds-float-section">
+            <div class="ds-float-label">Hành động nhanh</div>
+            <div class="ds-float-grid col2">
+              <button onclick="dsSendNotify('🔥 Flash Sale! Giảm 25%','success')">📢 Thông báo Sale</button>
+              <button onclick="dsSendNotify('🎁 Mã NORDA25 giảm 25%!','info')">🎁 Gửi Coupon</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="adm-content">
+        <!-- DASHBOARD PAGE -->
+        <div class="a-page active" id="ap-dashboard">
+          <div class="stats-grid">
+            <div class="stat-c revenue"><div class="stat-label">Doanh thu tháng này</div><div class="stat-val">2.4 tỷ</div><div class="stat-change up">↑ +18.2% so tháng trước</div><div class="stat-icon">💰</div></div>
+            <div class="stat-c orders"><div class="stat-label">Đơn hàng</div><div class="stat-val">347</div><div class="stat-change up">↑ +12.5% so tháng trước</div><div class="stat-icon">📦</div></div>
+            <div class="stat-c visitors"><div class="stat-label">Lượt truy cập</div><div class="stat-val">18.6K</div><div class="stat-change down">↓ -3.1% so tháng trước</div><div class="stat-icon">👁️</div></div>
+            <div class="stat-c cvr"><div class="stat-label">Tỷ lệ chuyển đổi</div><div class="stat-val">3.8%</div><div class="stat-change up">↑ +0.5% so tháng trước</div><div class="stat-icon">🎯</div></div>
+          </div>
+          <div class="charts-grid">
+            <div class="adm-card">
+              <h3>Doanh thu theo tháng</h3>
+              <div class="adm-card-sub">12 tháng gần nhất · Đơn vị: triệu ₫</div>
+              <div class="chart-area" id="revenueChart"></div>
+            </div>
+            <div class="adm-card">
+              <h3>Cơ cấu sản phẩm</h3>
+              <div class="adm-card-sub">Theo danh mục · Tháng này</div>
+              <div class="donut-area">
+                <div class="donut"><svg viewBox="0 0 36 36" width="120" height="120">
+                  <circle cx="18" cy="18" r="15.9" fill="none" stroke="#334155" stroke-width="3"/>
+                  <circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--primary)" stroke-width="3" stroke-dasharray="38 62" stroke-dashoffset="0"/>
+                  <circle cx="18" cy="18" r="15.9" fill="none" stroke="#3B82F6" stroke-width="3" stroke-dasharray="28 72" stroke-dashoffset="-38"/>
+                  <circle cx="18" cy="18" r="15.9" fill="none" stroke="#22C55E" stroke-width="3" stroke-dasharray="20 80" stroke-dashoffset="-66"/>
+                  <circle cx="18" cy="18" r="15.9" fill="none" stroke="#F59E0B" stroke-width="3" stroke-dasharray="14 86" stroke-dashoffset="-86"/>
+                </svg></div>
+                <div class="donut-legend">
+                  <div class="dl-item"><div class="dl-dot" style="background:var(--primary)"></div><span class="dl-lbl">Bàn làm việc</span><span class="dl-val">38%</span></div>
+                  <div class="dl-item"><div class="dl-dot" style="background:#3B82F6"></div><span class="dl-lbl">Ghế văn phòng</span><span class="dl-val">28%</span></div>
+                  <div class="dl-item"><div class="dl-dot" style="background:#22C55E"></div><span class="dl-lbl">Sofa tiếp khách</span><span class="dl-val">20%</span></div>
+                  <div class="dl-item"><div class="dl-dot" style="background:var(--gold)"></div><span class="dl-lbl">Tủ & Kệ</span><span class="dl-val">14%</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="alerts-grid">
+            <div class="alert-card">
+              <h4>⚠️ Cảnh báo tồn kho</h4>
+              <div class="alert-item"><span class="ai">📦</span><div class="at"><strong>Sofa L-Shape 3m</strong>Chỉ còn 3 sản phẩm</div><div class="av" style="color:var(--red)">3 sp</div></div>
+              <div class="alert-item"><span class="ai">📦</span><div class="at"><strong>Ghế CEO Leather</strong>Sắp hết hàng</div><div class="av" style="color:var(--gold)">6 sp</div></div>
+              <div class="alert-item"><span class="ai">📦</span><div class="at"><strong>Bàn họp Conference</strong>Tồn kho thấp</div><div class="av" style="color:var(--gold)">5 sp</div></div>
+            </div>
+            <div class="alert-card">
+              <h4>🔥 Sản phẩm bán chạy hôm nay</h4>
+              <div class="alert-item"><span class="ai">🥇</span><div class="at"><strong>Ghế Ergo Pro X</strong>18 đơn hôm nay<div class="progress-mini"><div class="pm-fill" style="background:var(--primary);width:90%"></div></div></div><div class="av" style="color:var(--green)">+24%</div></div>
+              <div class="alert-item"><span class="ai">🥈</span><div class="at"><strong>Bàn Module 140cm</strong>12 đơn hôm nay<div class="progress-mini"><div class="pm-fill" style="background:#3B82F6;width:60%"></div></div></div><div class="av" style="color:var(--green)">+11%</div></div>
+              <div class="alert-item"><span class="ai">🥉</span><div class="at"><strong>Ghế Mesh Air</strong>9 đơn hôm nay<div class="progress-mini"><div class="pm-fill" style="background:var(--gold);width:45%"></div></div></div><div class="av" style="color:var(--green)">+8%</div></div>
+            </div>
+          </div>
+          <div class="adm-table-wrap">
+            <div class="adm-table-head"><h3>Đơn hàng gần đây</h3><div class="adm-actions"><button class="adm-btn ghost" onclick="admNav('orders',document.querySelector('[onclick*=orders]'))">Xem tất cả</button></div></div>
+            <table class="adm-tbl"><thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Sản phẩm</th><th>Tổng tiền</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="recentOrders"></tbody></table>
+          </div>
+        </div>
+
+        <!-- AI ANALYTICS PAGE -->
+        <div class="a-page" id="ap-ai">
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px">
+            <div class="adm-card" style="text-align:center"><div style="font-size:36px;margin-bottom:8px">🤖</div><div style="font-size:13px;font-weight:600;margin-bottom:4px">AI Phân tích xu hướng</div><div style="font-size:11px;color:var(--adm-text-2)">Dự báo bán hàng tuần tới dựa trên lịch sử</div></div>
+            <div class="adm-card" style="text-align:center"><div style="font-size:36px;margin-bottom:8px">💡</div><div style="font-size:13px;font-weight:600;margin-bottom:4px">Gợi ý chiến lược</div><div style="font-size:11px;color:var(--adm-text-2)">Tối ưu giá, khuyến mãi, tồn kho</div></div>
+            <div class="adm-card" style="text-align:center"><div style="font-size:36px;margin-bottom:8px">📈</div><div style="font-size:13px;font-weight:600;margin-bottom:4px">Báo cáo tự động</div><div style="font-size:11px;color:var(--adm-text-2)">Tổng hợp & phân tích không giới hạn</div></div>
+          </div>
+          <div class="ai-panel">
+            <div class="ai-panel-head">
+              <div style="font-size:20px">🤖</div>
+              <h3>AI Business Analyst — NORDA Intelligence</h3>
+              <span class="ai-model-tag">Claude Sonnet</span>
+            </div>
+            <div class="ai-chat-body" id="aiBody"></div>
+            <div class="ai-suggestions" id="aiSugs"></div>
+            <div class="ai-inp-area">
+              <input class="ai-inp" id="aiInp" placeholder="Hỏi AI về kinh doanh, xu hướng, chiến lược..." onkeydown="if(event.key==='Enter')sendAI()">
+              <button class="ai-send" onclick="sendAI()">Gửi →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ORDERS PAGE -->
+        <div class="a-page" id="ap-orders">
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px">
+            <div style="background:var(--adm-card);border:1px solid var(--adm-border);border-radius:var(--r);padding:14px;text-align:center;cursor:pointer" onclick="filterOrders('all')"><div style="font-size:22px;font-weight:700;color:var(--adm-text)">347</div><div style="font-size:11px;color:var(--adm-text-2)">Tất cả</div></div>
+            <div style="background:var(--adm-card);border:1px solid var(--adm-border);border-radius:var(--r);padding:14px;text-align:center;cursor:pointer" onclick="filterOrders('pending')"><div style="font-size:22px;font-weight:700;color:var(--gold)">5</div><div style="font-size:11px;color:var(--adm-text-2)">Chờ xử lý</div></div>
+            <div style="background:var(--adm-card);border:1px solid var(--adm-border);border-radius:var(--r);padding:14px;text-align:center;cursor:pointer" onclick="filterOrders('processing')"><div style="font-size:22px;font-weight:700;color:#3B82F6">23</div><div style="font-size:11px;color:var(--adm-text-2)">Đang xử lý</div></div>
+            <div style="background:var(--adm-card);border:1px solid var(--adm-border);border-radius:var(--r);padding:14px;text-align:center;cursor:pointer" onclick="filterOrders('done')"><div style="font-size:22px;font-weight:700;color:#22C55E">312</div><div style="font-size:11px;color:var(--adm-text-2)">Hoàn thành</div></div>
+            <div style="background:var(--adm-card);border:1px solid var(--adm-border);border-radius:var(--r);padding:14px;text-align:center;cursor:pointer" onclick="filterOrders('cancelled')"><div style="font-size:22px;font-weight:700;color:var(--red)">7</div><div style="font-size:11px;color:var(--adm-text-2)">Đã hủy</div></div>
+          </div>
+          <div class="adm-table-wrap">
+            <div class="adm-table-head"><h3>Quản lý đơn hàng</h3><div class="adm-actions"><div class="adm-search"><span>🔍</span><input placeholder="Tìm đơn hàng..."></div><button class="adm-btn primary">+ Tạo đơn</button></div></div>
+            <table class="adm-tbl"><thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>SĐT</th><th>Sản phẩm</th><th>Tổng tiền</th><th>Ngày đặt</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="ordersTable"></tbody></table>
+          </div>
+        </div>
+
+        <!-- PRODUCTS PAGE ADMIN -->
+        <div class="a-page" id="ap-products">
+          <div class="adm-table-wrap">
+            <div class="adm-table-head"><h3>Quản lý sản phẩm (${PRODS_count} sp)</h3><div class="adm-actions"><div class="adm-search"><span>🔍</span><input placeholder="Tìm sản phẩm..."></div><button class="adm-btn ghost">Xuất Excel</button><button class="adm-btn primary">+ Thêm SP</button></div></div>
+            <table class="adm-tbl"><thead><tr><th>Sản phẩm</th><th>Danh mục</th><th>Giá bán</th><th>Tồn kho</th><th>Đã bán</th><th>Đánh giá</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="productsTable"></tbody></table>
+          </div>
+        </div>
+
+        <!-- CUSTOMERS PAGE -->
+        <div class="a-page" id="ap-customers">
+          <div class="customer-summary">
+            <div class="cs-mini"><div class="n" style="color:var(--primary)">12,456</div><div class="l">Tổng khách hàng</div></div>
+            <div class="cs-mini"><div class="n" style="color:var(--green)">3,891</div><div class="l">Mua lại (RFM)</div></div>
+            <div class="cs-mini"><div class="n" style="color:var(--blue)">8.4M₫</div><div class="l">Giá trị TB/khách</div></div>
+          </div>
+          <div class="adm-table-wrap">
+            <div class="adm-table-head"><h3>Danh sách khách hàng</h3><div class="adm-actions"><div class="adm-search"><span>🔍</span><input placeholder="Tìm khách hàng..."></div><button class="adm-btn ghost">Xuất Excel</button></div></div>
+            <table class="adm-tbl"><thead><tr><th>Khách hàng</th><th>SĐT</th><th>Email</th><th>Tổng đơn</th><th>Chi tiêu</th><th>Lần cuối</th><th>Phân loại</th><th>Thao tác</th></tr></thead><tbody id="customersTable"></tbody></table>
+          </div>
+        </div>
+
+        <!-- INVENTORY PAGE -->
+        <div class="a-page" id="ap-inventory">
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px">
+            <div class="adm-card" style="text-align:center"><div style="font-size:26px;font-weight:700;color:var(--green);font-family:var(--font-display)">486</div><div style="font-size:11px;color:var(--adm-text-2)">Tổng tồn kho</div></div>
+            <div class="adm-card" style="text-align:center"><div style="font-size:26px;font-weight:700;color:var(--gold);font-family:var(--font-display)">4</div><div style="font-size:11px;color:var(--adm-text-2)">Cảnh báo tồn thấp</div></div>
+            <div class="adm-card" style="text-align:center"><div style="font-size:26px;font-weight:700;color:var(--red);font-family:var(--font-display)">0</div><div style="font-size:11px;color:var(--adm-text-2)">Hết hàng</div></div>
+            <div class="adm-card" style="text-align:center"><div style="font-size:26px;font-weight:700;color:var(--blue);font-family:var(--font-display)">12</div><div style="font-size:11px;color:var(--adm-text-2)">Đang nhập thêm</div></div>
+          </div>
+          <div class="adm-table-wrap">
+            <div class="adm-table-head"><h3>Quản lý kho hàng</h3><div class="adm-actions"><button class="adm-btn ghost">Nhập kho</button><button class="adm-btn primary">+ Đặt hàng NCC</button></div></div>
+            <table class="adm-tbl"><thead><tr><th>Sản phẩm</th><th>Danh mục</th><th>Tồn kho</th><th>Đã đặt</th><th>Ngưỡng cảnh báo</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="inventoryTable"></tbody></table>
+          </div>
+        </div>
+
+        <!-- CHATBOT TRAINING PAGE -->
+        <div class="a-page" id="ap-chattraining">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+            <div class="adm-card">
+              <h3 style="margin-bottom:16px">📚 Kịch bản chatbot</h3>
+              <div style="display:grid;gap:10px" id="chatScripts"></div>
+              <button class="adm-btn primary" style="margin-top:14px;width:100%" onclick="addChatScript()">+ Thêm kịch bản</button>
+            </div>
+            <div class="ai-panel" style="margin-bottom:0">
+              <div class="ai-panel-head"><div style="font-size:20px">🧪</div><h3>Kiểm thử chatbot</h3><span class="ai-model-tag">Live Test</span></div>
+              <div class="ai-chat-body" id="testChatBody" style="min-height:200px"></div>
+              <div class="ai-inp-area">
+                <input class="ai-inp" id="testChatInp" placeholder="Nhập câu hỏi thử..." onkeydown="if(event.key==='Enter')testChat()">
+                <button class="ai-send" onclick="testChat()">Test →</button>
+              </div>
+            </div>
+          </div>
+          <div class="adm-card" style="margin-top:14px">
+            <h3 style="margin-bottom:14px">📊 Thống kê chatbot</h3>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+              <div style="text-align:center;padding:14px;background:rgba(255,255,255,.04);border-radius:var(--r-sm)"><div style="font-size:24px;font-weight:700;color:var(--purple)">2,341</div><div style="font-size:11px;color:var(--adm-text-2)">Cuộc trò chuyện/tháng</div></div>
+              <div style="text-align:center;padding:14px;background:rgba(255,255,255,.04);border-radius:var(--r-sm)"><div style="font-size:24px;font-weight:700;color:var(--green)">68%</div><div style="font-size:11px;color:var(--adm-text-2)">Tỷ lệ giải quyết</div></div>
+              <div style="text-align:center;padding:14px;background:rgba(255,255,255,.04);border-radius:var(--r-sm)"><div style="font-size:24px;font-weight:700;color:var(--primary)">4.7⭐</div><div style="font-size:11px;color:var(--adm-text-2)">Điểm hài lòng</div></div>
+              <div style="text-align:center;padding:14px;background:rgba(255,255,255,.04);border-radius:var(--r-sm)"><div style="font-size:24px;font-weight:700;color:var(--gold)">127</div><div style="font-size:11px;color:var(--adm-text-2)">Lead chuyển đổi</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SETTINGS -->
+        <div class="a-page" id="ap-settings">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+            <div class="adm-card"><h3 style="margin-bottom:16px">🏪 Thông tin cửa hàng</h3>
+              <div style="display:grid;gap:10px">
+                <div class="fg"><label class="fl">Tên cửa hàng</label><input class="fi" value="NORDA Interior"></div>
+                <div class="fg"><label class="fl">Hotline</label><input class="fi" value="1800 6868"></div>
+                <div class="fg"><label class="fl">Email</label><input class="fi" value="hello@norda.vn"></div>
+                <div class="fg"><label class="fl">Địa chỉ</label><input class="fi" value="120 Lê Lợi, Hải Phòng"></div>
+                <button class="adm-btn primary" onclick="showToastAdm('Đã lưu cài đặt!','✅')">Lưu thay đổi</button>
+              </div>
+            </div>
+            <div class="adm-card"><h3 style="margin-bottom:16px">🤖 Cài đặt AI</h3>
+              <div style="display:grid;gap:10px">
+                <div class="fg"><label class="fl">Model AI</label><select class="fi" style="cursor:pointer"><option>claude-sonnet-4-5 (Mặc định)</option><option>claude-haiku-4-5 (Nhanh)</option></select></div>
+                <div class="fg"><label class="fl">Ngôn ngữ chatbot</label><select class="fi" style="cursor:pointer"><option>Tiếng Việt</option><option>Tiếng Anh</option><option>Song ngữ</option></select></div>
+                <div class="fg"><label class="fl">Tone bán hàng</label><select class="fi" style="cursor:pointer"><option>Thân thiện & chuyên nghiệp</option><option>Trang trọng</option><option>Trẻ trung, năng động</option></select></div>
+                <div class="fg"><label class="fl">Nhiệt độ AI (0.0 - 1.0)</label><input class="fi" type="range" min="0" max="1" step="0.1" value="0.7"></div>
+                <button class="adm-btn primary" onclick="showToastAdm('Đã lưu cài đặt AI!','🤖')">Lưu cài đặt</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="modal-ov" id="authModal" onclick="if(event.target===this)closeAuthModal()" style="display:none;position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center">
+  <div style="background:var(--white);border-radius:12px;width:420px;max-width:90vw;box-shadow:0 20px 60px rgba(0,0,0,.2);overflow:hidden;animation:fadeUp .3s ease">
+    <div style="padding:24px 28px 0">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+        <h2 style="font-family:var(--font-display);font-size:22px" id="authTitle">Đăng nhập</h2>
+        <button onclick="closeAuthModal()" style="background:none;font-size:20px;color:var(--gray-3);padding:4px">✕</button>
+      </div>
+      <div style="display:flex;gap:0;margin-bottom:20px;background:var(--gray-1);border-radius:8px;padding:3px">
+        <button id="tabLogin" onclick="switchAuthTab('login')" style="flex:1;padding:8px;border-radius:6px;font-size:13px;font-weight:600;background:var(--white);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.1)">Đăng nhập</button>
+        <button id="tabRegister" onclick="switchAuthTab('register')" style="flex:1;padding:8px;border-radius:6px;font-size:13px;font-weight:600;background:transparent;color:var(--text-3)">Đăng ký</button>
+      </div>
+    </div>
+    <div style="padding:0 28px 24px">
+      <div id="authLoginForm">
+        <div style="margin-bottom:14px"><label style="display:block;font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:5px">Email</label><input id="loginEmail" type="email" placeholder="email@company.vn" style="width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:var(--r);font-size:13px;background:var(--white)"></div>
+        <div style="margin-bottom:14px"><label style="display:block;font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:5px">Mật khẩu</label><input id="loginPass" type="password" placeholder="••••••••" style="width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:var(--r);font-size:13px;background:var(--white)"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-3);cursor:pointer"><input type="checkbox" style="accent-color:var(--primary)">Ghi nhớ</label><a href="#" style="font-size:12px;color:var(--primary);font-weight:500">Quên mật khẩu?</a></div>
+        <button onclick="handleLogin()" style="width:100%;padding:12px;background:var(--primary);color:white;border-radius:var(--r);font-size:14px;font-weight:600;cursor:pointer;transition:all .2s" onmouseover="this.style.background='var(--primary-d)'" onmouseout="this.style.background='var(--primary)'">Đăng nhập</button>
+        <div style="text-align:center;margin-top:16px;padding-top:16px;border-top:1px solid var(--border)">
+          <div style="font-size:12px;color:var(--text-3);margin-bottom:10px">Hoặc đăng nhập với</div>
+          <div style="display:flex;gap:10px;justify-content:center">
+            <button style="flex:1;padding:9px;border:1px solid var(--border);border-radius:var(--r);font-size:12px;background:var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px"><span style="font-size:16px">G</span>Google</button>
+            <button style="flex:1;padding:9px;border:1px solid var(--border);border-radius:var(--r);font-size:12px;background:var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px"><span style="font-size:16px">f</span>Facebook</button>
+          </div>
+        </div>
+      </div>
+      <div id="authRegisterForm" style="display:none">
+        <div style="margin-bottom:14px"><label style="display:block;font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:5px">Họ tên</label><input id="regName" type="text" placeholder="Nguyễn Văn A" style="width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:var(--r);font-size:13px;background:var(--white)"></div>
+        <div style="margin-bottom:14px"><label style="display:block;font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:5px">Email</label><input id="regEmail" type="email" placeholder="email@company.vn" style="width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:var(--r);font-size:13px;background:var(--white)"></div>
+        <div style="margin-bottom:14px"><label style="display:block;font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:5px">Số điện thoại</label><input id="regPhone" type="tel" placeholder="0901 234 567" style="width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:var(--r);font-size:13px;background:var(--white)"></div>
+        <div style="margin-bottom:14px"><label style="display:block;font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:5px">Mật khẩu</label><input id="regPass" type="password" placeholder="Tối thiểu 6 ký tự" style="width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:var(--r);font-size:13px;background:var(--white)"></div>
+        <div style="margin-bottom:16px"><label style="display:flex;align-items:flex-start;gap:6px;font-size:11px;color:var(--text-3);cursor:pointer;line-height:1.5"><input type="checkbox" style="accent-color:var(--primary);margin-top:2px">Tôi đồng ý với <a href="#" style="color:var(--primary)">điều khoản sử dụng</a> và <a href="#" style="color:var(--primary)">chính sách bảo mật</a></label></div>
+        <button onclick="handleRegister()" style="width:100%;padding:12px;background:var(--primary);color:white;border-radius:var(--r);font-size:14px;font-weight:600;cursor:pointer;transition:all .2s" onmouseover="this.style.background='var(--primary-d)'" onmouseout="this.style.background='var(--primary)'">Tạo tài khoản</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="mob-bottom-nav" id="mobBottomNav">
+  <div class="mob-bottom-nav-inner">
+    <button class="mob-bnav-item active" onclick="Router.navigate('home')" data-page="home">
+      <span class="bnav-ic">🏠</span><span class="bnav-lbl">Trang chủ</span>
+    </button>
+    <button class="mob-bnav-item" onclick="Router.navigate('shop')" data-page="shop">
+      <span class="bnav-ic">🛍️</span><span class="bnav-lbl">Cửa hàng</span>
+    </button>
+    <button class="mob-bnav-item" onclick="Router.navigate('cart')" data-page="cart">
+      <span class="bnav-ic">🛒</span><span class="bnav-lbl">Giỏ hàng</span>
+      <span class="mob-bnav-badge" id="mobBadge">0</span>
+    </button>
+    <button class="mob-bnav-item" onclick="openAuthModal?.()" data-page="account">
+      <span class="bnav-ic">👤</span><span class="bnav-lbl">Tài khoản</span>
+    </button>
+  </div>
+</nav>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><span id="toastIc">✅</span><span id="toastTxt">Thông báo</span></div>
+
+<!-- Sync module (load trước inline script) -->
+<script src="js/sync.js"></script>
+
+<!--
+  ╔══════════════════════════════════════════════════════╗
+  ║  NORDA — External JS Modules                        ║
+  ║  Uncomment khi dùng với backend thật:               ║
+  ║                                                      ║
+  ║  <script src="js/data.js"></script>                 ║
+  ║  <script src="js/api.js"></script>                  ║
+  ║  <script src="js/store.js"></script>                ║
+  ║  <script src="js/themes.js"></script>               ║
+  ║                                                      ║
+  ║  Khi dùng external JS, xóa toàn bộ DATA block      ║
+  ║  và các function đã có trong store.js bên dưới.     ║
+  ╚══════════════════════════════════════════════════════╝
+-->
+
+<script>
+// ════════════════════════════════════════
+//  CONFIG — đổi sang false khi có backend
+// ════════════════════════════════════════
+window.NORDA_USE_BACKEND = true;
+// Auto-detect: cùng origin khi đã deploy (file:// hoặc http://...) → dùng /api của chính nó
+window.NORDA_API_BASE = window.NORDA_API_BASE
+  || (location.protocol === 'file:' ? 'http://localhost:5000/api' : '/api');
+window.NORDA_ANTHROPIC_KEY = '';
+
+let PRODS = [
+  {id:1,name:'Bàn giám đốc Nordic Oak 160cm',brand:'NORDA Executive',cat:'ban',price:45900000,old:null,badge:'new',stars:5,reviews:28,img:'https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=600&q=80',imgs:['https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=900&q=80','https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=900&q=80','https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=900&q=80','https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=900&q=80'],colors:['#6B4F35','#1C1C1A','#F5F0E8'],sizes:['140×70','160×80','180×90'],mat:'Gỗ sồi tự nhiên + Khung thép',wrt:'5 năm',sold:142,stock:8,desc:'Bàn giám đốc Nordic Oak thiết kế Scandinavian, gỗ sồi nguyên khối xử lý dầu tự nhiên. Khung thép sơn tĩnh điện, chân điều chỉnh độ cao.'},
+  {id:2,name:'Ghế công thái học Ergo Pro X',brand:'NORDA Ergonomics',cat:'ghe',price:18500000,old:23100000,badge:'sale',stars:5,reviews:156,img:'https://images.unsplash.com/photo-1580480055273-228ff5388ef8?w=600&q=80',imgs:['https://images.unsplash.com/photo-1580480055273-228ff5388ef8?w=900&q=80','https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=900&q=80','https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=900&q=80','https://images.unsplash.com/photo-1580480055273-228ff5388ef8?w=900&q=80'],colors:['#1C1C1A','#4D6358','#6B4F35'],sizes:['Tiêu chuẩn','XL'],mat:'Lưới 3D + Khung nhôm',wrt:'3 năm',sold:389,stock:22,desc:'Ghế công thái học 12 điểm điều chỉnh, lưới 3D thoáng khí, phù hợp ngồi 8 tiếng không mỏi.'},
+  {id:3,name:'Bàn họp Conference Elite 2.4m',brand:'NORDA Meeting',cat:'ban',price:32800000,old:null,badge:null,stars:5,reviews:42,img:'https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=600&q=80',imgs:['https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=900&q=80','https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&q=80','https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&q=80','https://images.unsplash.com/photo-1594398901394-4e34939a4fd0?w=900&q=80'],colors:['#1C1C1A','#6B4F35'],sizes:['2.4m (8 người)','3.0m (10 người)','3.6m (12 người)'],mat:'Kính cường lực 12mm + MDF',wrt:'5 năm',sold:67,stock:5,desc:'Bàn họp kính cường lực 12mm, phù hợp phòng họp 8-12 người, tùy chỉnh kích thước.'},
+  {id:4,name:'Tủ hồ sơ Walnut 4 ngăn',brand:'NORDA Storage',cat:'tu',price:12400000,old:null,badge:'hot',stars:4,reviews:87,img:'https://images.unsplash.com/photo-1592078615290-033ee584e267?w=600&q=80',imgs:['https://images.unsplash.com/photo-1592078615290-033ee584e267?w=900&q=80','https://images.unsplash.com/photo-1618221941067-3fbf285945ec?w=900&q=80','https://images.unsplash.com/photo-1592078615290-033ee584e267?w=900&q=80','https://images.unsplash.com/photo-1618221941067-3fbf285945ec?w=900&q=80'],colors:['#6B4F35','#1C1C1A'],sizes:['2 ngăn','3 ngăn','4 ngăn'],mat:'Gỗ Walnut veneer + Khóa điện tử',wrt:'2 năm',sold:213,stock:14,desc:'Tủ hồ sơ 4 ngăn vân gỗ Walnut sang trọng, khóa điện tử an toàn.'},
+  {id:5,name:'Ghế da thật CEO Leather',brand:'NORDA Luxury',cat:'ghe',price:28900000,old:null,badge:'new',stars:5,reviews:63,img:'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=600&q=80',imgs:['https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=900&q=80','https://images.unsplash.com/photo-1580480055273-228ff5388ef8?w=900&q=80','https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=900&q=80','https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=900&q=80'],colors:['#1C1C1A','#6B4F35','#888880'],sizes:['Tiêu chuẩn'],mat:'Da thật Italy + Khung thép',wrt:'5 năm',sold:94,stock:6,desc:'Ghế CEO da thật Italy kháng nước, tựa lưng cao, đệm dày 8cm, ngả 135°.'},
+  {id:6,name:'Bàn đứng Flex Pro điều chỉnh',brand:'NORDA Active',cat:'ban',price:8900000,old:10500000,badge:'sale',stars:4,reviews:34,img:'https://images.unsplash.com/photo-1542621334-a254cf47733d?w=600&q=80',imgs:['https://images.unsplash.com/photo-1542621334-a254cf47733d?w=900&q=80','https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=900&q=80','https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=900&q=80','https://images.unsplash.com/photo-1542621334-a254cf47733d?w=900&q=80'],colors:['#1C1C1A','#F5F0E8'],sizes:['120×60','140×70'],mat:'MDF chống trầy + Chân điện tử',wrt:'3 năm',sold:178,stock:19,desc:'Bàn đứng điều chỉnh 63-128cm, chỉ 3 giây, bộ nhớ 3 vị trí, tải 80kg.'},
+  {id:7,name:'Sofa tiếp khách L-Shape 3m',brand:'NORDA Lounge',cat:'sofa',price:35600000,old:null,badge:null,stars:5,reviews:19,img:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80',imgs:['https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=900&q=80','https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=900&q=80','https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=900&q=80','https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=900&q=80'],colors:['#888880','#1C1C1A','#6B4F35'],sizes:['3 chỗ','4 chỗ','Góc L'],mat:'Vải chống thấm + Khung gỗ sồi',wrt:'3 năm',sold:45,stock:3,desc:'Sofa L-Shape sang trọng, vải cao cấp chống thấm, khung gỗ sồi tự nhiên.'},
+  {id:8,name:'Kệ sách Oslo 7 tầng',brand:'NORDA Storage',cat:'tu',price:6800000,old:null,badge:'new',stars:4,reviews:51,img:'https://images.unsplash.com/photo-1618221941067-3fbf285945ec?w=600&q=80',imgs:['https://images.unsplash.com/photo-1618221941067-3fbf285945ec?w=900&q=80','https://images.unsplash.com/photo-1592078615290-033ee584e267?w=900&q=80','https://images.unsplash.com/photo-1618221941067-3fbf285945ec?w=900&q=80','https://images.unsplash.com/photo-1618221941067-3fbf285945ec?w=900&q=80'],colors:['#6B4F35','#1C1C1A','#F5F0E8'],sizes:['5 tầng','7 tầng'],mat:'Gỗ thông Bắc Âu + Khung thép',wrt:'2 năm',sold:132,stock:27,desc:'Kệ sách Scandinavian, khung thép + gỗ thông tự nhiên, tối giản đa năng.'},
+  {id:9,name:'Bàn nhân viên Module 140cm',brand:'NORDA Workspace',cat:'ban',price:5200000,old:6500000,badge:'sale',stars:4,reviews:203,img:'https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=600&q=80',imgs:['https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=900&q=80','https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=900&q=80','https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=900&q=80','https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=900&q=80'],colors:['#F5F0E8','#1C1C1A','#888880'],sizes:['120×60','140×70','160×80'],mat:'MDF cao cấp + Chân thép chrome',wrt:'2 năm',sold:567,stock:45,desc:'Bàn module linh hoạt, chống trầy, dễ vệ sinh, ghép nhiều cấu hình open space.'},
+  {id:10,name:'Ghế họp Mesh Air',brand:'NORDA Meeting',cat:'ghe',price:3800000,old:null,badge:'hot',stars:4,reviews:89,img:'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80',imgs:['https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=900&q=80','https://images.unsplash.com/photo-1580480055273-228ff5388ef8?w=900&q=80','https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=900&q=80','https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=900&q=80'],colors:['#1C1C1A','#4D6358'],sizes:['Tiêu chuẩn'],mat:'Lưới 3D + Khung nylon',wrt:'2 năm',sold:334,stock:52,desc:'Ghế họp lưới 3D thoáng, nhẹ, dễ xếp di chuyển, phù hợp đào tạo.'},
+  {id:11,name:'Sofa đơn Accent Bouclé',brand:'NORDA Lounge',cat:'sofa',price:8400000,old:9800000,badge:'sale',stars:4,reviews:27,img:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80',imgs:['https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=900&q=80','https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=900&q=80','https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=900&q=80','https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=900&q=80'],colors:['#C4973F','#4D6358','#1C1C1A'],sizes:['Tiêu chuẩn'],mat:'Vải Bouclé + Chân gỗ sồi',wrt:'2 năm',sold:88,stock:11,desc:'Ghế đơn Accent vải Bouclé hot trend, chân gỗ sồi, điểm nhấn góc tiếp khách.'},
+  {id:12,name:'Tủ khóa nhân viên 3 cột',brand:'NORDA Storage',cat:'tu',price:4200000,old:null,badge:null,stars:4,reviews:64,img:'https://images.unsplash.com/photo-1592078615290-033ee584e267?w=600&q=80',imgs:['https://images.unsplash.com/photo-1592078615290-033ee584e267?w=900&q=80','https://images.unsplash.com/photo-1618221941067-3fbf285945ec?w=900&q=80','https://images.unsplash.com/photo-1592078615290-033ee584e267?w=900&q=80','https://images.unsplash.com/photo-1592078615290-033ee584e267?w=900&q=80'],colors:['#1C1C1A','#F5F0E8','#888880'],sizes:['1 cột','2 cột','3 cột'],mat:'Thép sơn tĩnh điện + Khóa mã',wrt:'2 năm',sold:156,stock:33,desc:'Tủ khóa 3 cột, khóa mã số điện tử, module ghép thêm, tải 15kg/ngăn.'}
+];
+const PRODS_count = PRODS.length;
+
+// ════════════════════════════════════════════════
+//  FETCH SẢN PHẨM TỪ MONGODB (qua backend)
+// ════════════════════════════════════════════════
+const _CAT_SLUG_TO_CODE = {
+  'ban-lam-viec':'ban', 'ghe-van-phong':'ghe',
+  'sofa-tiep-khach':'sofa', 'tu-ke':'tu',
+};
+
+function _backendBase(){ return (window.NORDA_API_BASE||'').replace(/\/api\/?$/,''); }
+
+function _normalizeProduct(p, idx){
+  // Convert MongoDB doc → shape mà UI đang dùng (PRODS local)
+  const backend = _backendBase();
+  const fullUrl = (u) => !u ? '' : (u.startsWith('http') ? u : backend + u);
+  const mainImg = (p.images||[]).find(i=>i.isMain) || (p.images||[])[0] || {};
+  const catCode = _CAT_SLUG_TO_CODE[p.category?.slug || p.categorySlug] || p.cat || 'ban';
+  return {
+    id:        p._id || p.id || (1000 + idx),
+    _id:       p._id,
+    slug:      p.slug,
+    name:      p.name,
+    brand:     p.brand || 'NORDA',
+    cat:       catCode,
+    price:     p.price,
+    old:       p.oldPrice ?? null,
+    badge:     p.badge,
+    stars:     Math.round(p.ratingAvg||5),
+    reviews:   p.ratingCount||0,
+    img:       fullUrl(mainImg.url),
+    imgs:      (p.images||[]).map(i=>fullUrl(i.url)),
+    colors:    (p.colors||[]).map(c=> typeof c==='string' ? c : (c.hex||'#1C1C1A')),
+    sizes:     p.sizes || ['Tiêu chuẩn'],
+    mat:       p.material || '',
+    wrt:       p.warranty || '2 năm',
+    sold:      p.soldCount||0,
+    stock:     p.stock||0,
+    desc:      p.description || p.shortDesc || '',
+  };
+}
+
+async function loadProductsFromBackend(){
+  if (!window.NORDA_USE_BACKEND) return;
+  const url = `${window.NORDA_API_BASE}/products?limit=100`;
+  try {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const data = await r.json();
+    if (!Array.isArray(data.products) || data.products.length === 0) {
+      console.info('[NORDA] Backend returned 0 products, giữ data local');
+      return;
+    }
+    PRODS = data.products.map(_normalizeProduct);
+    console.info(`[NORDA] Loaded ${PRODS.length} sản phẩm từ MongoDB`);
+    if (typeof renderHome === 'function') renderHome();
+    // Render lại trang sản phẩm nếu đang ở đó
+    const productsPage = document.getElementById('sp-products');
+    if (productsPage && productsPage.style.display !== 'none' && typeof renderProductsPage === 'function') {
+      renderProductsPage();
+    }
+    // Xử lý hash route nếu có
+    handleProductHash();
+  } catch (err) {
+    console.warn('[NORDA] Backend fetch failed, dùng data local:', err.message);
+  }
+}
+
+// Hash router: #product-<slug> → mở chi tiết sản phẩm
+async function handleProductHash(){
+  const m = location.hash.match(/^#product-(.+)$/);
+  if (!m) return;
+  const key = decodeURIComponent(m[1]);
+  // 1. Tìm trong PRODS đang có
+  let p = PRODS.find(x => x.slug === key) || PRODS.find(x => String(x.id) === key) || PRODS.find(x => x._id === key);
+
+  // 2. Nếu không có và đang dùng backend → thử fetch trực tiếp theo slug
+  if (!p && window.NORDA_USE_BACKEND) {
+    try {
+      const r = await fetch(`${window.NORDA_API_BASE}/products/${encodeURIComponent(key)}`);
+      if (r.ok) {
+        const data = await r.json();
+        if (data.product) {
+          p = _normalizeProduct(data.product, PRODS.length);
+          PRODS.push(p);
+        }
+      }
+    } catch (_) {}
+  }
+
+  // 3. Mở chi tiết nếu tìm thấy
+  if (p && typeof sNav === 'function') {
+    sNav('detail', p.id);
+  } else {
+    console.warn(`[NORDA] Slug "${key}" không có trong DB — về trang chủ`);
+  }
+}
+
+window.addEventListener('hashchange', handleProductHash);
+document.addEventListener('DOMContentLoaded', () => {
+  loadProductsFromBackend();
+});
+
+// Auto-refresh khi admin tạo SP mới (nếu có sync.js)
+try {
+  const ch = ('BroadcastChannel' in window) ? new BroadcastChannel('norda-sync') : null;
+  if (ch) ch.onmessage = (e) => {
+    if (e.data?.type === 'product-create' || e.data?.type === 'product-update') loadProductsFromBackend();
+  };
+} catch(_) {}
+
+const ORDERS_DATA = [
+  {id:'#ND-10348',name:'Nguyễn Minh Tuấn',phone:'0901 234 567',product:'Bàn Nordic Oak + Ghế Ergo',total:64400000,date:'16/03/2025',status:'pending'},
+  {id:'#ND-10347',name:'Trần Thu Hương',phone:'0912 345 678',product:'Ghế CEO Leather x2',total:57800000,date:'16/03/2025',status:'processing'},
+  {id:'#ND-10346',name:'Lê Văn Khoa',phone:'0923 456 789',product:'Sofa L-Shape 3m',total:35600000,date:'15/03/2025',status:'shipped'},
+  {id:'#ND-10345',name:'Phạm Thu Hà',phone:'0934 567 890',product:'Bàn Module x6 + Ghế Mesh x6',total:43200000,date:'15/03/2025',status:'done'},
+  {id:'#ND-10344',name:'Hoàng Anh Đức',phone:'0945 678 901',product:'Tủ Walnut 4 ngăn',total:12400000,date:'14/03/2025',status:'done'},
+  {id:'#ND-10343',name:'Vũ Thị Lan',phone:'0956 789 012',product:'Ghế Ergo Pro x3',total:55500000,date:'14/03/2025',status:'cancelled'},
+  {id:'#ND-10342',name:'Đỗ Minh Quân',phone:'0967 890 123',product:'Bàn họp Conference 3m',total:32800000,date:'13/03/2025',status:'done'},
+  {id:'#ND-10341',name:'Ngô Thị Bình',phone:'0978 901 234',product:'Kệ sách Oslo x2',total:13600000,date:'13/03/2025',status:'done'},
+];
+
+const CUSTOMERS_DATA = [
+  {name:'Nguyễn Minh Tuấn',phone:'0901 234 567',email:'tuan@techcorp.vn',orders:5,total:248000000,last:'16/03/2025',tier:'VIP'},
+  {name:'Trần Thu Hương',phone:'0912 345 678',email:'huong@innovate.vn',orders:3,total:156000000,last:'16/03/2025',tier:'Gold'},
+  {name:'Lê Văn Khoa',phone:'0923 456 789',email:'khoa@studio.vn',orders:8,total:89000000,last:'15/03/2025',tier:'Silver'},
+  {name:'Phạm Thu Hà',phone:'0934 567 890',email:'ha@company.vn',orders:2,total:67000000,last:'15/03/2025',tier:'Regular'},
+  {name:'Hoàng Anh Đức',phone:'0945 678 901',email:'duc@biz.vn',orders:1,total:12400000,last:'14/03/2025',tier:'New'},
+];
+
+const CHAT_SCRIPTS = [
+  {trigger:'chào|xin chào|hello|hi',response:'Xin chào! Tôi là NORDA Assistant 🤖 Tôi có thể giúp bạn tìm nội thất văn phòng phù hợp, báo giá, hoặc tư vấn thiết kế. Bạn đang quan tâm đến loại sản phẩm nào?',quickReplies:['Bàn làm việc','Ghế văn phòng','Sofa tiếp khách','Báo giá trọn bộ']},
+  {trigger:'bàn|ban lam viec|desk',response:'Chúng tôi có nhiều loại bàn làm việc:\n• **Bàn giám đốc Nordic Oak** — 45.9 triệu ₫ (gỗ sồi cao cấp)\n• **Bàn họp Conference** — từ 32.8 triệu ₫\n• **Bàn nhân viên Module** — 5.2 triệu ₫ (sale -20%)\n• **Bàn đứng Flex Pro** — 8.9 triệu ₫\n\nBạn cần bàn cho không gian nào?',quickReplies:['Phòng giám đốc','Văn phòng mở','Phòng họp','Xem tất cả bàn'],products:[1,6,9]},
+  {trigger:'ghế|ghe|chair|ergonomic|công thái',response:'NORDA có đầy đủ các loại ghế:\n• **Ghế Ergo Pro X** — 18.5 triệu ₫ (giảm 20%) ⭐ Bán chạy nhất\n• **Ghế CEO Leather** — 28.9 triệu ₫ (da thật Italy)\n• **Ghế họp Mesh Air** — 3.8 triệu ₫\n\nBạn cần ghế cho vị trí nào?',quickReplies:['Ghế giám đốc','Ghế nhân viên','Ghế họp','Mua số lượng lớn'],products:[2,5,10]},
+  {trigger:'giá|gia|price|bao nhiêu|cost',response:'Bảng giá tham khảo NORDA:\n• Bàn làm việc: **5.2 – 45.9 triệu ₫**\n• Ghế văn phòng: **3.8 – 28.9 triệu ₫**\n• Sofa tiếp khách: **8.4 – 35.6 triệu ₫**\n• Tủ & Kệ: **3.2 – 12.4 triệu ₫**\n\n💡 Mua bộ tiết kiệm đến **25%**! Dùng mã **NORDA25**',quickReplies:['Xem khuyến mãi','Tư vấn ngân sách','Mua bộ trọn gói']},
+  {trigger:'giao hàng|van chuyen|ship|delivery',response:'Chính sách giao hàng NORDA:\n🚚 **Miễn phí** toàn quốc cho đơn từ 5 triệu ₫\n📅 Thời gian: **3-5 ngày** làm việc\n🔧 **Lắp đặt miễn phí** tận nơi bởi kỹ thuật viên\n📦 Bao gói chuyên nghiệp, đảm bảo an toàn',quickReplies:['Đặt hàng ngay','Kiểm tra đơn hàng']},
+  {trigger:'bảo hành|bao hanh|warranty',response:'Chính sách bảo hành NORDA:\n🛡️ **5 năm** — Bàn, Tủ cao cấp\n🛡️ **3 năm** — Ghế, Sofa, Bàn đứng\n🛡️ **2 năm** — Sản phẩm tiêu chuẩn\n↩️ **Đổi trả 30 ngày** không điều kiện\n🔧 Bảo dưỡng định kỳ miễn phí',quickReplies:['Liên hệ bảo hành','Xem điều khoản']},
+  {trigger:'khuyến mãi|giam gia|sale|promo|voucher',response:'🔥 Khuyến mãi đang có:\n• Flash Sale: **Ghế Ergo Pro** giảm 20%\n• Bàn Module giảm **20%**\n• Sofa Bouclé giảm **14%**\n🎁 Mã **NORDA25** — Giảm thêm 25% khi mua bộ\nÁp dụng đến hết tháng 3/2025',quickReplies:['Mua ngay','Xem tất cả sale']},
+  {trigger:'tư vấn|tu van|thiết kế|nội thất văn phòng',response:'NORDA cung cấp dịch vụ tư vấn thiết kế **MIỄN PHÍ** 🎨\n\n✅ Tư vấn layout không gian\n✅ Chọn màu sắc & phong cách\n✅ Báo giá trọn gói\n✅ Hỗ trợ 3D visualization\n\nĐội ngũ 15 nhà thiết kế giàu kinh nghiệm. Phản hồi trong **30 phút**!',quickReplies:['Đặt lịch tư vấn','Gọi ngay 1800 6868']},
+];
+
+// ════════════════════════════════════════
+//  STATE
+// ════════════════════════════════════════
+let appMode = 'store';
+let cart = [];
+let currentCat = 'all';
+let shopView = 'grid';
+let shopPage = 1;
+const PER_PAGE = 12;
+let chatOpen = false;
+let chatHistory = [];
+let aiHistory = [];
+
+// ════════════════════════════════════════
+//  MODE TOGGLE
+// ════════════════════════════════════════
+function toggleMode(){
+  if(appMode==='store'){
+    appMode='admin';
+    document.getElementById('storeShell').style.display='none';
+    document.getElementById('adminShell').style.display='block';
+    document.getElementById('chatBtn').style.display='none';
+    document.getElementById('chatPanel').style.display='none';
+    document.getElementById('modeToggle').className='admin-mode';
+    document.getElementById('modeLabel').textContent='🛍️ Về Store';
+    renderAdmin();
+  } else {
+    appMode='store';
+    document.getElementById('storeShell').style.display='block';
+    document.getElementById('adminShell').style.display='none';
+    document.getElementById('chatBtn').style.display='flex';
+    document.getElementById('modeToggle').className='store-mode';
+    document.getElementById('modeLabel').textContent='⚙️ Admin Panel';
+  }
+}
+
+// ════════════════════════════════════════
+//  DUAL SCREEN — ONE-CLICK CONTROL
+// ════════════════════════════════════════
+let _dsActive = false;
+
+function toggleDualScreen() {
+  const btn = document.getElementById('dualScreenBtn');
+  const btnText = btn ? btn.querySelector('.ds-btn-text') : null;
+
+  if (!_dsActive) {
+    // Bật Dual Screen: init sync + mở preview
+    NordaSync.init('admin');
+    NordaSync.openPreview();
+    _dsActive = true;
+
+    // UI update
+    if (btn) btn.classList.add('active');
+    if (btnText) btnText.textContent = 'Đang kết nối...';
+
+    // Show floating panel
+    const fp = document.getElementById('dsFloatPanel');
+    if (fp) fp.style.display = 'block';
+
+    // Listen for peer connection
+    NordaSync.on('peer-status', (data) => {
+      const dot = document.getElementById('dsFloatDot');
+      const label = document.getElementById('dsFloatLabel');
+      if (data.alive) {
+        if (dot) dot.className = 'ds-dot online';
+        if (label) label.textContent = 'Preview: Online';
+        if (btnText) btnText.textContent = '2 Màn hình ✓';
+        if (btn) btn.classList.add('active');
+      } else {
+        if (dot) dot.className = 'ds-dot offline';
+        if (label) label.textContent = 'Preview: Mất kết nối';
+        if (btnText) btnText.textContent = 'Mất kết nối';
+      }
+    });
+
+    NordaSync.on('peer-connected', () => {
+      if (typeof showToast === 'function') showToast('Preview đã kết nối!');
+    });
+
+    // Timeout: báo lỗi nếu popup bị chặn
+    setTimeout(() => {
+      if (!NordaSync.isPeerAlive && _dsActive) {
+        if (btnText) btnText.textContent = 'Thử lại';
+        if (btn) btn.classList.remove('active');
+        _dsActive = false;
+        showToast('Popup bị chặn! Hãy cho phép popup rồi bấm lại.');
+      }
+    }, 8000);
+
+  } else {
+    // Đã active: nếu offline → mở lại, nếu online → toggle panel
+    if (!NordaSync.isPeerAlive) {
+      NordaSync.openPreview();
+      showToast('Đang mở lại Preview...');
+    } else {
+      const panel = document.getElementById('dsFloatPanel');
+      if (panel) panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+    }
+  }
+}
+
+function dsSendNav(page, data) {
+  if (!NordaSync.isPeerAlive) { showToast('Preview chưa kết nối!'); return; }
+  NordaSync.navigateTo(page, data);
+}
+
+function dsSendTheme(theme) {
+  // Đổi theme trên chính trang này
+  if(typeof applyTheme==='function') applyTheme(theme);
+  // Gửi cho preview nếu đang kết nối
+  if(NordaSync.isPeerAlive) NordaSync.syncTheme(theme);
+  showToast('Đã đổi theme: ' + theme);
+}
+
+function dsSendNotify(message, type) {
+  if (!NordaSync.isPeerAlive) { showToast('Preview chưa kết nối!'); return; }
+  NordaSync.sendNotification(message, type);
+  showToast('Đã gửi thông báo đến Preview!');
+}
+
+// ════════════════════════════════════════
+//  STORE NAVIGATION
+// ════════════════════════════════════════
+function sNav(page, data){
+  document.querySelectorAll('.s-page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('sp-'+page).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(page==='home') renderHome();
+  else if(page==='products'){currentCat=data||'all';shopPage=1;renderShop();}
+  else if(page==='detail') renderDetail(data);
+  else if(page==='cart') renderCart();
+  else if(page==='checkout') renderCheckout();
+  document.querySelectorAll('.cbi').forEach(e=>e.classList.remove('active'));
+  if(page==='home') document.querySelectorAll('.cbi')[0].classList.add('active');
+  // Update mobile bottom nav active state
+  document.querySelectorAll('.mob-bnav-item').forEach(b=>{
+    const p=b.dataset.page;
+    b.classList.toggle('active',p===page||(p==='shop'&&page==='products'));
+  });
+}
+function sCatNav(cat,el){
+  document.querySelectorAll('.cbi').forEach(e=>e.classList.remove('active'));
+  el.classList.add('active');
+  cat==='all'?sNav('home'):sNav('products',cat);
+}
+function toggleMob(){
+  const d=document.getElementById('mobDrawer'),o=document.getElementById('mobOv'),b=document.getElementById('mobBtn');
+  d.classList.toggle('open');o.classList.toggle('open');b.classList.toggle('open');
+  document.body.style.overflow=d.classList.contains('open')?'hidden':'';
+}
+function closeMob(){
+  document.getElementById('mobDrawer').classList.remove('open');
+  document.getElementById('mobOv').classList.remove('open');
+  document.getElementById('mobBtn').classList.remove('open');
+  document.body.style.overflow='';
+}
+function mobGo(pg,data){closeMob();setTimeout(()=>sNav(pg,data),180);}
+
+// ════════════════════════════════════════
+//  HELPERS
+// ════════════════════════════════════════
+function sanitizeHTML(str){
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+}
+function formatBotMsg(text){
+  const safe=sanitizeHTML(text);
+  return safe.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>');
+}
+let searchTimer;
+function debounceSearch(q){
+  clearTimeout(searchTimer);
+  searchTimer=setTimeout(()=>{
+    if(q.trim().length>=2){
+      currentCat='all';
+      shopPage=1;
+      const filtered=PRODS.filter(p=>p.name.toLowerCase().includes(q.toLowerCase())||p.brand.toLowerCase().includes(q.toLowerCase())||p.desc.toLowerCase().includes(q.toLowerCase()));
+      renderSearchResults(filtered,q);
+    }
+  },300);
+}
+function renderSearchResults(results,q){
+  sNav('products');
+  setTimeout(()=>{
+    const main=document.querySelector('.shop-main');
+    if(!main)return;
+    const info=document.getElementById('resInfo');
+    if(info)info.innerHTML=`Kết quả cho "<strong>${sanitizeHTML(q)}</strong>": <strong>${results.length}</strong> sản phẩm`;
+    const grid=main.querySelector('.pg4');
+    if(grid)grid.innerHTML=results.length?results.map(p=>card(p)).join(''):'<div style="text-align:center;padding:40px;color:var(--text-3)">Không tìm thấy sản phẩm phù hợp</div>';
+  },50);
+}
+
+const fmt=n=>new Intl.NumberFormat('vi-VN').format(n)+'₫';
+const st=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+const pct=(o,n)=>Math.round((1-n/o)*100);
+
+function card(p){
+  const sp=p.old?`<span class="bp">-${pct(p.old,p.price)}%</span>`:'';
+  const bg=p.badge?`<span class="${p.badge==='new'?'bn':p.badge==='sale'?'bs':'bh'}">${p.badge==='new'?'MỚI':p.badge==='sale'?'SALE':'HOT'}</span>`:'';
+  const pr=p.old?`<span class="pc-pr">${fmt(p.price)}</span><span class="pc-old">${fmt(p.old)}</span>`:`<span class="pc-pr-only">${fmt(p.price)}</span>`;
+  return`<div class="pc" onclick="sNav('detail','${p.id}')">
+    <div class="pc-img"><img src="${p.img}" alt="${p.name}" loading="lazy"><div class="pc-bs">${bg}</div>${sp}
+    <div class="pc-ov"><button class="pc-add" onclick="event.stopPropagation();addCart('${p.id}')">🛒 Thêm giỏ</button><button class="pc-wish" onclick="event.stopPropagation();toggleWish(this,'${p.id}')">♡</button></div></div>
+    <div class="pc-body"><div class="pc-brand">${p.brand}</div><div class="pc-name">${p.name}</div>
+    <div class="pc-rat"><span class="stsm">${st(p.stars)}</span><span class="rvn">(${p.reviews})</span></div>
+    <div class="pc-ps">${pr}</div><div class="pc-stk">✓ Còn ${p.stock} · Đã bán ${p.sold}</div></div></div>`;
+}
+
+// ════════════════════════════════════════
+//  HOME
+// ════════════════════════════════════════
+function renderHome(){
+  const hp=document.getElementById('sp-home');
+  const flashP=PRODS.filter(p=>p.old).slice(0,6);
+  const saleItems=PRODS.filter(p=>p.old).slice(0,6);
+  const newItems=PRODS.filter(p=>p.badge==='new').slice(0,5);
+  const cats=[{ic:'🗄️',n:'Bàn làm việc',c:68,v:'ban',bg:'#FEF3E8'},{ic:'🪑',n:'Ghế văn phòng',c:54,v:'ghe',bg:'#EEF9F4'},{ic:'🛋️',n:'Sofa tiếp khách',c:32,v:'sofa',bg:'#EFF6FF'},{ic:'🗃️',n:'Tủ & Kệ',c:45,v:'tu',bg:'#FDF2F2'},{ic:'✨',n:'Hàng mới về',c:24,v:null,bg:'#F5F3FF'}];
+
+  hp.innerHTML=`
+  <div class="hero-wrap">
+    <div class="hero-main"><img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=1400&q=80" alt=""><div class="hero-content">
+      <span class="hero-tag">🔥 Khuyến mãi tháng 3</span>
+      <h1 class="hero-title">Nội thất văn phòng<em>cao cấp — giá tốt</em></h1>
+      <p class="hero-sub">Hơn 500+ sản phẩm chất lượng cao. Giao hàng & lắp đặt miễn phí toàn quốc.</p>
+      <div class="hero-cta-row"><button class="btn-hero" onclick="sNav('products')">Mua ngay →</button><div class="hero-offer">🎁 Giảm 25% khi mua bộ</div></div>
+    </div></div>
+    <div class="hero-side">
+      <div class="hero-mini" onclick="sNav('products','ghe')"><img src="https://images.unsplash.com/photo-1580480055273-228ff5388ef8?w=600&q=80" alt=""><div class="hero-mini-ov"><h3>Ghế công thái học</h3><span>Từ 3.800.000₫</span></div><span class="hmb">-20%</span></div>
+      <div class="hero-mini" onclick="sNav('products','ban')"><img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=600&q=80" alt=""><div class="hero-mini-ov"><h3>Bàn làm việc cao cấp</h3><span>Từ 5.200.000₫</span></div></div>
+    </div>
+  </div>
+  <div class="trust-bar"><div class="trust-inner">
+    <div class="t-item"><span class="t-ic">🚚</span><div class="t-text"><p>Miễn phí vận chuyển</p><span>Đơn từ 5 triệu</span></div></div>
+    <div class="t-item"><span class="t-ic">🔧</span><div class="t-text"><p>Lắp đặt tận nơi</p><span>Miễn phí toàn quốc</span></div></div>
+    <div class="t-item"><span class="t-ic">🛡️</span><div class="t-text"><p>Bảo hành chính hãng</p><span>Lên đến 5 năm</span></div></div>
+    <div class="t-item"><span class="t-ic">↩️</span><div class="t-text"><p>Đổi trả dễ dàng</p><span>30 ngày không điều kiện</span></div></div>
+  </div></div>
+  <div class="flash-bar"><div class="flash-inner">
+    <div class="flash-ttl"><span class="flash-fire">🔥</span>FLASH SALE</div>
+    <div class="cdown"><div class="cb" id="ch">02</div><span class="csep">:</span><div class="cb" id="cm">47</div><span class="csep">:</span><div class="cb" id="cs">30</div></div>
+    <div class="fl-div"></div>
+    <div class="flash-prods">${flashP.map(p=>`<div class="fc" onclick="sNav('detail','${p.id}')"><img src="${p.img}"><div><div class="fc-n">${p.name}</div><div class="fc-ps"><span class="fc-np">${fmt(p.price)}</span><span class="fc-op">${fmt(p.old)}</span></div><div class="fc-pb"><div class="pb-t"><div class="pb-f" style="width:${Math.round(p.sold/(p.sold+p.stock)*100)}%"></div></div><div class="pb-l">Đã bán ${Math.round(p.sold/(p.sold+p.stock)*100)}%</div></div></div></div>`).join('')}
+    </div>
+  </div></div>
+  <div class="container">
+    <div class="sec-hdr"><div class="shl"><div class="shbar"></div><h2>Danh mục nổi bật</h2></div><span class="see-all" onclick="sNav('products')">Xem tất cả →</span></div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:4px">
+      ${cats.map(c=>`<div onclick="sNav('products','${c.v||'all'}')" style="background:${c.bg};border-radius:var(--r);border:1px solid var(--border);padding:14px 10px;text-align:center;cursor:pointer;transition:all .2s" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.transform='';this.style.boxShadow=''"><div style="font-size:28px;margin-bottom:7px">${c.ic}</div><div style="font-size:12px;font-weight:600;margin-bottom:2px">${c.n}</div><div style="font-size:10px;color:var(--text-3)">${c.c} sản phẩm</div></div>`).join('')}
+    </div>
+  </div>
+  <div class="container">
+    <div class="sec-hdr"><div class="shl"><div class="shbar"></div><h2>Bán chạy nhất</h2></div>
+    <div class="s-tabs" id="homeTabs"><button class="s-tab active" onclick="homeTab('all',this)">Tất cả</button><button class="s-tab" onclick="homeTab('ban',this)">Bàn</button><button class="s-tab" onclick="homeTab('ghe',this)">Ghế</button><button class="s-tab" onclick="homeTab('sofa',this)">Sofa</button><button class="s-tab" onclick="homeTab('tu',this)">Tủ</button></div>
+    <span class="see-all" onclick="sNav('products')">Xem tất cả →</span></div>
+    <div class="pg4" id="bestSellers"></div>
+  </div>
+  <div class="promo-strip" style="margin-top:22px"><div class="promo-inner">
+    <div class="promo-text"><h3>🎁 Mua bộ văn phòng — Tiết kiệm đến 25%</h3><p>Áp dụng khi mua từ 2 sản phẩm. Ưu đãi có hạn!</p></div>
+    <div class="promo-cta"><div class="pcode">NORDA25</div><button class="pbtn" onclick="sNav('products')">Mua ngay</button></div>
+  </div></div>
+  <div class="container">
+    <div class="sec-hdr" style="margin-top:6px"><div class="shl"><div class="shbar" style="background:var(--green)"></div><h2>Hàng mới về ✨</h2></div><span class="see-all" onclick="sNav('products')">Xem tất cả →</span></div>
+    <div class="pg5">${newItems.map(p=>card(p)).join('')}</div>
+  </div>
+  <div class="container" style="margin-bottom:8px">
+    <div class="sec-hdr"><div class="shl"><div class="shbar" style="background:var(--red)"></div><h2>Đang giảm giá 🏷️</h2></div><span class="see-all" onclick="sNav('products')">Xem tất cả →</span></div>
+    <div class="pg6">${saleItems.map(p=>card(p)).join('')}</div>
+  </div>`;
+  homeTab('all', document.querySelector('#homeTabs .s-tab'));
+  startCountdown();
+}
+
+function homeTab(cat,btn){
+  document.querySelectorAll('#homeTabs .s-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const f=cat==='all'?PRODS.slice(0,8):PRODS.filter(p=>p.cat===cat).slice(0,8);
+  document.getElementById('bestSellers').innerHTML=f.map(p=>card(p)).join('');
+}
+
+// ════════════════════════════════════════
+//  SHOP
+// ════════════════════════════════════════
+function renderShop(){
+  let prods=currentCat==='all'?[...PRODS]:PRODS.filter(p=>p.cat===currentCat);
+  const sort=document.getElementById('sortSel')?.value||'default';
+  if(sort==='price-asc')prods.sort((a,b)=>a.price-b.price);
+  else if(sort==='price-desc')prods.sort((a,b)=>b.price-a.price);
+  else if(sort==='newest')prods.sort((a,b)=>b.id-a.id);
+  else if(sort==='popular')prods.sort((a,b)=>b.sold-a.sold);
+  const total=prods.length;
+  const pages=Math.ceil(total/PER_PAGE);
+  const start=(shopPage-1)*PER_PAGE;
+  const vis=prods.slice(start,start+PER_PAGE);
+  const catNames={ban:'🗄️ Bàn làm việc',ghe:'🪑 Ghế văn phòng',sofa:'🛋️ Sofa',tu:'🗃️ Tủ & Kệ'};
+
+  document.getElementById('sp-products').innerHTML=`<div class="shop-wrap">
+    <aside class="sidebar">
+      <div class="sb-sec"><div class="sb-ttl">Danh mục</div>
+      <div class="sb-body">
+        ${[['all','Tất cả',199],['ban','🗄️ Bàn làm việc',68],['ghe','🪑 Ghế văn phòng',54],['sofa','🛋️ Sofa',32],['tu','🗃️ Tủ & Kệ',45]].map(([v,l,c])=>`<label class="sb-ck"><input type="radio" name="catR" value="${v}" ${currentCat===v?'checked':''} onchange="currentCat='${v}';shopPage=1;renderShop()"><label>${l}<span class="sbcnt">${c}</span></label></label>`).join('')}
+      </div></div>
+      <div class="sb-sec"><div class="sb-ttl">Khoảng giá</div><div class="sb-body">
+        <div class="pi-row"><input class="pi" type="number" placeholder="Từ" id="pMin"><span style="color:var(--gray-3)">—</span><input class="pi" type="number" placeholder="Đến" id="pMax"></div>
+        ${[['Dưới 5 triệu',0,5e6],['5—15 triệu',5e6,15e6],['15—30 triệu',15e6,30e6],['Trên 30 triệu',30e6,999e6]].map(([l,a,b])=>`<label class="sb-ck" onclick="document.getElementById('pMin').value=${a};document.getElementById('pMax').value=${b>=999e6?'':b}"><input type="radio" name="prR"><label>${l}</label></label>`).join('')}
+        <button class="af-btn" onclick="applyPriceFilter()">Áp dụng</button>
+        <button class="cf-btn" onclick="currentCat='all';shopPage=1;renderShop()">Xóa bộ lọc</button>
+      </div></div>
+      <div class="sb-sec"><div class="sb-ttl">Đánh giá</div><div class="sb-body">
+        ${[5,4,3].map(n=>`<label class="sb-ck"><input type="radio" name="rR"><label>${'★'.repeat(n)+'☆'.repeat(5-n)} ${n}+ sao</label></label>`).join('')}
+      </div></div>
+    </aside>
+    <div class="shop-main">
+      <div style="display:flex;gap:7px;margin-bottom:10px;overflow-x:auto;scrollbar-width:none">
+        ${['🗄️ Bàn','🪑 Ghế','🛋️ Sofa','🗃️ Tủ','🔥 Flash'].map((l,i)=>`<button style="padding:6px 12px;border-radius:99px;border:1px solid var(--border);font-size:11px;font-weight:500;background:var(--white);white-space:nowrap" onclick="currentCat='${['ban','ghe','sofa','tu','all'][i]}';shopPage=1;renderShop()">${l}</button>`).join('')}
+      </div>
+      <div class="shop-bar">
+        <div class="res-info" id="resInfo">Hiển thị <strong>${start+1}–${Math.min(start+PER_PAGE,total)}</strong> / <strong>${total}</strong> sản phẩm</div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:11px;color:var(--gray-4)">Sắp xếp:</span>
+          <select class="sort-sel" id="sortSel" onchange="shopPage=1;renderShop()">
+            <option value="default">Mặc định</option><option value="price-asc">Giá tăng dần</option><option value="price-desc">Giá giảm dần</option><option value="newest">Mới nhất</option><option value="popular">Phổ biến nhất</option>
+          </select>
+          <div class="vm-btns"><button class="vmb active" onclick="shopView='grid';this.parentElement.querySelectorAll('.vmb').forEach(b=>b.classList.remove('active'));this.classList.add('active');renderShop()">⊞</button><button class="vmb" onclick="shopView='list';this.parentElement.querySelectorAll('.vmb').forEach(b=>b.classList.remove('active'));this.classList.add('active');renderShop()">☰</button></div>
+        </div>
+      </div>
+      ${currentCat!=='all'?`<div class="a-tags"><div class="a-tag">${catNames[currentCat]}<button onclick="currentCat='all';shopPage=1;renderShop()">×</button></div></div>`:''}
+      <div class="${shopView==='grid'?'pg4':''}">
+        ${shopView==='grid'?vis.map(p=>card(p)).join(''):vis.map(p=>`<div style="background:var(--white);border:1px solid var(--border);border-radius:var(--r);display:flex;gap:14px;padding:12px;cursor:pointer;margin-bottom:10px;transition:all .25s" onclick="sNav('detail','${p.id}')" onmouseover="this.style.boxShadow='var(--shadow-md)';this.style.borderColor='transparent'" onmouseout="this.style.boxShadow='';this.style.borderColor='var(--border)'"><img style="width:110px;height:88px;object-fit:cover;border-radius:var(--r-sm);flex-shrink:0" src="${p.img}"><div style="flex:1"><div style="font-size:10px;color:var(--primary);font-weight:600;text-transform:uppercase;margin-bottom:3px">${p.brand}</div><div style="font-size:14px;font-weight:600;margin-bottom:5px">${p.name}</div><div style="color:var(--gold);font-size:11px;margin-bottom:6px">${st(p.stars)} <span style="color:var(--gray-3);font-size:10px">(${p.reviews})</span></div><div style="font-size:12px;color:var(--text-2);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${p.desc}</div></div><div style="display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;min-width:130px"><div>${p.old?`<div style="font-size:11px;color:var(--gray-3);text-decoration:line-through">${fmt(p.old)}</div>`:''}<div style="font-size:16px;font-weight:700;color:var(--red)">${fmt(p.price)}</div></div><button class="btn-ac" style="padding:9px 18px;font-size:12px" onclick="event.stopPropagation();addCart('${p.id}')">🛒 Thêm giỏ</button></div></div>`).join('')}
+      </div>
+      <div class="pagination">${buildPagination(shopPage,pages,'goShopPage')}</div>
+    </div>
+  </div>`;
+}
+
+function buildPagination(cur,total,fn){
+  let h='';
+  if(cur>1)h+=`<button class="pg-btn" onclick="${fn}(${cur-1})">‹</button>`;
+  for(let i=Math.max(1,cur-2);i<=Math.min(total,cur+2);i++)h+=`<button class="pg-btn${i===cur?' active':''}" onclick="${fn}(${i})">${i}</button>`;
+  if(cur<total)h+=`<button class="pg-btn" onclick="${fn}(${cur+1})">›</button>`;
+  return h;
+}
+function goShopPage(n){shopPage=n;renderShop();window.scrollTo({top:120,behavior:'smooth'});}
+
+function applyPriceFilter(){
+  const min=+(document.getElementById('pMin')?.value||0);
+  const max=+(document.getElementById('pMax')?.value||999999999);
+  shopPage=1;
+  renderShopFiltered(min,max);
+}
+function renderShopFiltered(minP,maxP){
+  let prods=currentCat==='all'?[...PRODS]:PRODS.filter(p=>p.cat===currentCat);
+  if(minP>0)prods=prods.filter(p=>p.price>=minP);
+  if(maxP>0&&maxP<999999999)prods=prods.filter(p=>p.price<=maxP);
+  const sort=document.getElementById('sortSel')?.value||'default';
+  if(sort==='price-asc')prods.sort((a,b)=>a.price-b.price);
+  else if(sort==='price-desc')prods.sort((a,b)=>b.price-a.price);
+  else if(sort==='newest')prods.sort((a,b)=>b.id-a.id);
+  else if(sort==='popular')prods.sort((a,b)=>b.sold-a.sold);
+  const total=prods.length;
+  const pages=Math.ceil(total/PER_PAGE);
+  const start=(shopPage-1)*PER_PAGE;
+  const vis=prods.slice(start,start+PER_PAGE);
+  const catNames={ban:'🗄️ Bàn làm việc',ghe:'🪑 Ghế văn phòng',sofa:'🛋️ Sofa',tu:'🗃️ Tủ & Kệ'};
+  const shopMain=document.querySelector('.shop-main');
+  if(shopMain){
+    const prodGrid=shopMain.querySelector('.pg4,.pg-list');
+    if(prodGrid) prodGrid.innerHTML=vis.map(p=>card(p)).join('');
+    const resInfo=document.getElementById('resInfo');
+    if(resInfo) resInfo.innerHTML=`Hiển thị <strong>${start+1}–${Math.min(start+PER_PAGE,total)}</strong> / <strong>${total}</strong> sản phẩm`;
+  }
+}
+
+// ════════════════════════════════════════
+//  DETAIL
+// ════════════════════════════════════════
+function renderDetail(id){
+  // Hỗ trợ cả id số (hardcoded) lẫn ObjectId chuỗi (MongoDB)
+  const p=PRODS.find(x=>x.id===id||x.id===+id||x._id===id||x.slug===id);if(!p)return;
+  const co=p.colors.map((c,i)=>`<div class="d-c${i===0?' active':''}" style="background:${c}" onclick="selColor(this)"></div>`).join('');
+  const so=p.sizes.map((s,i)=>`<div class="d-s${i===0?' active':''}" onclick="selSize(this)">${s}</div>`).join('');
+  const th=p.imgs.map((img,i)=>`<div class="g-th${i===0?' active':''}" onclick="selThumb(this,'${img}')"><img src="${img}" loading="lazy"></div>`).join('');
+  const rel=PRODS.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,4);
+  const catN={ban:'Bàn làm việc',ghe:'Ghế văn phòng',sofa:'Sofa',tu:'Tủ & Kệ'};
+
+  document.getElementById('sp-detail').innerHTML=`<div class="detail-wrap">
+    <div class="breadcrumb"><span onclick="sNav('home')">Trang chủ</span><span class="sep">›</span><span onclick="sNav('products','${p.cat}')">${catN[p.cat]}</span><span class="sep">›</span><span>${p.name}</span></div>
+    <div class="detail-grid">
+      <div><div class="gal-main"><img id="mainImg" src="${p.imgs[0]}" alt="${p.name}"></div><div class="gal-thumbs">${th}</div></div>
+      <div class="d-info">
+        <div class="d-badge-row">${p.badge?`<span class="db ${p.badge}">${p.badge==='new'?'✨ Hàng mới':p.badge==='sale'?'🏷️ Đang giảm':'🔥 Bán chạy'}</span>`:''}<span class="db ok">✅ Còn hàng (${p.stock})</span></div>
+        <h1 class="d-name">${p.name}</h1>
+        <div class="d-meta"><div class="d-stars"><span class="st">${st(p.stars)}</span><span>${p.stars}.0 (${p.reviews} đánh giá)</span></div><span style="font-size:11px;color:var(--gray-4)">Đã bán: ${p.sold}</span></div>
+        <div class="d-pb"><div class="d-pr-row"><span class="d-price">${fmt(p.price)}</span>${p.old?`<span class="d-old">${fmt(p.old)}</span><span class="d-save">-${pct(p.old,p.price)}%</span>`:''}</div>${p.old?`<div class="d-inst">Trả góp 0%: <strong>chỉ ${fmt(Math.round(p.price/12))}/tháng</strong></div>`:''}</div>
+        <div class="d-opts"><div class="d-opt-t">Màu sắc:</div><div class="d-co">${co}</div></div>
+        <div class="d-opts"><div class="d-opt-t">Kích thước:</div><div class="d-so">${so}</div></div>
+        <div class="d-qty-row"><div class="qty-w"><button class="qty-b" onclick="chQty(-1)">−</button><input class="qty-v" id="qtyV" type="number" value="1" min="1" max="99" readonly><button class="qty-b" onclick="chQty(1)">+</button></div><span class="stk-info">Còn <strong>${p.stock} sp</strong></span></div>
+        <div class="d-cta"><button class="btn-ac" onclick="addCart('${p.id}')">🛒 Thêm vào giỏ</button><button class="btn-bn" onclick="addCart('${p.id}');sNav('checkout')">⚡ Mua ngay</button><button class="btn-wl" onclick="toggleWishBtn(this,'${p.id}')">♡</button></div>
+        <div class="d-pols"><div class="pol"><span class="ic">🚚</span><p><strong>Miễn phí vận chuyển</strong>Toàn quốc 3–5 ngày</p></div><div class="pol"><span class="ic">🔧</span><p><strong>Lắp đặt miễn phí</strong>Kỹ thuật viên tận nơi</p></div><div class="pol"><span class="ic">🛡️</span><p><strong>Bảo hành ${p.wrt}</strong>Hỗ trợ toàn diện</p></div><div class="pol"><span class="ic">↩️</span><p><strong>Đổi trả 30 ngày</strong>Không điều kiện</p></div></div>
+        <div class="d-tabs"><div class="tab-nav">
+          <button class="tab-btn active" onclick="swTab(this,'td1')">Mô tả</button>
+          <button class="tab-btn" onclick="swTab(this,'td2')">Thông số</button>
+          <button class="tab-btn" onclick="swTab(this,'td3')">Đánh giá (${p.reviews})</button>
+        </div>
+        <div class="tab-pane active" id="td1">${p.desc}</div>
+        <div class="tab-pane" id="td2"><table class="spec-tbl"><tr><td>Chất liệu</td><td>${p.mat}</td></tr><tr><td>Kích thước</td><td>${p.sizes.join(', ')}</td></tr><tr><td>Bảo hành</td><td>${p.wrt}</td></tr><tr><td>Xuất xứ</td><td>Việt Nam · ISO 9001</td></tr><tr><td>Đã bán</td><td>${p.sold} sản phẩm</td></tr></table></div>
+        <div class="tab-pane" id="td3">
+  <div style="display:grid;grid-template-columns:180px 1fr;gap:20px;padding:16px;background:var(--gray-1);border-radius:var(--r);margin-bottom:16px">
+    <div style="text-align:center">
+      <div style="font-size:48px;font-weight:700;font-family:var(--font-display);color:var(--primary)">${p.stars}.0</div>
+      <div style="color:var(--gold);font-size:18px;margin:4px 0">${st(p.stars)}</div>
+      <div style="font-size:12px;color:var(--text-3)">${p.reviews} đánh giá</div>
+    </div>
+    <div style="display:grid;gap:6px;align-content:center">
+      ${[5,4,3,2,1].map(n=>{const pctVal=n===5?68:n===4?22:n===3?7:n===2?2:1;return`<div style="display:flex;align-items:center;gap:8px;font-size:11px"><span style="width:14px;color:var(--text-3)">${n}★</span><div style="flex:1;height:8px;background:var(--gray-2);border-radius:4px;overflow:hidden"><div style="height:100%;width:${pctVal}%;background:var(--gold);border-radius:4px"></div></div><span style="width:30px;text-align:right;color:var(--text-3)">${pctVal}%</span></div>`;}).join('')}
+    </div>
+  </div>
+  <button onclick="toggleReviewForm()" style="width:100%;padding:10px;border:2px dashed var(--border);border-radius:var(--r);font-size:13px;font-weight:600;color:var(--primary);background:transparent;cursor:pointer;margin-bottom:16px;transition:all .2s" onmouseover="this.style.borderColor='var(--primary)';this.style.background='var(--primary-l)'" onmouseout="this.style.borderColor='var(--border)';this.style.background='transparent'">✍️ Viết đánh giá</button>
+  <div id="reviewForm" style="display:none;padding:16px;background:var(--gray-1);border-radius:var(--r);margin-bottom:16px">
+    <div style="margin-bottom:12px"><span style="font-size:12px;font-weight:600">Đánh giá của bạn:</span><div id="starPicker" style="display:flex;gap:4px;margin-top:6px">${[1,2,3,4,5].map(n=>`<span onclick="pickStar(${n})" style="font-size:24px;cursor:pointer;color:var(--gray-2);transition:color .15s" data-star="${n}">★</span>`).join('')}</div></div>
+    <textarea id="reviewText" placeholder="Chia sẻ trải nghiệm của bạn..." style="width:100%;padding:10px;border:1px solid var(--border);border-radius:var(--r);font-size:13px;min-height:80px;resize:vertical;font-family:var(--font-body);background:var(--white)"></textarea>
+    <button onclick="submitReview('${p.id}')" style="margin-top:8px;padding:8px 20px;background:var(--primary);color:white;border-radius:var(--r);font-size:12px;font-weight:600;cursor:pointer">Gửi đánh giá</button>
+  </div>
+  ${[
+    {n:'Nguyễn Minh Tuấn',s:5,t:'Chất lượng tuyệt vời! Gỗ chắc, thiết kế đẹp, giao hàng đúng hẹn. Rất hài lòng.',d:'2 tuần trước',v:true,h:12},
+    {n:'Trần Thu Hương',s:5,t:'Đã mua cho văn phòng công ty, mọi người đều khen đẹp. Dịch vụ lắp đặt chuyên nghiệp.',d:'1 tháng trước',v:true,h:8},
+    {n:'Lê Văn Khoa',s:4,t:'Sản phẩm tốt, đáng giá tiền. Chỉ tiếc là màu thực tế hơi khác với ảnh một chút.',d:'1 tháng trước',v:true,h:5},
+    {n:'Phạm Thu Hà',s:5,t:'NORDA phục vụ rất tận tình. Tư vấn kỹ, giao hàng cẩn thận. Sẽ mua tiếp!',d:'2 tháng trước',v:false,h:3}
+  ].map(r=>`<div style="padding:14px 0;border-bottom:1px solid var(--border)">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <div style="display:flex;align-items:center;gap:8px">
+        <div style="width:32px;height:32px;border-radius:50%;background:var(--primary-l);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--primary)">${r.n.charAt(0)}</div>
+        <div><strong style="font-size:12px">${r.n}</strong>${r.v?'<span style="background:var(--green-l);color:var(--green);font-size:9px;padding:2px 6px;border-radius:99px;margin-left:6px;font-weight:600">✓ Đã mua hàng</span>':''}<div style="font-size:10px;color:var(--text-3)">${r.d}</div></div>
+      </div>
+      <span style="color:var(--gold);font-size:12px">${st(r.s)}</span>
+    </div>
+    <div style="font-size:13px;color:var(--text-2);line-height:1.6;margin-bottom:6px">${r.t}</div>
+    <button style="font-size:11px;color:var(--text-3);background:none;cursor:pointer;display:flex;align-items:center;gap:4px" onclick="this.querySelector('span').textContent=+this.querySelector('span').textContent+1">👍 Hữu ích (<span>${r.h}</span>)</button>
+  </div>`).join('')}
+</div></div>
+      </div>
+    </div>
+  </div>
+  <div style="max-width:1400px;margin:0 auto;padding:0 20px 24px">
+    <div class="sec-hdr"><div class="shl"><div class="shbar"></div><h2>Sản phẩm liên quan</h2></div></div>
+    <div class="pg4">${rel.map(x=>card(x)).join('')}</div>
+  </div>`;
+}
+
+function selThumb(el,src){document.querySelectorAll('.g-th').forEach(t=>t.classList.remove('active'));el.classList.add('active');document.getElementById('mainImg').src=src;}
+function selColor(el){document.querySelectorAll('.d-c').forEach(c=>c.classList.remove('active'));el.classList.add('active');}
+function selSize(el){document.querySelectorAll('.d-s').forEach(s=>s.classList.remove('active'));el.classList.add('active');}
+function swTab(btn,id){document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));btn.classList.add('active');document.getElementById(id)?.classList.add('active');}
+function chQty(d){const i=document.getElementById('qtyV');if(i)i.value=Math.max(1,Math.min(99,+i.value+d));}
+let wishlist=JSON.parse(localStorage.getItem('norda_wishlist')||'[]');
+function toggleWish(btn,id){
+  btn.classList.toggle('liked');
+  const isLiked=btn.classList.contains('liked');
+  btn.textContent=isLiked?'♥':'♡';
+  if(isLiked){if(!wishlist.includes(id))wishlist.push(id);showToast('Đã thêm vào yêu thích','♥');}
+  else{wishlist=wishlist.filter(x=>x!==id);showToast('Đã bỏ yêu thích','');}
+  localStorage.setItem('norda_wishlist',JSON.stringify(wishlist));
+}
+function toggleWishBtn(btn,id){toggleWish(btn,id);}
+let pickedStars=0;
+function toggleReviewForm(){
+  const f=document.getElementById('reviewForm');
+  f.style.display=f.style.display==='none'?'block':'none';
+}
+function pickStar(n){
+  pickedStars=n;
+  document.querySelectorAll('#starPicker span').forEach((s,i)=>{
+    s.style.color=i<n?'var(--gold)':'var(--gray-2)';
+  });
+}
+function submitReview(pid){
+  const text=document.getElementById('reviewText')?.value.trim();
+  if(!pickedStars){showToast('Vui lòng chọn số sao','⚠️');return;}
+  if(!text){showToast('Vui lòng viết nhận xét','⚠️');return;}
+  showToast('Cảm ơn bạn đã đánh giá! ⭐','✅');
+  document.getElementById('reviewForm').style.display='none';
+}
+
+// ════════════════════════════════════════
+//  CART
+// ════════════════════════════════════════
+function addCart(id){
+  const p=PRODS.find(x=>x.id===id||x.id===+id||x._id===id);
+  const qty=+(document.getElementById('qtyV')?.value||1);
+  const ex=cart.find(x=>x.id===id);
+  if(ex)ex.qty+=qty;else cart.push({...p,qty});
+  updateBadge();
+  showToast(`🛒 "${p.name.substring(0,28)}..." đã thêm!`,'');
+}
+function updateBadge(){
+  const n=cart.reduce((s,x)=>s+x.qty,0);
+  document.getElementById('cartCnt').textContent=n;
+  document.getElementById('mobBadge').textContent=n;
+}
+function renderCart(){
+  const el=document.getElementById('sp-cart');
+  if(!cart.length){
+    el.innerHTML=`<div class="cart-wrap"><div class="empty-c"><div class="ic">🛒</div><h3>Giỏ hàng trống</h3><p>Thêm sản phẩm để mua sắm</p><button class="btn-ac" onclick="sNav('products')">🛍️ Tiếp tục mua sắm</button></div></div>`;
+    return;
+  }
+  const sub=cart.reduce((s,x)=>s+x.price*x.qty,0);
+  el.innerHTML=`<div class="cart-wrap"><h2 class="cart-ttl">🛒 Giỏ hàng</h2><div class="cart-grid">
+    <div class="cart-box">
+      <div class="cart-hd"><span>Sản phẩm</span><span style="text-align:center">Đơn giá</span><span style="text-align:center">Số lượng</span><span style="text-align:right">Thành tiền</span><span></span></div>
+      ${cart.map((item,i)=>`<div class="cart-row"><div class="c-prod"><img class="c-img" src="${item.img}"><div><div class="c-pn">${item.name}</div><div class="c-pv">${item.brand}</div></div></div>
+      <div class="c-cell" style="text-align:center">${fmt(item.price)}</div>
+      <div class="c-cell"><div class="c-qty"><button class="cqb" onclick="cqty(${i},-1)">−</button><input class="cqv" value="${item.qty}" onchange="cqtySet(${i},this.value)"><button class="cqb" onclick="cqty(${i},1)">+</button></div></div>
+      <div class="c-cell red tot" style="text-align:right">${fmt(item.price*item.qty)}</div>
+      <button class="c-rm" onclick="rmCart(${i})">×</button></div>`).join('')}
+    </div>
+    <div class="cart-sum"><div class="cs-ttl">Tóm tắt đơn hàng</div>
+      <div class="cs-rows"><div class="cs-row"><span class="l">Tạm tính</span><span>${fmt(sub)}</span></div><div class="cs-row"><span class="l">Vận chuyển</span><span class="free">Miễn phí</span></div><div class="cs-row"><span class="l">Lắp đặt</span><span class="free">Miễn phí</span></div></div>
+      <div class="cs-tot"><span class="l">Tổng cộng</span><span class="v">${fmt(sub)}</span></div>
+      <div class="cpn-w"><input class="cpn-i" placeholder="Mã giảm giá..."><button class="cpn-b">Áp dụng</button></div>
+      <button class="btn-co" onclick="sNav('checkout')">⚡ Đặt hàng ngay</button>
+      <button class="btn-ct" onclick="sNav('products')">← Tiếp tục mua sắm</button>
+      <div class="cs-note">🔒 Thanh toán an toàn · SSL bảo mật<br>↩️ Đổi trả miễn phí 30 ngày</div>
+    </div>
+  </div></div>`;
+}
+function cqty(i,d){cart[i].qty=Math.max(1,cart[i].qty+d);updateBadge();renderCart();}
+function cqtySet(i,v){cart[i].qty=Math.max(1,+v);updateBadge();renderCart();}
+function rmCart(i){cart.splice(i,1);updateBadge();renderCart();}
+
+// ════════════════════════════════════════
+//  CHECKOUT
+// ════════════════════════════════════════
+function renderCheckout(){
+  const sub=cart.reduce((s,x)=>s+x.price*x.qty,0);
+  document.getElementById('sp-checkout').innerHTML=`<div class="co-wrap"><h2 class="co-ttl">Đặt hàng</h2><div class="co-grid">
+    <div>
+      <div class="co-sec"><div class="co-sec-ttl"><div class="co-num">1</div>Thông tin khách hàng</div>
+        <div class="fr"><div class="fg"><label class="fl">Họ *</label><input class="fi" placeholder="Nguyễn"></div><div class="fg"><label class="fl">Tên *</label><input class="fi" placeholder="Văn A"></div></div>
+        <div class="fr"><div class="fg"><label class="fl">Điện thoại *</label><input class="fi" placeholder="0901 234 567"></div><div class="fg"><label class="fl">Email</label><input class="fi" placeholder="email@company.vn"></div></div>
+      </div>
+      <div class="co-sec"><div class="co-sec-ttl"><div class="co-num">2</div>Địa chỉ giao hàng</div>
+        <div class="fr"><div class="fg"><label class="fl">Tỉnh/Thành phố</label><select class="fi" style="cursor:pointer"><option>Hải Phòng</option><option>Hà Nội</option><option>TP. Hồ Chí Minh</option></select></div><div class="fg"><label class="fl">Quận/Huyện</label><input class="fi" placeholder="Hồng Bàng"></div></div>
+        <div class="fr full"><div class="fg"><label class="fl">Địa chỉ *</label><input class="fi" placeholder="Số nhà, tên đường..."></div></div>
+        <div class="fr full"><div class="fg"><label class="fl">Ghi chú</label><textarea class="fi" rows="2" placeholder="Yêu cầu đặc biệt..."></textarea></div></div>
+      </div>
+      <div class="co-sec"><div class="co-sec-ttl"><div class="co-num">3</div>Phương thức thanh toán</div>
+        <div class="pay-opts">
+          ${[['🏦','Chuyển khoản ngân hàng','VCB · TCB · MB Bank'],['💳','Thẻ tín dụng/ghi nợ','Visa · Mastercard · JCB'],['📱','Ví điện tử','MoMo · ZaloPay · VNPay'],['💵','COD - Tiền mặt','Thanh toán khi nhận hàng']].map((p,i)=>`<div class="pay-opt${i===0?' active':''}" onclick="selPay(this)"><div class="pay-rad"><div class="pay-dot"></div></div><span class="pay-ic">${p[0]}</span><div><div class="pay-nm">${p[1]}</div><div class="pay-dc">${p[2]}</div></div></div>`).join('')}
+        </div>
+      </div>
+    </div>
+    <div class="op">
+      <div style="font-size:14px;font-weight:700;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border)">Đơn hàng của bạn</div>
+      <div class="oi-list">${cart.map(x=>`<div class="oi-r"><div class="oi-img"><img src="${x.img}" style="width:100%;height:100%;object-fit:cover"><span class="oi-qb">${x.qty}</span></div><span class="oi-nm">${x.name}</span><span class="oi-pr">${fmt(x.price*x.qty)}</span></div>`).join('')}</div>
+      <div class="o-rows"><div class="o-row"><span class="l">Tạm tính</span><span>${fmt(sub)}</span></div><div class="o-row"><span class="l">Vận chuyển</span><span class="free">Miễn phí</span></div><div class="o-row"><span class="l">Lắp đặt</span><span class="free">Miễn phí</span></div></div>
+      <div class="o-tot"><span class="l">Tổng cộng</span><span class="v">${fmt(sub)}</span></div>
+      <button class="btn-place" onclick="placeOrder()">✓ Xác nhận đặt hàng</button>
+    </div>
+  </div></div>`;
+}
+function selPay(el){document.querySelectorAll('.pay-opt').forEach(o=>o.classList.remove('active'));el.classList.add('active');}
+function placeOrder(){
+  const code='#NORDA-'+String(Math.floor(Math.random()*90000)+10000);
+  document.getElementById('sp-success').innerHTML=`<div class="succ-wrap"><div class="succ-box"><span class="succ-ic">🎉</span><h2>Đặt hàng thành công!</h2><p>Cảm ơn bạn đã tin tưởng NORDA. Chúng tôi sẽ liên hệ xác nhận trong 30 phút.</p><div class="oid-box">Mã đơn hàng:<strong>${code}</strong></div><div style="display:grid;gap:8px"><button class="btn-ac" onclick="sNav('products')">🛍️ Tiếp tục mua sắm</button><button class="btn-ct" onclick="sNav('home')">Về trang chủ</button></div></div></div>`;
+  cart=[];updateBadge();
+  sNav('success');
+}
+
+// ════════════════════════════════════════
+//  COUNTDOWN
+// ════════════════════════════════════════
+let sec=2*3600+47*60+30;let cdTimer=null;
+function startCountdown(){
+  if(cdTimer)clearInterval(cdTimer);
+  cdTimer=setInterval(()=>{
+    sec=Math.max(0,sec-1);
+    const h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;
+    const ch=document.getElementById('ch'),cm=document.getElementById('cm'),cs=document.getElementById('cs');
+    if(ch)ch.textContent=String(h).padStart(2,'0');
+    if(cm)cm.textContent=String(m).padStart(2,'0');
+    if(cs)cs.textContent=String(s).padStart(2,'0');
+  },1000);
+}
+
+// ════════════════════════════════════════
+//  CHATBOT
+// ════════════════════════════════════════
+function toggleChat(){
+  chatOpen=!chatOpen;
+  const panel=document.getElementById('chatPanel');
+  panel.classList.toggle('open',chatOpen);
+  document.querySelector('#chatBtn .chat-badge').style.display='none';
+  if(chatOpen&&chatHistory.length===0) initChat();
+}
+
+function initChat(){
+  const body=document.getElementById('chatBody');
+  body.innerHTML='';
+  addBotMsg('Xin chào! 👋 Tôi là **NORDA Assistant**, được đào tạo chuyên về nội thất văn phòng cao cấp.\n\nTôi có thể giúp bạn:\n• Tìm sản phẩm phù hợp\n• Tư vấn ngân sách\n• Báo giá & khuyến mãi\n\nBạn đang cần gì hôm nay?');
+  setQuickReplies(['Tìm bàn làm việc','Tìm ghế văn phòng','Xem khuyến mãi','Tư vấn miễn phí','Báo giá trọn bộ']);
+}
+
+function addBotMsg(text, prods=null){
+  const body=document.getElementById('chatBody');
+  const div=document.createElement('div');
+  div.className='msg bot';
+  const formatted=formatBotMsg(text);
+  div.innerHTML=`<div class="msg-av">🤖</div><div><div class="msg-bubble">${formatted}</div>${prods?`<div class="chat-prod-cards">${prods.map(p=>`<div class="chat-pc" onclick="sNav('detail','${p.id}');toggleChat()"><img src="${p.img}"><div class="chat-pc-info"><div class="chat-pc-name">${p.name}</div><div class="chat-pc-price">${fmt(p.price)}</div></div></div>`).join('')}</div>`:''}</div>`;
+  body.appendChild(div);
+  body.scrollTop=body.scrollHeight;
+}
+
+function addUserMsg(text){
+  const body=document.getElementById('chatBody');
+  const div=document.createElement('div');
+  div.className='msg user';
+  const bubble=document.createElement('div');
+  bubble.className='msg-bubble';
+  bubble.textContent=text;
+  div.appendChild(bubble);
+  body.appendChild(div);
+  body.scrollTop=body.scrollHeight;
+}
+
+function showTyping(){
+  const body=document.getElementById('chatBody');
+  const t=document.createElement('div');
+  t.className='msg bot';t.id='typing-indicator';
+  t.innerHTML=`<div class="msg-av">🤖</div><div class="typing"><span></span><span></span><span></span></div>`;
+  body.appendChild(t);body.scrollTop=body.scrollHeight;
+}
+
+function hideTyping(){document.getElementById('typing-indicator')?.remove();}
+
+function setQuickReplies(items){
+  const q=document.getElementById('chatQuick');
+  q.innerHTML=items.map(i=>`<button class="qbtn" onclick="sendChatMsg('${i}')">${i}</button>`).join('');
+}
+
+async function sendChat(){
+  const inp=document.getElementById('chatInp');
+  const msg=inp.value.trim();
+  if(!msg)return;
+  inp.value='';
+  sendChatMsg(msg);
+}
+
+async function sendChatMsg(msg){
+  document.getElementById('chatQuick').innerHTML='';
+  addUserMsg(msg);
+  chatHistory.push({role:'user',content:msg});
+  showTyping();
+
+  // Find matching script first
+  const lower=msg.toLowerCase();
+  const match=CHAT_SCRIPTS.find(s=>s.trigger.split('|').some(t=>lower.includes(t)));
+
+  if(match){
+    await new Promise(r=>setTimeout(r,800));
+    hideTyping();
+    const prodRecs=match.products?PRODS.filter(p=>match.products.includes(p.id)):null;
+    addBotMsg(match.response,prodRecs);
+    chatHistory.push({role:'assistant',content:match.response});
+    if(match.quickReplies)setQuickReplies(match.quickReplies);
+  } else {
+    // Call real Anthropic API
+    if(!window.NORDA_ANTHROPIC_KEY){
+      hideTyping();
+      addBotMsg('Cảm ơn bạn đã liên hệ! Hiện tại chatbot AI chưa được cấu hình. Vui lòng gọi **1800 6868** hoặc email **info@norda.vn** để được tư vấn trực tiếp!');
+      setQuickReplies(['Gọi 1800 6868','Xem sản phẩm','Đặt hàng ngay']);
+    } else {
+    try {
+      const sysPrompt=`Bạn là NORDA Assistant, chuyên gia tư vấn nội thất văn phòng cao cấp của NORDA Interior.
+Danh sách sản phẩm: ${PRODS.map(p=>`${p.name} (${fmt(p.price)})`).join(', ')}.
+Chính sách: Miễn phí giao hàng đơn từ 5 triệu, lắp đặt miễn phí, bảo hành 2-5 năm, đổi trả 30 ngày.
+Khuyến mãi: Dùng mã NORDA25 giảm 25% khi mua bộ.
+Trả lời ngắn gọn, thân thiện, bằng tiếng Việt. Luôn gợi ý sản phẩm phù hợp và khuyến khích mua hàng.`;
+
+      const resp=await fetch('https://api.anthropic.com/v1/messages',{
+        method:'POST',
+        headers:{
+          'Content-Type':'application/json',
+          'x-api-key':window.NORDA_ANTHROPIC_KEY,
+          'anthropic-version':'2023-06-01',
+          'anthropic-dangerous-direct-browser-access':'true'
+        },
+        body:JSON.stringify({
+          model:'claude-sonnet-4-5',
+          max_tokens:400,
+          system:sysPrompt,
+          messages:chatHistory.slice(-8)
+        })
+      });
+      const data=await resp.json();
+      hideTyping();
+      const reply=data.content?.[0]?.text||'Xin lỗi, tôi không thể trả lời lúc này. Vui lòng gọi **1800 6868** để được hỗ trợ!';
+      addBotMsg(reply);
+      chatHistory.push({role:'assistant',content:reply});
+      setQuickReplies(['Xem sản phẩm','Đặt hàng ngay','Tư vấn thêm']);
+    } catch(e){
+      hideTyping();
+      addBotMsg('Xin lỗi, có lỗi kết nối. Vui lòng gọi **1800 6868** hoặc thử lại sau!');
+      setQuickReplies(['Gọi 1800 6868','Xem sản phẩm']);
+    }
+    }
+  }
+}
+
+// ════════════════════════════════════════
+//  ADMIN
+// ════════════════════════════════════════
+function admNav(page,el){
+  document.querySelectorAll('.adm-nav-item').forEach(i=>i.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.a-page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('ap-'+page).classList.add('active');
+  const titles={dashboard:'📊 Dashboard',ai:'🤖 AI Analytics',orders:'📦 Quản lý đơn hàng',products:'🛍️ Quản lý sản phẩm',customers:'👥 Khách hàng',inventory:'🏭 Kho hàng',chattraining:'💬 Đào tạo Chatbot',settings:'⚙️ Cài đặt'};
+  document.getElementById('admPageTitle').textContent=titles[page]||page;
+}
+
+function renderAdmin(){
+  renderRevenueChart();
+  renderAdminTables();
+  renderAIPanel();
+  renderChatTraining();
+}
+
+function renderRevenueChart(){
+  const el=document.getElementById('revenueChart');if(!el)return;
+  const data=[180,210,195,240,280,265,310,295,330,285,360,420];
+  const months=['T4','T5','T6','T7','T8','T9','T10','T11','T12','T1','T2','T3'];
+  const max=Math.max(...data);
+  el.innerHTML=data.map((v,i)=>`<div class="bar-col"><div class="bar-val" style="font-size:8px;color:var(--adm-text-2)">${v}M</div><div class="bar primary" style="height:${(v/max)*140}px" title="${months[i]}: ${v}M₫"></div><div class="bar-lbl">${months[i]}</div></div>`).join('');
+}
+
+function renderAdminTables(){
+  // Recent orders for dashboard
+  const ro=document.getElementById('recentOrders');
+  if(ro) ro.innerHTML=ORDERS_DATA.slice(0,5).map(o=>`<tr>
+    <td><strong>${o.id}</strong></td>
+    <td>${o.name}</td>
+    <td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${o.product}</td>
+    <td><strong style="color:var(--primary)">${fmt(o.total)}</strong></td>
+    <td><span class="status-badge st-${o.status}">${{pending:'Chờ xử lý',processing:'Đang xử lý',shipped:'Đang giao',done:'Hoàn thành',cancelled:'Đã hủy'}[o.status]}</span></td>
+    <td><div class="tbl-action"><div class="ta-btn" title="Xem">👁️</div><div class="ta-btn" title="Sửa">✏️</div></div></td>
+  </tr>`).join('');
+
+  // Full orders table
+  const ot=document.getElementById('ordersTable');
+  if(ot) ot.innerHTML=ORDERS_DATA.map(o=>`<tr>
+    <td><strong>${o.id}</strong></td><td>${o.name}</td><td>${o.phone}</td>
+    <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${o.product}</td>
+    <td><strong style="color:var(--primary)">${fmt(o.total)}</strong></td>
+    <td>${o.date}</td>
+    <td><span class="status-badge st-${o.status}">${{pending:'Chờ xử lý',processing:'Đang xử lý',shipped:'Đang giao',done:'Hoàn thành',cancelled:'Đã hủy'}[o.status]}</span></td>
+    <td><div class="tbl-action"><div class="ta-btn">👁️</div><div class="ta-btn">✏️</div><div class="ta-btn red">🗑️</div></div></td>
+  </tr>`).join('');
+
+  // Products table
+  const pt=document.getElementById('productsTable');
+  if(pt) pt.innerHTML=PRODS.map(p=>`<tr>
+    <td><div class="prod-cell"><img src="${p.img}"><div class="prod-cell-info"><div class="prod-cell-name">${p.name}</div><div class="prod-cell-brand">${p.brand}</div></div></div></td>
+    <td>${{ban:'Bàn',ghe:'Ghế',sofa:'Sofa',tu:'Tủ & Kệ'}[p.cat]}</td>
+    <td><strong>${fmt(p.price)}</strong>${p.old?`<br><span style="font-size:10px;color:var(--adm-text-2);text-decoration:line-through">${fmt(p.old)}</span>`:''}</td>
+    <td><span class="status-badge ${p.stock<=5?'st-low':p.stock<=10?'st-low':'st-instock'}">${p.stock} sp</span></td>
+    <td><strong style="color:var(--green)">${p.sold}</strong></td>
+    <td>${'★'.repeat(p.stars)} <span style="font-size:10px;color:var(--adm-text-2)">(${p.reviews})</span></td>
+    <td><span class="status-badge st-instock">Đang bán</span></td>
+    <td><div class="tbl-action"><div class="ta-btn">✏️</div><div class="ta-btn">📋</div><div class="ta-btn red">🗑️</div></div></td>
+  </tr>`).join('');
+
+  // Customers table
+  const ct=document.getElementById('customersTable');
+  if(ct) ct.innerHTML=CUSTOMERS_DATA.map(c=>`<tr>
+    <td><strong>${c.name}</strong></td><td>${c.phone}</td><td>${c.email}</td>
+    <td style="text-align:center"><strong>${c.orders}</strong></td>
+    <td><strong style="color:var(--primary)">${fmt(c.total)}</strong></td>
+    <td>${c.last}</td>
+    <td><span class="status-badge ${c.tier==='VIP'?'st-done':c.tier==='Gold'?'st-processing':c.tier==='Silver'?'st-shipped':'st-pending'}">${c.tier}</span></td>
+    <td><div class="tbl-action"><div class="ta-btn">👁️</div><div class="ta-btn">✉️</div></div></td>
+  </tr>`).join('');
+
+  // Inventory
+  const inv=document.getElementById('inventoryTable');
+  if(inv) inv.innerHTML=PRODS.map(p=>`<tr>
+    <td><div class="prod-cell"><img src="${p.img}"><div class="prod-cell-info"><div class="prod-cell-name">${p.name}</div></div></div></td>
+    <td>${{ban:'Bàn',ghe:'Ghế',sofa:'Sofa',tu:'Tủ & Kệ'}[p.cat]}</td>
+    <td><strong>${p.stock}</strong></td>
+    <td>${p.sold}</td>
+    <td>10</td>
+    <td><span class="status-badge ${p.stock<=3?'st-out':p.stock<=8?'st-low':'st-instock'}">${p.stock<=3?'⚠️ Sắp hết':p.stock<=8?'Tồn thấp':'Đủ hàng'}</span></td>
+    <td><div class="tbl-action"><button class="adm-btn primary" style="padding:4px 10px;font-size:10px">Nhập kho</button></div></td>
+  </tr>`).join('');
+}
+
+function filterOrders(status){
+  const filtered=status==='all'?ORDERS_DATA:ORDERS_DATA.filter(o=>o.status===status);
+  const ot=document.getElementById('ordersTable');
+  if(ot) ot.innerHTML=filtered.map(o=>`<tr>
+    <td><strong>${o.id}</strong></td><td>${o.name}</td><td>${o.phone}</td>
+    <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${o.product}</td>
+    <td><strong style="color:var(--primary)">${fmt(o.total)}</strong></td>
+    <td>${o.date}</td>
+    <td><span class="status-badge st-${o.status}">${{pending:'Chờ xử lý',processing:'Đang xử lý',shipped:'Đang giao',done:'Hoàn thành',cancelled:'Đã hủy'}[o.status]}</span></td>
+    <td><div class="tbl-action"><div class="ta-btn">👁️</div><div class="ta-btn">✏️</div><div class="ta-btn red">🗑️</div></div></td>
+  </tr>`).join('');
+  showToastAdm(`Đã lọc: ${filtered.length} đơn hàng`,'🔍');
+}
+
+// ════════════════════════════════════════
+//  AI ADMIN PANEL
+// ════════════════════════════════════════
+function renderAIPanel(){
+  const body=document.getElementById('aiBody');
+  if(!body)return;
+  body.innerHTML='';
+  const sugs=document.getElementById('aiSugs');
+
+  addAIMsg('system','Xin chào! Tôi là **NORDA Intelligence** 🤖 — AI phân tích kinh doanh được đào tạo chuyên biệt cho cửa hàng nội thất văn phòng của bạn.\n\nTôi có thể giúp:\n• Phân tích doanh thu & xu hướng\n• Dự báo tồn kho\n• Gợi ý chiến lược marketing\n• Tối ưu giá bán & khuyến mãi\n\nHãy hỏi tôi bất cứ điều gì về kinh doanh!');
+
+  if(sugs) sugs.innerHTML=`
+    <button class="ai-sug" onclick="askAI('Phân tích doanh thu tháng 3 và xu hướng')">📊 Phân tích doanh thu T3</button>
+    <button class="ai-sug" onclick="askAI('Sản phẩm nào nên nhập thêm tồn kho?')">📦 Tư vấn tồn kho</button>
+    <button class="ai-sug" onclick="askAI('Gợi ý chiến lược marketing tháng tới')">📣 Chiến lược marketing</button>
+    <button class="ai-sug" onclick="askAI('Tối ưu giá bán để tăng doanh thu')">💰 Tối ưu giá bán</button>
+    <button class="ai-sug" onclick="askAI('Phân tích hành vi khách hàng và RFM')">👥 Phân tích khách hàng</button>`;
+}
+
+function addAIMsg(role, text){
+  const body=document.getElementById('aiBody');if(!body)return;
+  const div=document.createElement('div');
+  div.className=`ai-msg ${role}`;
+  const formatted=formatBotMsg(text);
+  div.innerHTML=`<div class="ai-msg-av">${role==='system'?'🤖':'👨‍💼'}</div><div class="ai-msg-content">${formatted}</div>`;
+  body.appendChild(div);
+  body.scrollTop=body.scrollHeight;
+}
+
+async function sendAI(){
+  const inp=document.getElementById('aiInp');
+  const msg=inp.value.trim();
+  if(!msg)return;
+  inp.value='';
+  askAI(msg);
+}
+
+async function askAI(msg){
+  addAIMsg('user',msg);
+  aiHistory.push({role:'user',content:msg});
+  const body=document.getElementById('aiBody');
+  const thinking=document.createElement('div');
+  thinking.className='ai-thinking';thinking.id='aiThinking';
+  thinking.innerHTML='<span></span><span></span><span></span>';
+  body.appendChild(thinking);body.scrollTop=body.scrollHeight;
+
+  const sysPrompt=`Bạn là AI Business Analyst của NORDA Interior — cửa hàng nội thất văn phòng cao cấp tại Việt Nam.
+
+DỮ LIỆU KINH DOANH THÁNG 3/2025:
+- Doanh thu: 2.4 tỷ ₫ (+18.2% vs T2)
+- Số đơn hàng: 347 (+12.5%)
+- Lượt truy cập: 18,600 (-3.1%)
+- Tỷ lệ chuyển đổi: 3.8% (+0.5%)
+- Sản phẩm bán chạy: Ghế Ergo Pro X (389 sp), Bàn Module (567 sp), Ghế Mesh Air (334 sp)
+- Cảnh báo tồn kho thấp: Sofa L-Shape (3 sp), Ghế CEO Leather (6 sp), Bàn họp Conference (5 sp)
+- Danh mục doanh thu: Bàn 38%, Ghế 28%, Sofa 20%, Tủ 14%
+- Tổng khách hàng: 12,456 · Khách VIP: 3,891 · Giá trị TB/khách: 8.4M₫
+
+Hãy phân tích chuyên sâu, đưa ra insights cụ thể và actionable. Trả lời bằng tiếng Việt, rõ ràng, có số liệu cụ thể.`;
+
+  try {
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-5',
+        max_tokens:800,
+        system:sysPrompt,
+        messages:aiHistory.slice(-10)
+      })
+    });
+    const data=await resp.json();
+    document.getElementById('aiThinking')?.remove();
+    const reply=data.content?.[0]?.text||'Không thể kết nối AI lúc này.';
+    addAIMsg('system',reply);
+    aiHistory.push({role:'assistant',content:reply});
+  } catch(e){
+    document.getElementById('aiThinking')?.remove();
+    addAIMsg('system','⚠️ Không thể kết nối API. Vui lòng thử lại.');
+  }
+}
+
+// ════════════════════════════════════════
+//  CHAT TRAINING
+// ════════════════════════════════════════
+function renderChatTraining(){
+  const el=document.getElementById('chatScripts');
+  if(!el)return;
+  el.innerHTML=CHAT_SCRIPTS.slice(0,5).map((s,i)=>`
+    <div style="background:rgba(255,255,255,.04);border:1px solid var(--adm-border);border-radius:var(--r-sm);padding:12px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+        <div style="flex:1">
+          <div style="font-size:11px;color:var(--purple);font-weight:600;margin-bottom:4px">Từ khóa trigger:</div>
+          <div style="font-size:11px;background:rgba(124,58,237,.15);color:#A78BFA;padding:3px 8px;border-radius:4px;display:inline-block">${s.trigger.replace(/\|/g,' · ')}</div>
+          <div style="font-size:11px;color:var(--adm-text-2);margin-top:6px;line-height:1.5">${s.response.substring(0,80)}...</div>
+        </div>
+        <div class="tbl-action"><div class="ta-btn">✏️</div><div class="ta-btn red">🗑️</div></div>
+      </div>
+    </div>`).join('');
+
+  // Test chat
+  const tb=document.getElementById('testChatBody');
+  if(tb){
+    tb.innerHTML='';
+    const div=document.createElement('div');
+    div.style.cssText='padding:12px 16px;font-size:12px;color:var(--adm-text-2);display:flex;align-items:center;gap:8px';
+    div.innerHTML='<span>🤖</span><span>Nhập câu hỏi để kiểm thử chatbot đang chạy...</span>';
+    tb.appendChild(div);
+  }
+}
+
+function addChatScript(){showToastAdm('Mở form thêm kịch bản mới...','📝');}
+
+async function testChat(){
+  const inp=document.getElementById('testChatInp');
+  const msg=inp.value.trim();if(!msg)return;
+  inp.value='';
+  const body=document.getElementById('testChatBody');
+  const uDiv=document.createElement('div');
+  uDiv.style.cssText='padding:10px 16px;font-size:12px;display:flex;justify-content:flex-end';
+  uDiv.innerHTML=`<div style="background:var(--primary);color:white;padding:7px 12px;border-radius:12px;max-width:220px">${msg}</div>`;
+  body.appendChild(uDiv);
+
+  const lower=msg.toLowerCase();
+  const match=CHAT_SCRIPTS.find(s=>s.trigger.split('|').some(t=>lower.includes(t)));
+  setTimeout(()=>{
+    const bDiv=document.createElement('div');
+    bDiv.style.cssText='padding:10px 16px;font-size:12px;display:flex;gap:8px;align-items:flex-start';
+    const reply=match?match.response.substring(0,150)+'...':'Câu hỏi này sẽ được xử lý bởi AI Claude Sonnet.';
+    bDiv.innerHTML=`<div style="width:24px;height:24px;border-radius:50%;background:var(--purple);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0">🤖</div><div style="background:rgba(255,255,255,.08);padding:8px 12px;border-radius:12px;color:var(--adm-text);max-width:240px;line-height:1.5">${match?'[Script khớp] ':'[AI xử lý] '}${reply}</div>`;
+    body.appendChild(bDiv);body.scrollTop=body.scrollHeight;
+  },600);
+  body.scrollTop=body.scrollHeight;
+}
+
+// ════════════════════════════════════════
+//  TOAST
+// ════════════════════════════════════════
+let toastTimer;
+function showToast(msg,ic=''){
+  clearTimeout(toastTimer);
+  const t=document.getElementById('toast');
+  document.getElementById('toastIc').textContent=ic;
+  document.getElementById('toastTxt').textContent=msg;
+  t.classList.add('show');
+  toastTimer=setTimeout(()=>t.classList.remove('show'),3000);
+}
+function showToastAdm(msg,ic='✅'){showToast(msg,ic);}
+
+// Mobile admin drawer (simple)
+function toggleAdmDrawer(){
+  const sb=document.getElementById('admSidebar');
+  if(sb){
+    sb.classList.toggle('mobile-open');
+    document.body.style.overflow=sb.classList.contains('mobile-open')?'hidden':'';
+  }
+}
+
+// ════════════════════════════════════════
+//  DUAL SCREEN — Preview Receiver
+// ════════════════════════════════════════
+const isPreviewMode = new URLSearchParams(window.location.search).get('mode') === 'preview';
+
+function initPreviewMode(){
+  if(!isPreviewMode) return;
+
+  // Hide mode toggle & chat in preview mode
+  const mt=document.getElementById('modeToggle');
+  if(mt)mt.style.display='none';
+
+  // Add LIVE indicator
+  const liveBar=document.createElement('div');
+  liveBar.id='liveBar';
+  liveBar.style.cssText='position:fixed;top:0;left:0;right:0;z-index:10000;background:linear-gradient(135deg,#0F172A,#1E293B);color:white;padding:6px 16px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-family:"Be Vietnam Pro",sans-serif;box-shadow:0 2px 12px rgba(0,0,0,.3)';
+  liveBar.innerHTML=`
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="display:flex;align-items:center;gap:6px">
+        <span id="liveDot" style="width:10px;height:10px;border-radius:50%;background:#22C55E;animation:pulse 1.5s ease-in-out infinite"></span>
+        <strong>LIVE PREVIEW</strong>
+      </div>
+      <span style="color:#94A3B8">|</span>
+      <span style="color:#94A3B8" id="liveStatus">Đang kết nối với Admin...</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <span id="liveTheme" style="padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.1);font-size:10px">Theme: Walnut</span>
+      <span id="livePage" style="padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.1);font-size:10px">Trang: Home</span>
+    </div>`;
+  document.body.prepend(liveBar);
+  document.body.style.paddingTop='38px';
+
+  // Listen for sync events
+  NordaSync.on('navigate', (msg)=>{
+    sNav(msg.page, msg.data);
+    updateLiveInfo('page', msg.page);
+  });
+
+  NordaSync.on('theme-change', (msg)=>{
+    if(typeof applyTheme==='function') applyTheme(msg.theme);
+    updateLiveInfo('theme', msg.theme);
+  });
+
+  NordaSync.on('highlight-product', (msg)=>{
+    // Navigate to product detail and add glow effect
+    sNav('detail', msg.productId);
+    setTimeout(()=>{
+      const el=document.querySelector('.detail-wrap');
+      if(el){
+        el.style.transition='box-shadow .3s';
+        el.style.boxShadow='0 0 30px rgba(0,0,0,.2)';
+        setTimeout(()=>{el.style.boxShadow='';},2000);
+      }
+    },300);
+  });
+
+  NordaSync.on('highlight-bestsellers', ()=>{
+    sNav('home');
+    setTimeout(()=>{
+      document.querySelectorAll('.pc').forEach((card,i)=>{
+        setTimeout(()=>{
+          card.style.transition='all .4s';
+          card.style.transform='scale(1.03)';
+          card.style.boxShadow='0 0 20px rgba(0,0,0,.18)';
+          setTimeout(()=>{card.style.transform='';card.style.boxShadow='';},1500);
+        },i*150);
+      });
+    },400);
+  });
+
+  NordaSync.on('notification', (msg)=>{
+    showPreviewNotification(msg.message, msg.type);
+  });
+
+  NordaSync.on('product-update', ()=>{
+    // Re-render current page
+    const active=document.querySelector('.s-page.active');
+    if(active){
+      if(active.id==='sp-home')renderHome();
+      else if(active.id==='sp-products')renderShop();
+    }
+  });
+
+  NordaSync.on('peer-status', (data)=>{
+    const dot=document.getElementById('liveDot');
+    const status=document.getElementById('liveStatus');
+    if(data.alive){
+      if(dot)dot.style.background='#22C55E';
+      if(status){status.textContent='Admin kết nối';status.style.color='#22C55E';}
+    } else {
+      if(dot)dot.style.background='#EF4444';
+      if(status){status.textContent='Admin offline';status.style.color='#EF4444';}
+    }
+  });
+
+  NordaSync.on('peer-connected', ()=>{
+    const status=document.getElementById('liveStatus');
+    if(status){status.textContent='Admin kết nối';status.style.color='#22C55E';}
+  });
+}
+
+function updateLiveInfo(type, value){
+  if(type==='page'){
+    const el=document.getElementById('livePage');
+    const names={home:'Home',products:'Sản phẩm',detail:'Chi tiết SP',cart:'Giỏ hàng',checkout:'Checkout',about:'Về NORDA',contact:'Liên hệ',success:'Thành công'};
+    if(el)el.textContent='Trang: '+(names[value]||value);
+  }
+  if(type==='theme'){
+    const el=document.getElementById('liveTheme');
+    const names={walnut:'Walnut 🟤',midnight:'Midnight 🔵',sage:'Sage 🌿'};
+    if(el)el.textContent='Theme: '+(names[value]||value);
+  }
+}
+
+function showPreviewNotification(message, type){
+  const existing=document.getElementById('previewNotif');
+  if(existing)existing.remove();
+
+  const colors={success:'linear-gradient(135deg,#22C55E,#16A34A)',info:'linear-gradient(135deg,#3B82F6,#2563EB)',warning:'linear-gradient(135deg,#F59E0B,#D97706)'};
+  const div=document.createElement('div');
+  div.id='previewNotif';
+  div.style.cssText=`position:fixed;top:${isPreviewMode?'50':'12'}px;left:50%;transform:translateX(-50%) translateY(-20px);z-index:9999;padding:14px 28px;border-radius:12px;color:white;font-size:15px;font-weight:600;font-family:var(--font-body);box-shadow:0 8px 32px rgba(0,0,0,.25);background:${colors[type]||colors.info};opacity:0;transition:all .4s cubic-bezier(.4,0,.2,1);white-space:nowrap`;
+  div.textContent=message;
+  document.body.appendChild(div);
+
+  requestAnimationFrame(()=>{
+    div.style.opacity='1';
+    div.style.transform='translateX(-50%) translateY(0)';
+  });
+
+  setTimeout(()=>{
+    div.style.opacity='0';
+    div.style.transform='translateX(-50%) translateY(-20px)';
+    setTimeout(()=>div.remove(),400);
+  },4000);
+}
+
+// ════════════════════════════════════════
+//  AUTH MODAL
+// ════════════════════════════════════════
+let currentUser = JSON.parse(localStorage.getItem('norda_user')||'null');
+
+function openAuthModal(){
+  if(currentUser){showUserMenu();return;}
+  const m=document.getElementById('authModal');
+  m.style.display='flex';
+  switchAuthTab('login');
+}
+function closeAuthModal(){document.getElementById('authModal').style.display='none';}
+function switchAuthTab(tab){
+  document.getElementById('authLoginForm').style.display=tab==='login'?'block':'none';
+  document.getElementById('authRegisterForm').style.display=tab==='register'?'block':'none';
+  document.getElementById('tabLogin').style.background=tab==='login'?'var(--white)':'transparent';
+  document.getElementById('tabLogin').style.color=tab==='login'?'var(--text)':'var(--text-3)';
+  document.getElementById('tabLogin').style.boxShadow=tab==='login'?'0 1px 3px rgba(0,0,0,.1)':'none';
+  document.getElementById('tabRegister').style.background=tab==='register'?'var(--white)':'transparent';
+  document.getElementById('tabRegister').style.color=tab==='register'?'var(--text)':'var(--text-3)';
+  document.getElementById('tabRegister').style.boxShadow=tab==='register'?'0 1px 3px rgba(0,0,0,.1)':'none';
+  document.getElementById('authTitle').textContent=tab==='login'?'Đăng nhập':'Tạo tài khoản';
+}
+function handleLogin(){
+  const email=document.getElementById('loginEmail').value.trim();
+  const pass=document.getElementById('loginPass').value;
+  if(!email||!pass){showToast('Vui lòng điền đầy đủ thông tin','⚠️');return;}
+  // Demo login
+  if(email==='admin@norda.vn'&&pass==='Admin@123456'){
+    currentUser={name:'Admin NORDA',email,role:'admin'};
+    localStorage.setItem('norda_user',JSON.stringify(currentUser));
+    updateAuthUI();closeAuthModal();
+    showToast('Đăng nhập thành công!','✅');
+  } else if(email==='demo@norda.vn'&&pass==='Demo@123456'){
+    currentUser={name:'Khách Demo',email,role:'customer'};
+    localStorage.setItem('norda_user',JSON.stringify(currentUser));
+    updateAuthUI();closeAuthModal();
+    showToast('Đăng nhập thành công!','✅');
+  } else {
+    // Try backend if available
+    if(window.NordaAPI){
+      window.NordaAPI.Auth.login(email,pass).then(user=>{
+        currentUser=user;localStorage.setItem('norda_user',JSON.stringify(user));
+        updateAuthUI();closeAuthModal();showToast('Đăng nhập thành công!','✅');
+      }).catch(()=>showToast('Email hoặc mật khẩu không đúng','❌'));
+    } else {
+      showToast('Email hoặc mật khẩu không đúng','❌');
+    }
+  }
+}
+function handleRegister(){
+  const name=document.getElementById('regName').value.trim();
+  const email=document.getElementById('regEmail').value.trim();
+  const phone=document.getElementById('regPhone').value.trim();
+  const pass=document.getElementById('regPass').value;
+  if(!name||!email||!pass){showToast('Vui lòng điền đầy đủ thông tin','⚠️');return;}
+  if(pass.length<6){showToast('Mật khẩu tối thiểu 6 ký tự','⚠️');return;}
+  // Demo register
+  currentUser={name,email,phone,role:'customer'};
+  localStorage.setItem('norda_user',JSON.stringify(currentUser));
+  updateAuthUI();closeAuthModal();
+  showToast('Đăng ký thành công! Chào mừng '+name,'🎉');
+}
+function handleLogout(){
+  currentUser=null;
+  localStorage.removeItem('norda_user');
+  updateAuthUI();
+  showToast('Đã đăng xuất','👋');
+}
+function updateAuthUI(){
+  const link=document.querySelector('.topbar-right a:last-child');
+  if(!link)return;
+  if(currentUser){
+    link.innerHTML=`<span style="display:inline-flex;align-items:center;gap:5px">👤 ${currentUser.name.split(' ').pop()} ▾</span>`;
+    link.onclick=(e)=>{e.preventDefault();showUserMenu();};
+  } else {
+    link.textContent='Đăng nhập';
+    link.onclick=(e)=>{e.preventDefault();openAuthModal();};
+  }
+}
+function showUserMenu(){
+  let menu=document.getElementById('userDropdown');
+  if(menu){menu.remove();return;}
+  menu=document.createElement('div');
+  menu.id='userDropdown';
+  menu.style.cssText='position:fixed;top:32px;right:20px;z-index:9000;background:var(--white);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow-md);min-width:200px;padding:6px 0;animation:fadeUp .2s ease';
+  menu.innerHTML=`
+    <div style="padding:12px 16px;border-bottom:1px solid var(--border)">
+      <div style="font-weight:600;font-size:13px">${currentUser.name}</div>
+      <div style="font-size:11px;color:var(--text-3)">${currentUser.email}</div>
+    </div>
+    <a href="#" onclick="sNav('cart');document.getElementById('userDropdown')?.remove()" style="display:flex;align-items:center;gap:8px;padding:10px 16px;font-size:12px;color:var(--text-2);transition:background .15s" onmouseover="this.style.background='var(--gray-1)'" onmouseout="this.style.background=''">🛒 Giỏ hàng</a>
+    <a href="#" style="display:flex;align-items:center;gap:8px;padding:10px 16px;font-size:12px;color:var(--text-2);transition:background .15s" onmouseover="this.style.background='var(--gray-1)'" onmouseout="this.style.background=''">📦 Đơn hàng của tôi</a>
+    <a href="#" style="display:flex;align-items:center;gap:8px;padding:10px 16px;font-size:12px;color:var(--text-2);transition:background .15s" onmouseover="this.style.background='var(--gray-1)'" onmouseout="this.style.background=''">♥ Yêu thích</a>
+    <a href="#" style="display:flex;align-items:center;gap:8px;padding:10px 16px;font-size:12px;color:var(--text-2);transition:background .15s" onmouseover="this.style.background='var(--gray-1)'" onmouseout="this.style.background=''">⚙️ Cài đặt</a>
+    <div style="border-top:1px solid var(--border);margin-top:4px;padding-top:4px">
+      <a href="#" onclick="handleLogout();document.getElementById('userDropdown')?.remove()" style="display:flex;align-items:center;gap:8px;padding:10px 16px;font-size:12px;color:var(--red);transition:background .15s" onmouseover="this.style.background='var(--red-l)'" onmouseout="this.style.background=''">🚪 Đăng xuất</a>
+    </div>`;
+  document.body.appendChild(menu);
+  setTimeout(()=>document.addEventListener('click',function rm(e){if(!menu.contains(e.target)){menu.remove();document.removeEventListener('click',rm);}},{once:false}),100);
+}
+
+// ════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════
+sNav('home');
+updateAuthUI();
+if(isPreviewMode) initPreviewMode();
+// Chỉ hiện nút Admin khi có ?admin trong URL
+if(new URLSearchParams(window.location.search).has('admin')){
+  const mt=document.getElementById('modeToggle');
+  if(mt) mt.style.display='flex';
+}
+// PWA Service Worker
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(()=>{});}
+</script>
+<!-- External JS modules -->
+<script src="js/themes.js"></script>
+<!-- Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/store.js"></script>
+
+</body>
+</html>

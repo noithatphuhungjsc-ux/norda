@@ -1,0 +1,76 @@
+{
+  "requestId": "vis_1778016038593_c03cd57d",
+  "slug": "norda-executive-ban-giam-doc-chu-l-go-oc-cho-200cm-kem-tu-trang-tri",
+  "sku": "NRD-BAN-2026-1567",
+  "name": "NORDA Executive Bàn Giám Đốc Chữ L Gỗ Óc Chó 200cm Kèm Tủ Trang Trí",
+  "brand": "NORDA Executive",
+  "category": "ban",
+  "categorySlug": "ban-lam-viec",
+  "price": 48000000,
+  "oldPrice": null,
+  "stock": 8,
+  "description": "Hệ bàn làm việc giám đốc chữ L hoàn chỉnh dành cho phòng điều hành rộng 25-35m². Bàn chính 200×90cm và bàn phụ 140×60cm làm từ gỗ óc chó tự nhiên xử lý dầu bảo vệ, kết hợp chân thép sơn tĩnh điện chống gỉ. Hệ tủ đứng 2m cao tích hợp kệ mở và tủ kính trưng bày hồ sơ, sách chuyên ngành. Bảo hành 5 năm toàn bộ kết cấu, giao lắp miễn phí.",
+  "shortDesc": "Bàn giám đốc chữ L gỗ óc chó nguyên khối 200cm kèm hệ tủ trang trí — định nghĩa không gian lãnh đạo đẳng cấp.",
+  "material": "Gỗ óc chó (walnut) tự nhiên nguyên tấm xử lý dầu bảo vệ + chân bàn thép carbon sơn tĩnh điện + tủ gỗ công nghiệp phủ veneer óc chó + kính cường lực 8mm",
+  "warranty": "5 năm",
+  "origin": "Việt Nam",
+  "weight": 185,
+  "dimensions": "Bàn chính: 200×90×75cm | Bàn phụ: 140×60×75cm | Tủ: 80×40×200cm",
+  "colors": [
+    {
+      "name": "Óc chó tự nhiên",
+      "hex": "#6B4F35"
+    },
+    {
+      "name": "Xám than chì",
+      "hex": "#3A3A38"
+    },
+    {
+      "name": "Trắng ngà",
+      "hex": "#F5F0E8"
+    }
+  ],
+  "sizes": [
+    "200×90cm (bàn chính)",
+    "Combo chữ L"
+  ],
+  "tags": [
+    "nội thất văn phòng",
+    "bàn giám đốc",
+    "bàn chữ L",
+    "gỗ óc chó",
+    "NORDA Executive",
+    "bàn làm việc cao cấp",
+    "tủ trang trí văn phòng",
+    "phòng giám đốc Scandinavian"
+  ],
+  "metaTitle": "Bàn GĐ Chữ L Óc Chó 200cm | NORDA — Đẳng cấp lãnh đạo",
+  "metaDesc": "Bàn giám đốc chữ L gỗ óc chó 200×90cm kèm hệ tủ trang trí 2m. Bảo hành 5 năm, giao lắp miễn phí HCM/HN. Không gian điều hành Scandinavian từ 48 triệu.",
+  "badge": "hot",
+  "images": [
+    "01-main.jpg"
+  ],
+  "main_image": "01-main.jpg",
+  "ai": {
+    "mode": "vision",
+    "content_by": "claude-sonnet-4-5",
+    "content_at": "2026-05-05T21:21:02.669Z",
+    "hint": "",
+    "vision_observations": "Phân khúc: ban-giam-doc | Tier: premium | Lý do định giá: Hệ bàn combo chữ L hoàn chỉnh với gỗ óc chó tự nhiên nguyên tấm (multiplier 1.5), kích thước XL 200cm (multiplier 1.5), kèm hệ tủ đứng tích hợp cao 2m với kính cường lực và kệ mở thiết kế phức tạp. Tổng diện tích mặt bàn ~3.24m² phù hợp phòng GĐ 25-35m². Định giá 48.000.000₫ nằm giữa khoảng premium (28-65 triệu) của ban-giam-doc, phản ánh chất liệu cao cấp và tính hoàn chỉnh của bộ sản phẩm (bàn + tủ trang trí tích hợp).",
+    "claude_usage": {
+      "input_tokens": 6133,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 1349,
+      "service_tier": "standard",
+      "inference_geo": "not_available"
+    }
+  },
+  "status": "published",
+  "auto_publish": true,
+  "published_at": "2026-05-05T21:21:02.669Z"
+}

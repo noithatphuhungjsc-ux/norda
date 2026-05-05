@@ -1,0 +1,56 @@
+{
+  "requestId": "vis_1778017498270_1dacf3c6",
+  "slug": "ban-giam-doc-go-oc-cho-180x90cm",
+  "sku": "NRD-BAN-2026-9920",
+  "name": "Bàn giám đốc gỗ óc chó 180x90cm",
+  "brand": "NORDA Executive",
+  "category": "ban",
+  "categorySlug": "ban-lam-viec",
+  "price": 28000000,
+  "oldPrice": null,
+  "stock": 15,
+  "description": "Bàn giám đốc gỗ óc chó tự nhiên 180x90cm mang lại sự sang trọng dành cho lãnh đạo. Bề mặt rộng rãi giúp bố trí laptop và tài liệu dễ dàng, trong khi chất liệu gỗ óc chó bền bỉ tạo khác biệt cho không gian làm việc. Bảo hành 5 năm, khẳng định sự tin cậy và bền vững.",
+  "shortDesc": "Bàn giám đốc gỗ óc chó tự nhiên 180x90cm — khẳng định đẳng cấp lãnh đạo doanh nghiệp.",
+  "material": "Gỗ óc chó nguyên tấm xử lý dầu tự nhiên + chân thép sơn tĩnh điện",
+  "warranty": "5 năm",
+  "origin": "Việt Nam",
+  "weight": 60,
+  "dimensions": "180x90x75 cm",
+  "colors": [
+    {
+      "name": "Nâu gỗ",
+      "hex": "#6B4F35"
+    },
+    {
+      "name": "Đen",
+      "hex": "#1C1C1A"
+    }
+  ],
+  "sizes": [
+    "180x90"
+  ],
+  "tags": [
+    "nội thất văn phòng",
+    "bàn",
+    "gỗ óc chó",
+    "NORDA",
+    "đẳng cấp lãnh đạo"
+  ],
+  "metaTitle": "Bàn GĐ Walnut 180x90cm | NORDA — Đẳng cấp lãnh đạo",
+  "metaDesc": "Bàn giám đốc gỗ óc chó tự nhiên 180x90cm. Bảo hành 5 năm, giao lắp miễn phí HCM/HN. Thể hiện phong cách Scandinavia từ 28 triệu.",
+  "badge": null,
+  "images": [
+    "01-main.jpg"
+  ],
+  "main_image": "01-main.jpg",
+  "ai": {
+    "mode": "vision",
+    "content_by": "claude-sonnet-4-5",
+    "content_at": "2026-05-05T21:45:10.280Z",
+    "hint": "",
+    "vision_observations": "Phân khúc: ban-giam-doc | Tier: premium | Lý do định giá: Chất liệu gỗ óc chó tự nhiên và kích thước lớn 180x90cm tạo giá trị cao."
+  },
+  "status": "published",
+  "auto_publish": true,
+  "published_at": "2026-05-05T21:45:10.280Z"
+}

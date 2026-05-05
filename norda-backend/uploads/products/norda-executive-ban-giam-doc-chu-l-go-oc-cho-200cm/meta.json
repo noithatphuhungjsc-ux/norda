@@ -1,0 +1,75 @@
+{
+  "requestId": "vis_1778016167368_2bfb6df6",
+  "slug": "norda-executive-ban-giam-doc-chu-l-go-oc-cho-200cm",
+  "sku": "NRD-BAN-2026-3390",
+  "name": "NORDA Executive Bàn Giám Đốc Chữ L Gỗ Óc Chó 200cm",
+  "brand": "NORDA Executive",
+  "category": "ban",
+  "categorySlug": "ban-lam-viec",
+  "price": 48000000,
+  "oldPrice": null,
+  "stock": 8,
+  "description": "Bàn giám đốc cao cấp dành cho CEO và C-level, thiết kế chữ L tối ưu không gian làm việc. Mặt bàn gỗ óc chó (walnut) nguyên tấm xử lý dầu tự nhiên kết hợp thân tủ sơn tĩnh điện xám graphite, kích thước 200×180cm phù hợp phòng giám đốc 25-30m². Hệ tủ kệ gỗ tích hợp 5 tầng lưu trữ hồ sơ, sách chuyên ngành và vật dụng cá nhân. Bảo hành 5 năm, chứng nhận ISO 9001:2015, giao lắp miễn phí HCM/HN.",
+  "shortDesc": "Bàn giám đốc chữ L gỗ óc chó nguyên tấm 200cm với hệ tủ tích hợp — định nghĩa không gian lãnh đạo hiện đại.",
+  "material": "Mặt bàn gỗ óc chó (walnut) nguyên tấm xử lý dầu tự nhiên, thân tủ MDF phủ sơn tĩnh điện xám graphite, chân thép sơn tĩnh điện",
+  "warranty": "5 năm",
+  "origin": "Việt Nam",
+  "weight": 95,
+  "dimensions": "200x180x75 cm (mặt bàn chính) + tủ kệ 120x40x180 cm",
+  "colors": [
+    {
+      "name": "Óc chó tự nhiên",
+      "hex": "#6B4F35"
+    },
+    {
+      "name": "Xám graphite",
+      "hex": "#3C3C3A"
+    },
+    {
+      "name": "Trắng off-white",
+      "hex": "#F5F0E8"
+    }
+  ],
+  "sizes": [
+    "200x180x75 cm"
+  ],
+  "tags": [
+    "nội thất văn phòng",
+    "bàn giám đốc",
+    "NORDA",
+    "gỗ óc chó",
+    "bàn chữ L",
+    "bàn giám đốc cao cấp",
+    "thiết kế Scandinavian",
+    "nội thất Bắc Âu"
+  ],
+  "metaTitle": "Bàn GĐ Chữ L Óc Chó 200cm | NORDA — Đẳng cấp CEO",
+  "metaDesc": "Bàn giám đốc chữ L gỗ óc chó nguyên tấm 200×180cm với hệ tủ tích hợp. Bảo hành 5 năm, giao lắp miễn phí HCM/HN. Định nghĩa không gian lãnh đạo từ 48 triệu.",
+  "badge": "hot",
+  "images": [
+    "01-main.jpg"
+  ],
+  "main_image": "01-main.jpg",
+  "ai": {
+    "mode": "vision",
+    "content_by": "claude-sonnet-4-5",
+    "content_at": "2026-05-05T21:23:09.906Z",
+    "hint": "",
+    "vision_observations": "Phân khúc: ban-giam-doc | Tier: premium | Lý do định giá: Gỗ óc chó nguyên tấm cao cấp (multiplier 1.5x), thiết kế chữ L phức tạp với hệ tủ kệ tích hợp 5 tầng, kích thước XL 200×180cm phù hợp phòng GĐ rộng (multiplier large 1.25x). Tổng hợp chất liệu + kích cỡ + độ phức tạp → premium tier trong khoảng 28-65 triệu, chọn 48 triệu phù hợp với đặc điểm nhìn thấy (walnut nguyên tấm + thiết kế tích hợp cao cấp nhưng không phải siêu xa xỉ như mẫu 60+ triệu)",
+    "claude_usage": {
+      "input_tokens": 6133,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 1286,
+      "service_tier": "standard",
+      "inference_geo": "not_available"
+    }
+  },
+  "status": "published",
+  "auto_publish": true,
+  "published_at": "2026-05-05T21:23:09.906Z"
+}

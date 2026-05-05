@@ -1,0 +1,71 @@
+{
+  "requestId": "vis_1778013611213_01d25f6d",
+  "slug": "norda-executive-ban-giam-doc-chu-l-mat-go-veneer-chan-thep-200x180cm",
+  "sku": "NRD-BAN-2024-0847",
+  "name": "NORDA Executive Bàn Giám Đốc Chữ L Mặt Gỗ Veneer Chân Thép 200x180cm",
+  "brand": "NORDA Executive",
+  "category": "ban",
+  "categorySlug": "ban-lam-viec",
+  "price": 32000000,
+  "oldPrice": null,
+  "stock": 12,
+  "description": "Khẳng định phong cách lãnh đạo hiện đại với thiết kế chữ L tối ưu không gian làm việc. Mặt bàn veneer xám than phủ melamine chống trầy xước, chân thép mạ crôm đường kính 50mm chịu tải 120kg, kích thước 200×180cm tạo 2 vùng làm việc riêng biệt cho giám đốc và khu tiếp khách. Bảo hành 5 năm theo tiêu chuẩn ISO 9001:2015, lắp đặt miễn phí tận nơi.",
+  "shortDesc": "Bàn giám đốc chữ L mặt veneer xám than chân thép mạ crôm — thiết kế hiện đại cho lãnh đạo doanh nghiệp năng động.",
+  "material": "Mặt bàn veneer tự nhiên phủ melamine chống trầy + gỗ MDF cốt chống ẩm 25mm + chân thép mạ crôm đường kính 50mm",
+  "warranty": "5 năm",
+  "origin": "Việt Nam",
+  "weight": 95,
+  "dimensions": "200x180x75 cm (mặt chính 200cm, mặt phụ 180cm)",
+  "colors": [
+    {
+      "name": "Xám Than",
+      "hex": "#4A4A48"
+    },
+    {
+      "name": "Trắng Sữa",
+      "hex": "#F5F0E8"
+    }
+  ],
+  "sizes": [
+    "200x180cm"
+  ],
+  "tags": [
+    "nội thất văn phòng",
+    "bàn giám đốc",
+    "bàn chữ L",
+    "NORDA Executive",
+    "veneer cao cấp",
+    "bàn giám đốc hiện đại",
+    "Hải Phòng",
+    "thiết kế Scandinavian"
+  ],
+  "metaTitle": "Bàn GĐ Chữ L Veneer 200x180cm | NORDA — Hiện đại",
+  "metaDesc": "Bàn giám đốc chữ L mặt veneer xám than chân thép mạ crôm 200×180cm. Bảo hành 5 năm, giao lắp miễn phí HCM/HN. Thiết kế hiện đại Scandinavian từ 32 triệu.",
+  "badge": "hot",
+  "images": [
+    "01-main.jpg"
+  ],
+  "main_image": "01-main.jpg",
+  "ai": {
+    "mode": "vision",
+    "content_by": "claude-sonnet-4-5",
+    "content_at": "2026-05-05T20:40:33.281Z",
+    "hint": "",
+    "vision_observations": "Phân khúc: ban-giam-doc | Tier: premium | Lý do định giá: Thiết kế chữ L phức tạp với kích thước XL (200×180cm), mặt veneer tự nhiên phủ melamine cao cấp, chân thép mạ crôm đường kính lớn 50mm, phù hợp phòng giám đốc rộng. Áp dụng hệ số sizeBracket.xl (1.5) và materialQuality cho veneer + thép. Giá nằm trong khoảng premium [28-65 triệu] của ban-giam-doc, làm tròn xuống 32.000.000₫.",
+    "claude_usage": {
+      "input_tokens": 6143,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 1114,
+      "service_tier": "standard",
+      "inference_geo": "not_available"
+    }
+  },
+  "status": "published",
+  "auto_publish": true,
+  "published_at": "2026-05-05T20:40:33.281Z"
+}

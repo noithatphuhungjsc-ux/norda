@@ -1,0 +1,75 @@
+{
+  "requestId": "vis_1778019245749_82574011",
+  "slug": "norda-workspace-cum-ban-lam-viec-modular-10-cho-ngoi-he-vach-ngan-140x70cm",
+  "sku": "NRD-BAN-2026-6524",
+  "name": "NORDA Workspace Cụm bàn làm việc modular 10 chỗ ngồi hệ vách ngăn 140x70cm",
+  "brand": "NORDA Workspace",
+  "category": "ban",
+  "categorySlug": "ban-lam-viec",
+  "price": 25000000,
+  "oldPrice": null,
+  "stock": 8,
+  "description": "Giải pháp workspace linh hoạt cho văn phòng hiện đại với cấu hình 10 vị trí làm việc độc lập. Mặt bàn MDF phủ melamine chống trầy 140×70cm/vị trí, vách ngăn vải dạ xám chống ồn cao 120cm tạo riêng tư tối ưu, chân thép sơn tĩnh điện ghi xám chịu tải 80kg/bàn, hệ quản lý dây cáp tích hợp. Phù hợp phòng mở 30-40m², lắp đặt nhanh không hàn. Bảo hành 5 năm kết cấu, tư vấn bố trí miễn phí.",
+  "shortDesc": "Cụm bàn modular 10 chỗ ngồi với hệ vách ngăn âm thanh — tối ưu không gian làm việc nhóm cho doanh nghiệp 20-50 nhân viên.",
+  "material": "Mặt bàn MDF 25mm phủ melamine chống trầy vân gỗ sồi tự nhiên + Vách ngăn vải dạ polyester chống cháy + Khung thép ống vuông 50×25mm sơn tĩnh điện ghi xám",
+  "warranty": "5 năm",
+  "origin": "Việt Nam",
+  "weight": 420,
+  "dimensions": "520x280x120 cm (cấu hình đầy đủ 10 chỗ)",
+  "colors": [
+    {
+      "name": "Gỗ sồi tự nhiên",
+      "hex": "#D4B896"
+    },
+    {
+      "name": "Xám trung tính",
+      "hex": "#A8A8A0"
+    },
+    {
+      "name": "Đen than",
+      "hex": "#2B2B2B"
+    }
+  ],
+  "sizes": [
+    "10 chỗ ngồi (140x70cm/vị trí)"
+  ],
+  "tags": [
+    "nội thất văn phòng",
+    "bàn cụm",
+    "NORDA Workspace",
+    "hệ modular",
+    "vách ngăn âm thanh",
+    "bàn nhân viên 10 chỗ",
+    "workspace linh hoạt",
+    "melamine chống trầy"
+  ],
+  "metaTitle": "Cụm bàn 10 chỗ vách ngăn 140cm | NORDA — Modular linh hoạt",
+  "metaDesc": "Cụm bàn làm việc 10 vị trí với vách ngăn âm thanh 120cm, mặt melamine chống trầy 140×70cm/bàn. Bảo hành 5 năm, tư vấn bố trí miễn phí. Giải pháp workspace từ 25 triệu.",
+  "badge": "hot",
+  "images": [
+    "01-main.jpg"
+  ],
+  "main_image": "01-main.jpg",
+  "ai": {
+    "mode": "vision",
+    "content_by": "claude-sonnet-4-5",
+    "content_at": "2026-05-05T22:14:34.493Z",
+    "hint": "",
+    "vision_observations": "Phân khúc: ban-cum | Tier: premium | Lý do định giá: Hệ thống 10 vị trí làm việc với vách ngăn vải dạ cao cấp chống ồn, cấu hình modular phức tạp có thể tái cấu hình, mặt bàn melamine chống trầy, hệ quản lý dây cáp tích hợp, kích thước tổng thể lớn (520×280cm) phù hợp văn phòng quy mô trung bình. Chất liệu công nghiệp cao cấp kết hợp thiết kế Scandinavian tinh tế với màu xám-gỗ sồi-đen đặc trưng NORDA. Giá 25tr nằm trong khoảng entry của ban-cum (12-25tr) nhưng thiên cao do số lượng 10 chỗ và độ phức tạp lắp đặt.",
+    "claude_usage": {
+      "input_tokens": 6133,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 1305,
+      "service_tier": "standard",
+      "inference_geo": "not_available"
+    }
+  },
+  "status": "published",
+  "auto_publish": true,
+  "published_at": "2026-05-05T22:14:34.493Z"
+}

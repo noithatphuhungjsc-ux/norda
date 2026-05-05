@@ -1,0 +1,75 @@
+{
+  "requestId": "vis_1778014764461_b2084432",
+  "slug": "norda-executive-ban-giam-doc-l-shape-go-oc-cho-200x180cm",
+  "sku": "NRD-BAN-2024-0847",
+  "name": "NORDA Executive Bàn Giám Đốc L-Shape Gỗ Óc Chó 200x180cm",
+  "brand": "NORDA Executive",
+  "category": "ban",
+  "categorySlug": "ban-lam-viec",
+  "price": 45000000,
+  "oldPrice": null,
+  "stock": 12,
+  "description": "Thiết kế L-shape tối ưu không gian làm việc cho CEO và quản lý cấp cao. Mặt bàn gỗ óc chó tự nhiên xử lý sáp ong kết hợp khối tủ phụ graphite grey, chân thép cacbon sơn tĩnh điện chịu tải 150kg. Hệ thống quản lý dây điện âm bàn, ngăn kéo trượt êm Blum Tandem Plus, bề mặt chống trầy xước chuẩn CARB-P2. Bảo hành 5 năm, lắp đặt miễn phí tận nơi HCM/HN.",
+  "shortDesc": "Bàn giám đốc L-shape gỗ óc chó nguyên khối 200×180cm — khẳng định đẳng cấp lãnh đạo doanh nghiệp hiện đại.",
+  "material": "Gỗ óc chó tự nhiên (walnut) veneer xử lý sáp ong + khối tủ phụ gỗ công nghiệp phủ melamine chống ẩm + chân thép cacbon sơn tĩnh điện",
+  "warranty": "5 năm",
+  "origin": "Việt Nam",
+  "weight": 95,
+  "dimensions": "200x180x75 cm (bàn chính 200×90, bàn phụ 180×60)",
+  "colors": [
+    {
+      "name": "Óc chó tự nhiên",
+      "hex": "#6B4F35"
+    },
+    {
+      "name": "Graphite Grey",
+      "hex": "#4A4A48"
+    },
+    {
+      "name": "Chrome Steel",
+      "hex": "#B8B8B8"
+    }
+  ],
+  "sizes": [
+    "200x180x75cm"
+  ],
+  "tags": [
+    "nội thất văn phòng",
+    "bàn giám đốc",
+    "bàn L-shape",
+    "gỗ óc chó",
+    "NORDA Executive",
+    "bàn CEO cao cấp",
+    "Scandinavian",
+    "bàn giám đốc hiện đại"
+  ],
+  "metaTitle": "Bàn GĐ L-Shape Óc Chó 200cm | NORDA — Đẳng cấp CEO",
+  "metaDesc": "Bàn giám đốc L-shape gỗ óc chó tự nhiên 200×180cm, tải 150kg. Bảo hành 5 năm, giao lắp miễn phí HCM/HN. Thiết kế Scandinavian từ 45 triệu.",
+  "badge": "hot",
+  "images": [
+    "01-main.jpg"
+  ],
+  "main_image": "01-main.jpg",
+  "ai": {
+    "mode": "vision",
+    "content_by": "claude-sonnet-4-5",
+    "content_at": "2026-05-05T20:59:46.722Z",
+    "hint": "",
+    "vision_observations": "Phân khúc: ban-giam-doc | Tier: premium | Lý do định giá: Gỗ óc chó tự nhiên veneer (multiplier 1.5), thiết kế L-shape phức tạp với khối tủ phụ tích hợp, kích thước XL 200×180cm (multiplier 1.5 cho large), chi tiết hoàn thiện cao cấp (ray trượt Blum, quản lý dây điện âm bàn, chân thép cacbon). Phù hợp phân khúc premium trong khoảng 28-65 triệu, định giá 45 triệu nằm giữa khoảng, phản ánh chất lượng cao nhưng vẫn cạnh tranh. Bề mặt gỗ tự nhiên và thiết kế Scandinavian tinh tế thấy rõ trong ảnh.",
+    "claude_usage": {
+      "input_tokens": 6133,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 1222,
+      "service_tier": "standard",
+      "inference_geo": "not_available"
+    }
+  },
+  "status": "published",
+  "auto_publish": true,
+  "published_at": "2026-05-05T20:59:46.722Z"
+}

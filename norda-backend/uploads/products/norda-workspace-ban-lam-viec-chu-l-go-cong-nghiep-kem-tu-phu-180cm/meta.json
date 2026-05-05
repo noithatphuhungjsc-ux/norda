@@ -1,0 +1,71 @@
+{
+  "requestId": "vis_1778014002598_e8bb611e",
+  "slug": "norda-workspace-ban-lam-viec-chu-l-go-cong-nghiep-kem-tu-phu-180cm",
+  "sku": "NRD-BAN-2024-0147",
+  "name": "NORDA Workspace Bàn Làm Việc Chữ L Gỗ Công Nghiệp Kèm Tủ Phụ 180cm",
+  "brand": "NORDA Workspace",
+  "category": "ban",
+  "categorySlug": "ban-lam-viec",
+  "price": 4500000,
+  "oldPrice": null,
+  "stock": 18,
+  "description": "Giải pháp workspace đa năng cho nhân viên chuyên nghiệp, tích hợp bàn chính và tủ phụ liền mạch. Mặt bàn gỗ công nghiệp MDF phủ melamine chống trầy 180×140cm hình chữ L, chân thép sơn tĩnh điện trắng chịu tải 100kg, tủ phụ 2 tầng mở và 2 cánh đóng để tài liệu gọn gàng. Thiết kế modular linh hoạt, lắp đặt nhanh 30 phút, bảo hành kết cấu 5 năm.",
+  "shortDesc": "Bàn làm việc chữ L 180cm với tủ phụ tích hợp — tối ưu không gian làm việc hiệu suất cao cho nhân viên văn phòng hiện đại.",
+  "material": "Gỗ công nghiệp MDF phủ melamine chống trầy xước, chân thép sơn tĩnh điện màu trắng, tủ phụ gỗ công nghiệp cùng tone",
+  "warranty": "5 năm",
+  "origin": "Việt Nam",
+  "weight": 62,
+  "dimensions": "180x140x75 cm (bàn chính) + 80x40x70 cm (tủ phụ)",
+  "colors": [
+    {
+      "name": "Vân gỗ sồi sáng",
+      "hex": "#E8DCC8"
+    },
+    {
+      "name": "Trắng off-white",
+      "hex": "#F5F0E8"
+    }
+  ],
+  "sizes": [
+    "180x140x75 cm"
+  ],
+  "tags": [
+    "nội thất văn phòng",
+    "bàn làm việc chữ L",
+    "bàn nhân viên",
+    "NORDA Workspace",
+    "gỗ công nghiệp MDF",
+    "bàn kèm tủ phụ",
+    "bàn văn phòng hiện đại",
+    "workspace tiết kiệm không gian"
+  ],
+  "metaTitle": "Bàn Chữ L Tủ Phụ 180cm | NORDA — Workspace hiệu suất",
+  "metaDesc": "Bàn làm việc chữ L 180×140cm gỗ MDF melamine + tủ phụ tích hợp. Chịu tải 100kg, bảo hành 5 năm, lắp đặt miễn phí HCM/HN. Tối ưu không gian từ 4.5 triệu.",
+  "badge": "new",
+  "images": [
+    "01-main.jpg"
+  ],
+  "main_image": "01-main.jpg",
+  "ai": {
+    "mode": "vision",
+    "content_by": "claude-sonnet-4-5",
+    "content_at": "2026-05-05T20:47:04.606Z",
+    "hint": "",
+    "vision_observations": "Phân khúc: ban-nhan-vien | Tier: entry | Lý do định giá: Thiết kế chữ L với tủ phụ tích hợp tăng giá trị sử dụng, nhưng chất liệu gỗ công nghiệp MDF phủ melamine và chân thép sơn tĩnh điện thuộc phân khúc entry. Kích thước 180cm tiêu chuẩn, không phải XL. Giá 4.5 triệu nằm tại mức khởi điểm của khoảng entry [2.8-5.5 triệu], phù hợp với combo bàn+tủ công nghiệp chất lượng tốt nhưng không phải vật liệu cao cấp.",
+    "claude_usage": {
+      "input_tokens": 6133,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 1219,
+      "service_tier": "standard",
+      "inference_geo": "not_available"
+    }
+  },
+  "status": "published",
+  "auto_publish": true,
+  "published_at": "2026-05-05T20:47:04.606Z"
+}

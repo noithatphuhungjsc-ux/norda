@@ -1,0 +1,61 @@
+{
+  "requestId": "vis_1778019368825_eb9d91de",
+  "slug": "ban-lam-viec-goc-cong-nghiep-180x80cm",
+  "sku": "NRD-BAN-2026-5011",
+  "name": "Bàn làm việc gỗ công nghiệp 180x80cm",
+  "brand": "NORDA Workspace",
+  "category": "ban",
+  "categorySlug": "ban-lam-viec",
+  "price": 5500000,
+  "oldPrice": null,
+  "stock": 20,
+  "description": "Bàn làm việc gốc công nghiệp 180x80cm, thiết kế tinh tế dành cho nhân viên. Chất liệu gỗ công nghiệp cao cấp mang lại độ bền bỉ, dễ dàng vệ sinh. Không gian làm việc thoải mái với bề mặt bàn rộng rãi, giúp bạn sắp xếp tài liệu và thiết bị trang bị tiện lợi. Bảo hành 5 năm.",
+  "shortDesc": "Bàn làm việc gốc công nghiệp 180x80cm — lựa chọn tối ưu cho nhân viên văn phòng hiện đại.",
+  "material": "Gỗ công nghiệp MDF cùng chân thép sơn tĩnh điện",
+  "warranty": "5 năm",
+  "origin": "Việt Nam",
+  "weight": 40,
+  "dimensions": "180x80x75 cm",
+  "colors": [
+    {
+      "name": "Ghi",
+      "hex": "#B0B0B0"
+    },
+    {
+      "name": "Trắng",
+      "hex": "#FFFFFF"
+    },
+    {
+      "name": "Nâu",
+      "hex": "#8B5A2B"
+    }
+  ],
+  "sizes": [
+    "180x80 cm"
+  ],
+  "tags": [
+    "nội thất văn phòng",
+    "ban",
+    "gỗ công nghiệp",
+    "NORDA",
+    "tinh tế",
+    "đẳng cấp"
+  ],
+  "metaTitle": "Bàn làm việc gốc công nghiệp 180x80cm | NORDA — Tối ưu không gian",
+  "metaDesc": "Bàn làm việc gốc công nghiệp 180x80cm. Bảo hành 5 năm, giao lắp miễn phí HCM/HN. Đẳng cấp Scandinavian từ 5.5 triệu.",
+  "badge": null,
+  "images": [
+    "01-main.jpg"
+  ],
+  "main_image": "01-main.jpg",
+  "ai": {
+    "mode": "vision",
+    "content_by": "claude-sonnet-4-5",
+    "content_at": "2026-05-05T22:16:21.448Z",
+    "hint": "",
+    "vision_observations": "Phân khúc: ban-nhan-vien | Tier: premium | Lý do định giá: Chất liệu gỗ công nghiệp cao cấp, kích thước lớn 180x80cm"
+  },
+  "status": "published",
+  "auto_publish": true,
+  "published_at": "2026-05-05T22:16:21.448Z"
+}

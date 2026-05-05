@@ -1,0 +1,75 @@
+{
+  "requestId": "vis_1778014881619_fa263e39",
+  "slug": "norda-executive-ban-giam-doc-go-oc-cho-tu-treo-200cm",
+  "sku": "NRD-BAN-2024-0147",
+  "name": "NORDA Executive Bàn Giám Đốc Gỗ Óc Chó Tủ Treo 200cm",
+  "brand": "NORDA Executive",
+  "category": "ban",
+  "categorySlug": "ban-lam-viec",
+  "price": 42000000,
+  "oldPrice": null,
+  "stock": 8,
+  "description": "Hệ thống bàn làm việc tích hợp lưu trữ cao cấp dành riêng cho phòng giám đốc và C-suite, định hình phong cách lãnh đạo hiện đại. Mặt bàn chính gỗ óc chó (walnut) veneer xử lý PU bóng 200×90cm đi kèm bàn phụ chữ L, kết hợp tủ treo kính cường lực 8mm khung nhôm champagne và kệ sách mở gỗ công nghiệp phủ melamine vân óc chó — tổng diện tích làm việc 4.2m². Chân thép hộp 50×50mm sơn tĩnh điện đen, chịu tải 150kg. Bảo hành 5 năm, lắp đặt miễn phí HCM/HN, thể hiện đẳng cấp quản trị doanh nghiệp.",
+  "shortDesc": "Bàn giám đốc gỗ óc chó tích hợp tủ treo kính cường lực 200cm — tổng hợp không gian làm việc và lưu trữ đẳng cấp cho C-level.",
+  "material": "Mặt bàn: Gỗ óc chó (walnut) veneer xử lý PU bóng | Tủ treo: Kính cường lực 8mm + khung nhôm champagne | Kệ sách: Gỗ công nghiệp E1 phủ melamine vân óc chó | Chân: Thép hộp 50×50mm sơn tĩnh điện RAL 9005",
+  "warranty": "5 năm",
+  "origin": "Việt Nam",
+  "weight": 185,
+  "dimensions": "200x180x220 cm (WxDxH tổng hệ thống)",
+  "colors": [
+    {
+      "name": "Óc Chó Tự Nhiên",
+      "hex": "#6B4F35"
+    },
+    {
+      "name": "Đen Matte",
+      "hex": "#1C1C1A"
+    },
+    {
+      "name": "Champagne",
+      "hex": "#C4973F"
+    }
+  ],
+  "sizes": [
+    "200×180×220cm"
+  ],
+  "tags": [
+    "nội thất văn phòng",
+    "bàn giám đốc",
+    "gỗ óc chó walnut",
+    "NORDA Executive",
+    "bàn chữ L tích hợp tủ",
+    "phòng giám đốc cao cấp",
+    "Scandinavian office",
+    "bàn lãnh đạo 200cm"
+  ],
+  "metaTitle": "Bàn GĐ Óc Chó Tủ Treo 200cm | NORDA — Tổng hợp đẳng cấp",
+  "metaDesc": "Hệ bàn giám đốc gỗ óc chó veneer 200×180cm tích hợp tủ treo kính + kệ sách. Diện tích 4.2m², chịu tải 150kg. Bảo hành 5 năm, lắp đặt miễn phí. Phong cách lãnh đạo từ 42 triệu.",
+  "badge": "hot",
+  "images": [
+    "01-main.jpg"
+  ],
+  "main_image": "01-main.jpg",
+  "ai": {
+    "mode": "vision",
+    "content_by": "claude-sonnet-4-5",
+    "content_at": "2026-05-05T21:01:49.412Z",
+    "hint": "",
+    "vision_observations": "Phân khúc: ban-giam-doc | Tier: premium | Lý do định giá: Hệ thống tích hợp phức tạp với mặt bàn chính gỗ óc chó veneer cao cấp 200cm, bàn phụ chữ L, tủ treo kính cường lực khung nhôm champagne và kệ sách gỗ đa tầng — tổng diện tích 4.2m². Thiết kế Scandinavian tinh xảo với chi tiết khung nhôm champagne, kính trong suốt tạo cảm giác không gian mở. Kích thước XL (multiplier 1.5) phù hợp phòng giám đốc 25-30m². Chất liệu gỗ óc chó veneer (multiplier 1.3-1.4) kết hợp công nghệ gia công tinh vi đưa sản phẩm vào phân khúc premium cao của marketRanges.ban.ban-giam-doc.premium [28-65 triệu]. Giá 42 triệu phản ánh độ phức tạp tích hợp + vật liệu cao cấp + kích thước XL, phù hợp thị trường C-level Việt Nam.",
+    "claude_usage": {
+      "input_tokens": 6133,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 1512,
+      "service_tier": "standard",
+      "inference_geo": "not_available"
+    }
+  },
+  "status": "published",
+  "auto_publish": true,
+  "published_at": "2026-05-05T21:01:49.412Z"
+}

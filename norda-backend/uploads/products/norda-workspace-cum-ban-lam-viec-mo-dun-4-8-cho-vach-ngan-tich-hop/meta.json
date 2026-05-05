@@ -1,0 +1,77 @@
+{
+  "requestId": "vis_1778019432120_bcf4c552",
+  "slug": "norda-workspace-cum-ban-lam-viec-mo-dun-4-8-cho-vach-ngan-tich-hop",
+  "sku": "NRD-BAN-2026-8259",
+  "name": "NORDA Workspace Cụm bàn làm việc mô-đun 4-8 chỗ vách ngăn tích hợp",
+  "brand": "NORDA Workspace",
+  "category": "ban",
+  "categorySlug": "ban-lam-viec",
+  "price": 18000000,
+  "oldPrice": null,
+  "stock": 12,
+  "description": "Giải pháp workspace linh hoạt cho văn phòng mở với khả năng tùy biến từ 4 đến 8 vị trí làm việc. Mặt bàn gỗ công nghiệp MDF phủ melamine vân sồi tự nhiên 120×60cm mỗi module, vách ngăn vải polyester hấp thụ âm thanh 40mm, chân thép sơn tĩnh điện chống gỉ, hệ thống quản lý dây cáp tích hợp ngay trên bàn. Phù hợp phòng làm việc nhóm 15-40m², chịu tải 80kg/vị trí, dễ dàng mở rộng hoặc tái cấu hình. Bảo hành 5 năm, lắp đặt miễn phí, hỗ trợ thiết kế layout theo yêu cầu.",
+  "shortDesc": "Hệ thống bàn cụm mô-đun 4-8 chỗ với vách ngăn âm thanh — tối ưu không gian làm việc nhóm cho doanh nghiệp hiện đại.",
+  "material": "Gỗ công nghiệp MDF phủ melamine vân sồi tự nhiên + vách ngăn vải polyester hấp thụ âm 40mm + chân thép sơn tĩnh điện",
+  "warranty": "5 năm",
+  "origin": "Việt Nam",
+  "weight": 280,
+  "dimensions": "240x240x115 cm (cấu hình 4 chỗ cơ bản, mở rộng tới 480x240 cm cho 8 chỗ)",
+  "colors": [
+    {
+      "name": "Vân sồi tự nhiên",
+      "hex": "#D4B896"
+    },
+    {
+      "name": "Xám ghi",
+      "hex": "#9E9E9E"
+    },
+    {
+      "name": "Trắng off-white",
+      "hex": "#F5F0E8"
+    }
+  ],
+  "sizes": [
+    "4 chỗ (240x240cm)",
+    "6 chỗ (360x240cm)",
+    "8 chỗ (480x240cm)"
+  ],
+  "tags": [
+    "nội thất văn phòng",
+    "bàn cụm",
+    "NORDA Workspace",
+    "hệ thống mô-đun",
+    "vách ngăn âm thanh",
+    "bàn làm việc nhóm",
+    "workspace linh hoạt",
+    "văn phòng hiện đại"
+  ],
+  "metaTitle": "Bàn cụm mô-đun 4-8 chỗ | NORDA — Workspace linh hoạt",
+  "metaDesc": "Hệ thống bàn cụm NORDA Workspace 4-8 vị trí, vách ngăn âm thanh tích hợp, mở rộng linh hoạt. Bảo hành 5 năm, lắp đặt miễn phí HCM/HN. Tối ưu không gian từ 18 triệu.",
+  "badge": "hot",
+  "images": [
+    "01-main.jpg"
+  ],
+  "main_image": "01-main.jpg",
+  "ai": {
+    "mode": "vision",
+    "content_by": "claude-sonnet-4-5",
+    "content_at": "2026-05-05T22:17:37.931Z",
+    "hint": "",
+    "vision_observations": "Phân khúc: ban-cum | Tier: entry | Lý do định giá: Hệ thống bàn cụm modular 4-8 chỗ với vật liệu MDF phủ melamine công nghiệp, vách ngăn vải polyester hấp thụ âm cơ bản, không sử dụng gỗ tự nhiên hay da thật. Kích thước trung bình phù hợp văn phòng SME. Thiết kế Scandinavian tối giản nhưng chất liệu công nghiệp nên xếp entry của phân khúc bàn cụm (12-25 triệu). Giá 18 triệu nằm chính giữa khoảng, phản ánh tính linh hoạt mở rộng và vách ngăn âm thanh là điểm cộng so với bàn cụm thông thường.",
+    "claude_usage": {
+      "input_tokens": 6133,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 1351,
+      "service_tier": "standard",
+      "inference_geo": "not_available"
+    }
+  },
+  "status": "published",
+  "auto_publish": true,
+  "published_at": "2026-05-05T22:17:37.931Z"
+}

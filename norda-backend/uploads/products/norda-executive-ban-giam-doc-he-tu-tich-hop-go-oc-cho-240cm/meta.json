@@ -1,0 +1,75 @@
+{
+  "requestId": "vis_1778016817750_68addab9",
+  "slug": "norda-executive-ban-giam-doc-he-tu-tich-hop-go-oc-cho-240cm",
+  "sku": "NRD-BAN-2026-7338",
+  "name": "NORDA Executive Bàn Giám Đốc Hệ Tủ Tích Hợp Gỗ Óc Chó 240cm",
+  "brand": "NORDA Executive",
+  "category": "ban",
+  "categorySlug": "ban-lam-viec",
+  "price": 48000000,
+  "oldPrice": null,
+  "stock": 8,
+  "description": "Tổ hợp bàn điều hành cao cấp dành riêng cho văn phòng giám đốc diện tích 25-35m². Mặt bàn chính gỗ óc chó (walnut) veneer tự nhiên xử lý PU bóng mờ 240×90cm, bàn phụ chữ L 160cm tích hợp hệ tủ kệ mở kết cấu thép sơn tĩnh điện màu anthracite. Ngăn chứa ẩn thiết kế flush handle, chân panel 18mm chống cong vênh. Tải trọng mặt chính 120kg, phù hợp CEO/TGĐ doanh nghiệp 50-200 nhân sự. Bảo hành kết cấu 5 năm, lắp đặt miễn phí Hà Nội/TP.HCM.",
+  "shortDesc": "Hệ thống bàn giám đốc tích hợp tủ lưu trữ thông minh 240cm — định nghĩa lại không gian quyền lực của CEO thế hệ mới.",
+  "material": "Gỗ óc chó (walnut) veneer tự nhiên xử lý PU bóng mờ + MDF 18mm chuẩn E1 + thép sơn tĩnh điện anthracite + kính cường lực 8mm",
+  "warranty": "5 năm",
+  "origin": "Việt Nam",
+  "weight": 185,
+  "dimensions": "240x200x75 cm (bàn chính 240×90, bàn phụ 160×60)",
+  "colors": [
+    {
+      "name": "Óc Chó Tự Nhiên",
+      "hex": "#6B4F35"
+    },
+    {
+      "name": "Anthracite Grey",
+      "hex": "#3A3A3A"
+    },
+    {
+      "name": "Off-White Panel",
+      "hex": "#F5F0E8"
+    }
+  ],
+  "sizes": [
+    "240×200×75cm"
+  ],
+  "tags": [
+    "nội thất văn phòng",
+    "bàn giám đốc",
+    "gỗ óc chó tự nhiên",
+    "NORDA Executive",
+    "bàn chữ L cao cấp",
+    "hệ tủ tích hợp",
+    "Scandinavian",
+    "bàn CEO"
+  ],
+  "metaTitle": "Bàn GĐ Walnut 240cm Tích Hợp Tủ | NORDA — Quyền lực CEO",
+  "metaDesc": "Hệ bàn giám đốc gỗ óc chó 240×200cm tích hợp tủ kệ thông minh. Thiết kế Scandinavian độc quyền. Bảo hành 5 năm, lắp đặt miễn phí HN/HCM. Đẳng cấp điều hành từ 48 triệu.",
+  "badge": "hot",
+  "images": [
+    "01-main.jpg"
+  ],
+  "main_image": "01-main.jpg",
+  "ai": {
+    "mode": "vision",
+    "content_by": "claude-sonnet-4-5",
+    "content_at": "2026-05-05T21:34:06.824Z",
+    "hint": "",
+    "vision_observations": "Phân khúc: ban-giam-doc | Tier: premium | Lý do định giá: Hệ thống tích hợp phức tạp với mặt bàn chính 240cm gỗ óc chó veneer tự nhiên, bàn phụ chữ L 160cm kết hợp tủ kệ đứng 200cm cao nguyên khối. Thiết kế modular cao cấp với kính cường lực, tay nắm âm flush handle, chân panel 18mm chống võng. Kích thước XL (tổng chiều dài 240cm, chiều sâu hệ thống 200cm) phù hợp phòng giám đốc diện tích lớn. Áp dụng multiplier: gỗ óc chó veneer ×1.5, kích thước XL ×1.5, thiết kế tích hợp phức tạp → đưa vào ngưỡng cao của premium bracket 28-65 triệu. Giá 48 triệu nằm ở vị trí trung bình-cao trong phân khúc, phản ánh đúng giá trị tổ hợp đa chức năng cho C-level.",
+    "claude_usage": {
+      "input_tokens": 6133,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 1422,
+      "service_tier": "standard",
+      "inference_geo": "not_available"
+    }
+  },
+  "status": "published",
+  "auto_publish": true,
+  "published_at": "2026-05-05T21:34:06.824Z"
+}

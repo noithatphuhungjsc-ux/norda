@@ -1,0 +1,75 @@
+{
+  "requestId": "vis_1778015082061_b44a10c7",
+  "slug": "norda-executive-ban-giam-doc-chu-l-go-oc-cho-200cm-kem-tu-tai-lieu",
+  "sku": "NRD-BAN-2026-5004",
+  "name": "NORDA Executive Bàn Giám Đốc Chữ L Gỗ Óc Chó 200cm Kèm Tủ Tài Liệu",
+  "brand": "NORDA Executive",
+  "category": "ban",
+  "categorySlug": "ban-lam-viec",
+  "price": 48000000,
+  "oldPrice": null,
+  "stock": 8,
+  "description": "Hệ thống bàn điều hành cao cấp dành riêng cho phòng Giám đốc/C-level, thiết kế Scandinavian tinh tế. Mặt bàn chữ L gỗ óc chó (walnut) nguyên tấm xử lý dầu tự nhiên 200×90cm, chân hộp MDF phủ melamine chống ẩm, tích hợp tủ tài liệu 4 tầng kính cường lực và ngăn kéo trung tâm có khóa an toàn. Bề mặt rộng thoải mái bố trí 2 màn hình + tài liệu, hệ thống quản lý dây cáp ẩn tinh xảo. Bảo hành 5 năm, giao lắp miễn phí HCM/HN, chứng nhận ISO 9001:2015.",
+  "shortDesc": "Bàn giám đốc chữ L gỗ óc chó nguyên tấm 200cm — khẳng định đẳng cấp lãnh đạo doanh nghiệp hiện đại với hệ thống tủ tích hợp.",
+  "material": "Gỗ óc chó (walnut) nguyên tấm xử lý dầu tự nhiên, chân hộp MDF phủ melamine chống ẩm, kính cường lực 8mm, ray trượt giảm chấn Blum",
+  "warranty": "5 năm",
+  "origin": "Việt Nam",
+  "weight": 145,
+  "dimensions": "200x180x75 cm (mặt bàn chính 200×90cm, bàn phụ 90×60cm)",
+  "colors": [
+    {
+      "name": "Óc chó tự nhiên",
+      "hex": "#6B4F35"
+    },
+    {
+      "name": "Xám than",
+      "hex": "#3A3A38"
+    },
+    {
+      "name": "Trắng xám",
+      "hex": "#E8E4DC"
+    }
+  ],
+  "sizes": [
+    "200x180x75cm"
+  ],
+  "tags": [
+    "nội thất văn phòng",
+    "bàn giám đốc",
+    "bàn chữ L",
+    "gỗ óc chó cao cấp",
+    "NORDA Executive",
+    "bàn điều hành",
+    "thiết kế Scandinavian",
+    "phòng giám đốc"
+  ],
+  "metaTitle": "Bàn GĐ Chữ L Walnut 200cm | NORDA — Đẳng cấp lãnh đạo",
+  "metaDesc": "Bàn giám đốc chữ L gỗ óc chó nguyên tấm 200×180cm, tích hợp tủ kính cường lực. Bảo hành 5 năm, giao lắp miễn phí HCM/HN. Đẳng cấp Scandinavian từ 48 triệu.",
+  "badge": "hot",
+  "images": [
+    "01-main.jpg"
+  ],
+  "main_image": "01-main.jpg",
+  "ai": {
+    "mode": "vision",
+    "content_by": "claude-sonnet-4-5",
+    "content_at": "2026-05-05T21:05:06.745Z",
+    "hint": "",
+    "vision_observations": "Phân khúc: ban-giam-doc | Tier: premium | Lý do định giá: Hệ thống bàn chữ L kích thước XL (200×180cm) với chất liệu gỗ óc chó nguyên tấm cao cấp (multiplier 1.5), tích hợp tủ tài liệu kính cường lực 4 tầng, thiết kế phức tạp với hệ thống quản lý cáp ẩn. Kích thước XL và độ tinh xảo trong gia công đặt sản phẩm vào phân khúc premium của thị trường bàn giám đốc (28-65 triệu). Giá 48 triệu nằm ở mức trung bình-cao của tier premium, phù hợp với đối tượng C-level/GĐ doanh nghiệp vừa và lớn.",
+    "claude_usage": {
+      "input_tokens": 6133,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 1356,
+      "service_tier": "standard",
+      "inference_geo": "not_available"
+    }
+  },
+  "status": "published",
+  "auto_publish": true,
+  "published_at": "2026-05-05T21:05:06.745Z"
+}

@@ -1,0 +1,56 @@
+{
+  "requestId": "vis_1778017772415_042e42b6",
+  "slug": "ban-giam-doc-go-tu-nhien-hien-dai-180cm",
+  "sku": "NRD-BAN-2026-1233",
+  "name": "Bàn giám đốc gỗ tự nhiên hiện đại 180cm",
+  "brand": "NORDA Executive",
+  "category": "ban",
+  "categorySlug": "ban-lam-viec",
+  "price": 20500000,
+  "oldPrice": null,
+  "stock": 15,
+  "description": "Bàn giám đốc làm từ gỗ tự nhiên, kích thước 180x90cm, phù hợp cho các CEO và lãnh đạo. Thiết kế tinh tế, bề mặt hoàn thiện bền bỉ, giúp tạo cảm giác thoải mái khi làm việc dài giờ. Bảo hành 5 năm đảm bảo chất lượng tối ưu.",
+  "shortDesc": "Bàn giám đốc gỗ tự nhiên hiện đại 180cm — thể hiện phong cách lãnh đạo đẳng cấp.",
+  "material": "Gỗ tự nhiên cao cấp + chân thép sơn tĩnh điện",
+  "warranty": "5 năm",
+  "origin": "Việt Nam",
+  "weight": 70,
+  "dimensions": "180x90x75 cm",
+  "colors": [
+    {
+      "name": "Nâu gỗ tự nhiên",
+      "hex": "#6B4F35"
+    },
+    {
+      "name": "Đen",
+      "hex": "#1C1C1A"
+    }
+  ],
+  "sizes": [
+    "180x90 cm"
+  ],
+  "tags": [
+    "nội thất văn phòng",
+    "ban",
+    "gỗ tự nhiên",
+    "NORDA",
+    "đẳng cấp"
+  ],
+  "metaTitle": "Bàn GĐ Gỗ Tự Nhiên 180cm | NORDA — Đẳng cấp lãnh đạo",
+  "metaDesc": "Bàn giám đốc gỗ tự nhiên 180x90cm, bảo hành 5 năm, giao lắp miễn phí tại HCM/HN. Nâng tầm không gian làm việc của bạn.",
+  "badge": null,
+  "images": [
+    "01-main.jpg"
+  ],
+  "main_image": "01-main.jpg",
+  "ai": {
+    "mode": "vision",
+    "content_by": "claude-sonnet-4-5",
+    "content_at": "2026-05-05T21:49:41.460Z",
+    "hint": "",
+    "vision_observations": "Phân khúc: ban-giam-doc | Tier: premium | Lý do định giá: Chất liệu gỗ tự nhiên cao cấp và kích thước lớn."
+  },
+  "status": "published",
+  "auto_publish": true,
+  "published_at": "2026-05-05T21:49:41.460Z"
+}

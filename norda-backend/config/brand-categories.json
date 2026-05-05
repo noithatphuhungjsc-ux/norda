@@ -1,0 +1,129 @@
+{
+  "_meta": {
+    "description": "Cấu hình AI cho TỪNG danh mục sản phẩm. Admin có thể chỉnh sửa qua UI. AI sẽ tự nạp lại khi file thay đổi.",
+    "version": 1,
+    "updated_at": "2026-05-06T00:00:00Z"
+  },
+
+  "ban": {
+    "name": "Bàn làm việc",
+    "icon": "🗄️",
+    "descriptionFocus": [
+      "Mặt bàn — chất liệu (gỗ tự nhiên / veneer / melamine / kính / MDF), độ dày, vân gỗ, khả năng chống trầy",
+      "Khung chân — kim loại sơn tĩnh điện / gỗ nguyên khối / chân điều chỉnh điện / chữ X/A",
+      "Tích hợp — hộc kéo / tủ phụ / lỗ luồn dây / khay bàn phím / kệ CPU",
+      "Kích thước phù hợp — 1 người (120-160cm) / cụm (180cm+) / phòng họp (240-360cm)"
+    ],
+    "mustInclude": [
+      "Kích thước WxDxH cụ thể (cm)",
+      "Vật liệu mặt bàn (chi tiết)",
+      "Vật liệu chân/khung",
+      "Có/không có tủ phụ - hộc kéo - khay phím",
+      "Tải trọng tối đa (nếu suy luận được từ ảnh)"
+    ],
+    "keywordsHint": [
+      "bàn làm việc", "bàn giám đốc", "bàn nhân viên",
+      "bàn họp", "bàn cụm", "bàn chữ L", "bàn đứng"
+    ],
+    "priceFactors": [
+      "Gỗ óc chó / sồi tự nhiên: ×1.5",
+      "MDF/melamine: ×1.0 (giá cơ sở)",
+      "Có tủ phụ tích hợp: +15-20%",
+      "Chân điều chỉnh điện: +25-30%",
+      "Kích thước >= 180cm: +20%"
+    ],
+    "targetAudience": "Giám đốc / Quản lý / Nhân viên / Phòng họp 6-12 người",
+    "toneNote": "Sang trọng, nhấn mạnh đẳng cấp lãnh đạo cho bàn cao cấp. Thực dụng, công năng cho bàn nhân viên."
+  },
+
+  "ghe": {
+    "name": "Ghế văn phòng",
+    "icon": "🪑",
+    "descriptionFocus": [
+      "Lưới/đệm — lưới 3D thoáng khí / mút HD memory foam / da thật / vải bouclé",
+      "Cơ chế công thái học — số điểm điều chỉnh, tựa lưng cao, kê đầu, hỗ trợ thắt lưng (lumbar)",
+      "Tay vịn — 2D / 3D / 4D / 5D điều chỉnh, có/không tháo rời",
+      "Đối tượng — CEO ngả 135° + footrest, ergonomic 8h, ghế họp xếp gọn"
+    ],
+    "mustInclude": [
+      "Số điểm điều chỉnh (vd: 12 điểm)",
+      "Vật liệu tựa lưng + đệm ngồi",
+      "Loại tay vịn (2D/3D/4D)",
+      "Tải trọng kg (nếu có)",
+      "Cơ chế ngả lưng nếu có"
+    ],
+    "keywordsHint": [
+      "ghế công thái học", "ghế ergonomic", "ghế CEO",
+      "ghế họp", "ghế da", "ghế lưới", "ghế xoay"
+    ],
+    "priceFactors": [
+      "Da thật Italy: ×1.4",
+      "Lưới 3D cao cấp (Herman Miller copy): ×1.15",
+      "Da PU: ×0.85",
+      "Tay vịn 4D điều chỉnh: +15%",
+      "Kê đầu + lumbar tự động: +20%"
+    ],
+    "targetAudience": "CEO (ghế da cao cấp) / Nhân viên ergonomic 8h / Khách họp",
+    "toneNote": "Nhấn mạnh sức khỏe lưng-cổ, chống mỏi 8 tiếng. Tránh thuần kỹ thuật."
+  },
+
+  "sofa": {
+    "name": "Sofa tiếp khách",
+    "icon": "🛋️",
+    "descriptionFocus": [
+      "Khung — gỗ sồi / cao su nhập / khung thép sơn",
+      "Đệm — mút D40 nén cao tỷ trọng / lò xo túi / lông vũ",
+      "Vải bọc — vải bouclé / nỉ kháng nước / da thật / da PU",
+      "Cấu hình — đơn / 2-3 chỗ / L-shape góc / U-shape, có/không giường kéo"
+    ],
+    "mustInclude": [
+      "Kích thước WxDxH cm",
+      "Loại khung",
+      "Tỷ trọng đệm (D30-D40)",
+      "Chất liệu vải/da bọc",
+      "Số chỗ ngồi"
+    ],
+    "keywordsHint": [
+      "sofa văn phòng", "sofa tiếp khách", "sofa l-shape",
+      "sofa da", "sofa vải", "sofa đơn"
+    ],
+    "priceFactors": [
+      "Da thật: ×1.5",
+      "Vải bouclé: ×1.2",
+      "Khung gỗ tự nhiên: ×1.3",
+      "Cấu hình L-shape: +30-40% so với 3 chỗ thẳng"
+    ],
+    "targetAudience": "Phòng tiếp khách / Sảnh chờ / Phòng giám đốc / Lobby công ty",
+    "toneNote": "Tinh tế, tạo ấn tượng đầu tiên cho khách. Liên quan brand image."
+  },
+
+  "tu": {
+    "name": "Tủ & Kệ",
+    "icon": "🗃️",
+    "descriptionFocus": [
+      "Vật liệu — gỗ veneer / MDF chống ẩm / thép sơn tĩnh điện / kính cường lực",
+      "Số ngăn / cột — 2-3-4 ngăn, có khay rút",
+      "Khoá — cơ học / mã số / vân tay / RFID",
+      "Mục đích — hồ sơ / khoá nhân viên / kệ sách / tủ trưng bày"
+    ],
+    "mustInclude": [
+      "Kích thước WxDxH cm",
+      "Số ngăn/cột",
+      "Loại khoá",
+      "Tải trọng/ngăn (nếu có)",
+      "Vật liệu chính"
+    ],
+    "keywordsHint": [
+      "tủ hồ sơ", "tủ tài liệu", "tủ khoá",
+      "kệ sách", "tủ trưng bày", "kệ văn phòng"
+    ],
+    "priceFactors": [
+      "Khoá vân tay/mã số điện tử: +25%",
+      "Gỗ veneer Walnut: ×1.3",
+      "Thép sơn tĩnh điện cơ bản: ×1.0",
+      "Số ngăn nhiều (4+): tăng theo bậc 15%/ngăn"
+    ],
+    "targetAudience": "Văn phòng lưu trữ / Nhân viên cá nhân / Phòng GĐ / Lễ tân",
+    "toneNote": "Bền bỉ, an toàn. Nhấn mạnh khả năng bảo mật + chống cháy nếu áp dụng."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "norda-monorepo",
+  "version": "1.0.0",
+  "description": "NORDA Interior — backend serves frontend on a single deployment",
+  "private": true,
+  "engines": { "node": ">=18.0.0" },
+  "scripts": {
+    "start":   "cd norda-backend && npm start",
+    "install": "cd norda-backend && npm install",
+    "postinstall": "echo 'NORDA monorepo ready'"
+  }
+}

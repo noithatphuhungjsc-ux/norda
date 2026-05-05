@@ -1,0 +1,77 @@
+{
+  "requestId": "vis_1777958519192_0678e7eb",
+  "slug": "norda-workspace-cum-ban-lam-viec-modular-vach-ngan-vai-6-8-cho-mos6lyh6",
+  "sku": "NRD-BAN-2024-0158",
+  "name": "NORDA Workspace Cụm Bàn Làm Việc Modular Vách Ngăn Vải 6-8 Chỗ",
+  "brand": "NORDA Workspace",
+  "category": "ban",
+  "categorySlug": "ban-lam-viec",
+  "price": 45000000,
+  "oldPrice": 52000000,
+  "stock": 12,
+  "description": "Giải pháp bàn làm việc modular đẳng cấp với cấu hình linh động từ 4-8 chỗ ngồi, vách ngăn vải cao cấp cách âm tạo không gian riêng tư. Mặt bàn gỗ công nghiệp phủ Melamine chống trầy, chân kim loại sơn tĩnh điện bền vững. Tích hợp hệ thống quản lý dây điện âm bàn thông minh, tủ ngăn kéo cá nhân. Phù hợp văn phòng mở, call center, không gian làm việc nhóm với phong cách Scandinavian tối giản.",
+  "shortDesc": "Hệ thống bàn làm việc modular cao cấp với vách ngăn vải cách âm, thiết kế linh hoạt cho không gian văn phòng hiện đại",
+  "material": "Gỗ công nghiệp MFC phủ Melamine, khung thép sơn tĩnh điện, vách ngăn vải polyester cách âm",
+  "warranty": "5 năm",
+  "origin": "Việt Nam",
+  "weight": 280,
+  "dimensions": "480x240x120 cm (cụm 6 chỗ)",
+  "colors": [
+    {
+      "name": "Walnut Tự Nhiên",
+      "hex": "#B89968"
+    },
+    {
+      "name": "Xám Trung Tính",
+      "hex": "#D1D1D1"
+    },
+    {
+      "name": "Đen Hiện Đại",
+      "hex": "#2B2B2B"
+    }
+  ],
+  "sizes": [
+    "Cụm 4 chỗ (320x240 cm)",
+    "Cụm 6 chỗ (480x240 cm)",
+    "Cụm 8 chỗ (640x240 cm)"
+  ],
+  "tags": [
+    "bàn làm việc modular",
+    "bàn nhân viên vách ngăn",
+    "nội thất văn phòng NORDA",
+    "bàn call center cao cấp",
+    "workstation 6 chỗ",
+    "bàn làm việc Scandinavian",
+    "cụm bàn văn phòng Hải Phòng",
+    "bàn làm việc nhóm hiện đại"
+  ],
+  "metaTitle": "Cụm Bàn Modular Vách Ngăn 6-8 Chỗ NORDA Workspace",
+  "metaDesc": "Hệ thống bàn làm việc modular cao cấp NORDA với vách ngăn vải cách âm, thiết kế linh hoạt 4-8 chỗ. Bảo hành 5 năm, miễn phí lắp đặt toàn quốc.",
+  "badge": "sale",
+  "images": [
+    "01-main.jpg"
+  ],
+  "main_image": "01-main.jpg",
+  "ai": {
+    "mode": "vision",
+    "content_by": "claude-sonnet-4-5",
+    "content_at": "2026-05-05T05:22:21.259Z",
+    "hint": "bàn nhân viên văn phòng",
+    "vision_observations": "Ảnh hiển thị nhiều cấu hình cụm bàn làm việc với vách ngăn vải màu xám nhạt, mặt bàn tông gỗ sáng, chân kim loại sơn xám/trắng. Có các thiết kế: cụm 4 chỗ hình vuông, cụm dài 6-8 chỗ, bàn góc 120 độ. Tích hợp tủ ngăn kéo cá nhân, hệ thống quản lý dây. Phong cách tối giản, modular, phù hợp văn phòng mở hiện đại.",
+    "claude_usage": {
+      "input_tokens": 3128,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 1214,
+      "service_tier": "standard",
+      "inference_geo": "not_available"
+    }
+  },
+  "status": "published",
+  "auto_publish": true,
+  "published_at": "2026-05-05T05:22:21.259Z"
+}

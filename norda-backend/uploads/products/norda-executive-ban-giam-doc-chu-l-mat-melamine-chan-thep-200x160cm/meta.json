@@ -1,0 +1,71 @@
+{
+  "requestId": "vis_1778013351306_e1af9722",
+  "slug": "norda-executive-ban-giam-doc-chu-l-mat-melamine-chan-thep-200x160cm",
+  "sku": "NRD-BAN-2024-0147",
+  "name": "NORDA Executive Bàn Giám Đốc Chữ L Mặt Melamine Chân Thép 200x160cm",
+  "brand": "NORDA Executive",
+  "category": "ban",
+  "categorySlug": "ban-lam-viec",
+  "price": 28000000,
+  "oldPrice": null,
+  "stock": 12,
+  "description": "Bàn làm việc hình chữ L dành riêng cho giám đốc và quản lý cấp cao, tối ưu không gian tiếp khách và làm việc đa nhiệm. Mặt bàn phủ melamine nhập khẩu độ dày 25mm kháng nước, chống trầy xước, màu xám than sang trọng kết hợp chân thép sơn tĩnh điện trắng bền vững. Kích thước 200×160cm tạo diện tích làm việc rộng rãi, tích hợp hộc tủ âm tiện lợi cho hồ sơ và thiết bị. Bảo hành kết cấu 5 năm, miễn phí lắp đặt tại HCM/HN, khẳng định đẳng cấp lãnh đạo hiện đại.",
+  "shortDesc": "Bàn giám đốc chữ L 200×160cm mặt melamine cao cấp chống trầy — thiết kế hiện đại cho văn phòng lãnh đạo.",
+  "material": "Mặt bàn melamine nhập khẩu độ dày 25mm chống trầy + chân thép ống phi 50 sơn tĩnh điện trắng + hộc tủ gỗ công nghiệp MDF phủ melamine",
+  "warranty": "5 năm",
+  "origin": "Việt Nam",
+  "weight": 95,
+  "dimensions": "200x160x75 cm",
+  "colors": [
+    {
+      "name": "Xám Than",
+      "hex": "#4A4A48"
+    },
+    {
+      "name": "Trắng Ngọc",
+      "hex": "#F5F0E8"
+    }
+  ],
+  "sizes": [
+    "200x160x75cm"
+  ],
+  "tags": [
+    "nội thất văn phòng",
+    "bàn giám đốc",
+    "bàn chữ L",
+    "melamine cao cấp",
+    "NORDA Executive",
+    "bàn lãnh đạo",
+    "thiết kế hiện đại",
+    "văn phòng Scandinavian"
+  ],
+  "metaTitle": "Bàn GĐ Chữ L 200x160cm | NORDA — Hiện đại tinh tế",
+  "metaDesc": "Bàn giám đốc chữ L melamine 200×160cm, chân thép sơn tĩnh điện. Bảo hành 5 năm, lắp đặt miễn phí HCM/HN. Thiết kế Scandinavian cho lãnh đạo từ 28 triệu. Hotline 1800 6868.",
+  "badge": "new",
+  "images": [
+    "01-main.jpg"
+  ],
+  "main_image": "01-main.jpg",
+  "ai": {
+    "mode": "vision",
+    "content_by": "claude-sonnet-4-5",
+    "content_at": "2026-05-05T20:36:17.079Z",
+    "hint": "",
+    "vision_observations": "Phân khúc: ban-giam-doc | Tier: entry | Lý do định giá: Bàn hình chữ L kích thước lớn 200×160cm phù hợp giám đốc, nhưng sử dụng vật liệu melamine công nghiệp và chân thép (không phải gỗ tự nhiên cao cấp) nên xếp vào entry tier của phân khúc giám đốc. Giá 28 triệu nằm đúng khoảng [15-28 triệu] theo marketRanges, không áp dụng multiplier vật liệu cao (melamine = 1.0), kích thước large × 1.25 đã tính vào mức giá trên. Thiết kế hiện đại, tích hợp hộc tủ, phù hợp giám đốc startup/SME.",
+    "claude_usage": {
+      "input_tokens": 6143,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 1235,
+      "service_tier": "standard",
+      "inference_geo": "not_available"
+    }
+  },
+  "status": "published",
+  "auto_publish": true,
+  "published_at": "2026-05-05T20:36:17.079Z"
+}

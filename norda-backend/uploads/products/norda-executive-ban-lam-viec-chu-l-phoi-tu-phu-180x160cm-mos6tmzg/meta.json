@@ -1,0 +1,67 @@
+{
+  "requestId": "vis_1777958879035_f057a2fe",
+  "slug": "norda-executive-ban-lam-viec-chu-l-phoi-tu-phu-180x160cm-mos6tmzg",
+  "sku": "NRD-BAN-2024-1001",
+  "name": "NORDA Executive Bàn Làm Việc Chữ L Phối Tủ Phụ 180x160cm",
+  "brand": "NORDA Executive",
+  "category": "ban",
+  "categorySlug": "ban-lam-viec",
+  "price": 18500000,
+  "oldPrice": null,
+  "stock": 12,
+  "description": "Thiết kế Scandinavian tinh tế với mặt bàn chữ L rộng rãi 180x160cm, tối ưu không gian làm việc cho lãnh đạo. Tủ phụ tích hợp 2 ngăn tủ đóng và 2 khoang mở, tay nắm âm hiện đại. Chân thép chắc chắn sơn tĩnh điện màu trắng thanh lịch, hộp tủ âm bàn 3 ngăn kéo với ray giảm chấn êm ái. Bề mặt melamine chống trầy xước, chống nước, dễ vệ sinh.",
+  "shortDesc": "Bàn làm việc chữ L cao cấp kết hợp tủ phụ, mặt gỗ công nghiệp phủ melamine vân sồi sáng, chân thép sơn tĩnh điện trắng.",
+  "material": "Gỗ công nghiệp MFC phủ melamine, thép sơn tĩnh điện",
+  "warranty": "5 năm",
+  "origin": "Việt Nam",
+  "weight": 85,
+  "dimensions": "180x160x75 cm",
+  "colors": [
+    {
+      "name": "Sồi sáng - Trắng",
+      "hex": "#E8DCC8"
+    }
+  ],
+  "sizes": [
+    "180x160cm"
+  ],
+  "tags": [
+    "bàn trưởng phòng",
+    "bàn giám đốc",
+    "bàn chữ L",
+    "nội thất văn phòng cao cấp",
+    "NORDA Executive",
+    "bàn làm việc Hải Phòng",
+    "thiết kế Scandinavian",
+    "bàn có tủ phụ"
+  ],
+  "metaTitle": "Bàn Giám Đốc Chữ L NORDA Executive 180x160cm | NORDA",
+  "metaDesc": "Bàn làm việc chữ L cao cấp NORDA Executive 180x160cm, thiết kế Scandinavian sang trọng, tủ phụ tích hợp. Bảo hành 5 năm, miễn phí lắp đặt tại Hải Phòng.",
+  "badge": "new",
+  "images": [
+    "01-main.jpg"
+  ],
+  "main_image": "01-main.jpg",
+  "ai": {
+    "mode": "vision",
+    "content_by": "claude-sonnet-4-5",
+    "content_at": "2026-05-05T05:28:19.613Z",
+    "hint": "Bàn trưởng phòng",
+    "vision_observations": "Ảnh render 3D hiển thị bàn làm việc chữ L với mặt bàn màu vân gỗ sáng (sồi/oak nhạt), kết hợp chân kim loại trắng. Tủ phụ bên trái có 2 cánh tủ đóng màu trắng và khoang mở. Hộp tủ di động 3 ngăn kéo phía dưới bàn. Bề mặt sạch sẽ, phong cách tối giản hiện đại. Có ghế văn phòng trắng và các phụ kiện trang trí (màn hình, văn phòng phẩm, cây cảnh) trong scene.",
+    "claude_usage": {
+      "input_tokens": 3127,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 1051,
+      "service_tier": "standard",
+      "inference_geo": "not_available"
+    }
+  },
+  "status": "published",
+  "auto_publish": true,
+  "published_at": "2026-05-05T05:28:19.613Z"
+}
